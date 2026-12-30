@@ -1,0 +1,31 @@
+cabal-version:      3.0
+name:               siphon
+version:            0.1.0.0
+synopsis:           Reddit to RSS daemon with score-based filtering
+author:             Markus Hauck
+maintainer:         markus1189@gmail.com
+build-type:         Simple
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -Wall -Werror
+  build-depends:    base
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:  Siphon.Types
+
+executable siphon
+  import:           shared
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  ghc-options:      -threaded
+  build-depends:    siphon
+
+test-suite test
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Main.hs
+  build-depends:    siphon, tasty
