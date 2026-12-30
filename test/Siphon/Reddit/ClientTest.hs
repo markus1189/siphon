@@ -19,19 +19,23 @@ import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.Text (Text)
 import Data.Text qualified as Text
-import Data.Time (UTCTime, addUTCTime)
+import Data.Time (UTCTime, addUTCTime, diffUTCTime)
 import Effectful
 import Effectful.Dispatch.Dynamic (interpret_)
+import Effectful.Log (LogMessage (lmMessage))
 import Network.HTTP.Types (HeaderName)
 import Network.Socket (close)
 import Network.Wai.Handler.Warp (openFreePort)
 import Servant.Client (BaseUrl (BaseUrl), Scheme (Http))
 import Siphon.Clock
+import Siphon.FakeWorld (logged, newWorld, requestFeed, runFor, withProcess)
 import Siphon.Gen
 import Siphon.MockReddit
 import Siphon.Reddit
 import Siphon.Reddit.Http
+import Siphon.Rule (FeedKey (FeedKey))
 import Siphon.Schedule
+import Siphon.TempDatabase
 import Siphon.Types
 import System.Timeout (timeout)
 import Test.Tasty (TestTree, testGroup)
@@ -281,24 +285,40 @@ secretTests =
     testGroup
       "are not in the response"
       [ testCase name . withMockReddit scenario $ \mock -> do
-          time <- newIORef start
-          response <- clientWith (settingsOf mock & #requestTimeout .~ 0.2) time (get Hot)
+          response <- impatient mock
           assertBool (show response) (either (const True) (const False) (response ^. #result))
           hasNoSecret (show response)
-      | (name, scenario) <-
-          [ ("rejected login", login (fixture "error-login-rejected")),
-            ("rejected token", listing (fixture "error-expired-token")),
-            ("5xx", listing (withStatus 500 (sample "hot"))),
-            ("not a listing", listing (json "{}")),
-            -- It has the request with its headers inside.
-            ("exception of http-client", listing (with "content-encoding" "gzip" <$> sample "hot")),
-            ("timeout", listing (slow (sample "hot"))),
-            ("token that cannot be sent", tokens (pure "handwritten-token\n") allGood),
-            ("token response with a missing field", login (json "{\"access_token\":\"handwritten-token\"}")),
-            ("token response with a syntax error", login (json "{\"access_token\":\"x\",handwritten-token"))
-          ]
+      | (name, scenario) <- failures
+      ],
+    testGroup
+      "are not in the log"
+      [ testCase name . withMockReddit scenario $ \mock -> withDatabase $ \_ database -> do
+          world <- newWorld (\_ _ -> (0,) <$> impatient mock)
+          withProcess world database $ \process -> do
+            _ <- requestFeed process (FeedKey (sub "emacs") (percent 60))
+            runFor world 30 process
+          messages <- logged world
+          assertBool (show messages) (any (("failed" `Text.isInfixOf`) . lmMessage) messages)
+          hasNoSecret (show messages)
+      | (name, scenario) <- failures
       ]
   ]
+  where
+    impatient mock = do
+      time <- newIORef start
+      clientWith (settingsOf mock & #requestTimeout .~ 0.2) time (get Hot)
+    failures =
+      [ ("rejected login", login (fixture "error-login-rejected")),
+        ("rejected token", listing (fixture "error-expired-token")),
+        ("5xx", listing (withStatus 500 (sample "hot"))),
+        ("not a listing", listing (json "{}")),
+        -- It has the request with its headers inside.
+        ("exception of http-client", listing (with "content-encoding" "gzip" <$> sample "hot")),
+        ("timeout", listing (slow (sample "hot"))),
+        ("token that cannot be sent", tokens (pure "handwritten-token\n") allGood),
+        ("token response with a missing field", login (json "{\"access_token\":\"handwritten-token\"}")),
+        ("token response with a syntax error", login (json "{\"access_token\":\"x\",handwritten-token"))
+      ]
 
 -- Scenarios
 
@@ -370,6 +390,7 @@ clientWith settings time = runEff . runFakeClock time . runRedditHttp settings
 runFakeClock :: (IOE :> es) => IORef UTCTime -> Eff (Clock : es) a -> Eff es a
 runFakeClock time = interpret_ $ \case
   Now -> liftIO (readIORef time)
+  TimeAwake -> liftIO (flip diffUTCTime start <$> readIORef time)
   SleepUntil next -> liftIO (writeIORef time next)
 
 get :: (Reddit :> es) => Listing -> Eff es Response

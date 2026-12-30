@@ -54,28 +54,27 @@ rejectedLogin states =
   take 1 . map describe . sortOn Down $
     [n | state <- states, (_, n, Refused Unauthorized) <- failures state, n >= tooManyRounds]
   where
-    describe n = "Reddit rejects the login: " <> failedRounds n
+    describe n = describeProblem (Refused Unauthorized) <> ": " <> failedRounds n
 
 sourceReasons :: SourceState -> [Text]
 sourceReasons state = map ((name <> ": ") <>) (take 1 inaccessible <> undecodable <> take 1 repeated)
   where
     name = sourceName (state ^. #source)
     inaccessible =
-      ["subreddit does not exist" | (_, _, Refused Missing) <- failures state]
-        <> ["subreddit is not accessible" | (_, _, Refused Private) <- failures state]
+      [describeProblem problem | wanted <- [Refused Missing, Refused Private], (_, _, problem) <- failures state, problem == wanted]
     undecodable =
       [ showText broken <> " of " <> showText total <> " posts in " <> listingName listing <> " could not be decoded"
       | (listing, _, Undecodable broken total) <- failures state
       ]
     repeated =
-      [ failedRounds n <> ", last: " <> message
-      | (_, n, Refused err) <- sortOn (\(_, n, _) -> Down n) (failures state),
+      [ failedRounds n <> ", last: " <> describeProblem problem
+      | (_, n, problem) <- sortOn (\(_, n, _) -> Down n) (failures state),
         n >= tooManyRounds,
-        message <- maybeToList (temporary err)
+        isTemporary problem
       ]
-    temporary RateLimited = Just "rate limit exceeded"
-    temporary (Unavailable message) = Just message
-    temporary _ = Nothing
+    isTemporary (Refused RateLimited) = True
+    isTemporary (Refused (Unavailable _)) = True
+    isTemporary _ = False
 
 failures :: SourceState -> [(Listing, Int, Problem)]
 failures state =
@@ -89,11 +88,6 @@ tooManyRounds = 24
 
 failedRounds :: Int -> Text
 failedRounds n = showText n <> " failed rounds in a row"
-
-listingName :: Listing -> Text
-listingName Hot = "hot"
-listingName TopMonth = "top of the month"
-listingName TopWeek = "top of the week"
 
 showText :: (Show a) => a -> Text
 showText = Text.pack . show

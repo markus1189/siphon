@@ -2,11 +2,15 @@ module Main (main) where
 
 import Siphon.ClockTest qualified
 import Siphon.HealthTest qualified
+import Siphon.JournalTest qualified
+import Siphon.PollerTest qualified
 import Siphon.Reddit.ClientTest qualified
 import Siphon.Reddit.HttpTest qualified
 import Siphon.RenderTest qualified
 import Siphon.RuleTest qualified
 import Siphon.ScheduleTest qualified
+import Siphon.SequenceTest qualified
+import Siphon.SignalTest qualified
 import Siphon.StoreTest qualified
 import Test.Tasty (askOption, defaultMain, localOption, testGroup)
 import Test.Tasty.Golden (NoCreateFile (NoCreateFile))
@@ -23,10 +27,14 @@ main = do
         "siphon"
         [ Siphon.ClockTest.tests,
           Siphon.HealthTest.tests,
+          Siphon.JournalTest.tests,
+          Siphon.PollerTest.tests,
           Siphon.Reddit.ClientTest.tests,
           httpTests,
           Siphon.RenderTest.tests,
           Siphon.RuleTest.tests,
           Siphon.ScheduleTest.tests,
+          Siphon.SequenceTest.tests,
+          Siphon.SignalTest.tests,
           Siphon.StoreTest.tests
         ]

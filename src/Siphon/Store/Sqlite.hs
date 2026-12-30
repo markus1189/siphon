@@ -224,14 +224,13 @@ saveRound conn result duration = withImmediateTransaction conn $ do
   execute
     conn
     "INSERT INTO rounds (source, listing, time, duration, problem, fetched, qualified) VALUES (?, ?, ?, ?, ?, ?, ?)"
-    (sourceKey source, formatListing listing, formatTime now, realToFrac duration :: Double, problem, result ^. #fetched, passedCount)
+    (sourceKey source, formatListing listing, formatTime now, realToFrac duration :: Double, problem, result ^. #fetched, Set.size (newPosts result))
   cleanUp conn now
   where
     Job _ source listing = result ^. #job
     now = result ^. #time
     poll = result ^. #poll
     problem = formatProblem . view #problem <$> poll ^. #failure
-    passedCount = Set.size (foldMap (Set.fromList . map (postKey . qualifiedPost) . view #passed) (result ^. #feeds))
     postKey post = let PostId key = post ^. #postId in key
 
     savePost (Upsert post) =

@@ -1,5 +1,6 @@
 {-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE OverloadedLabels #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Siphon.Schedule
   ( -- * State
@@ -8,6 +9,7 @@ module Siphon.Schedule
     Poll (..),
     Failure (..),
     Problem (..),
+    describeProblem,
     requestedWithin,
     retention,
 
@@ -15,9 +17,11 @@ module Siphon.Schedule
     Job (..),
     Priority (..),
     Listing (..),
+    listingName,
     due,
     absorb,
     RoundResult (..),
+    newPosts,
     PostUpdate (..),
     FeedChange (..),
 
@@ -39,7 +43,10 @@ import Data.List (sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (isJust)
+import Data.Set (Set)
 import Data.Set qualified as Set
+import Data.Text (Text)
+import Data.Text qualified as Text
 import Data.Text.Encoding qualified as Text
 import Data.Time (NominalDiffTime, UTCTime, addUTCTime, diffUTCTime, nominalDay)
 import Data.Time.Clock.POSIX (utcTimeToPOSIXSeconds)
@@ -59,6 +66,12 @@ data Priority
 
 data Listing = Hot | TopMonth | TopWeek
   deriving (Show, Eq, Ord, Enum, Bounded)
+
+-- | For people.
+listingName :: Listing -> Text
+listingName Hot = "hot"
+listingName TopMonth = "top of the month"
+listingName TopWeek = "top of the week"
 
 -- | What is stored about a source that has at least one feed.
 data SourceState = SourceState
@@ -94,6 +107,17 @@ data Problem
   | -- | How many posts of how many could not be decoded.
     Undecodable Int Int
   deriving (Show, Eq)
+
+describeProblem :: Problem -> Text
+describeProblem problem = case problem of
+  Refused Missing -> "subreddit does not exist"
+  Refused Private -> "subreddit is not accessible"
+  Refused Unauthorized -> "Reddit rejects the login"
+  Refused RateLimited -> "rate limit exceeded"
+  Refused (Unavailable message) -> message
+  Undecodable broken total -> showText broken <> " of " <> showText total <> " posts could not be decoded"
+  where
+    showText = Text.pack . show
 
 data FeedState = FeedState
   { lastRequested :: UTCTime,
@@ -203,6 +227,10 @@ data FeedChange = FeedChange
     waiting :: Bool
   }
   deriving (Show, Eq, Generic)
+
+-- | The posts that passed in at least one feed.
+newPosts :: RoundResult -> Set PostId
+newPosts = foldMap (Set.fromList . map (view #postId . qualifiedPost) . view #passed) . view #feeds
 
 absorb :: UTCTime -> SourceState -> Job -> Either RedditError Page -> RoundResult
 absorb now state job@(Job _ _ listing) response =

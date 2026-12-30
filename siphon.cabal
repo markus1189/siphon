@@ -17,12 +17,16 @@ library
   exposed-modules:
     Siphon.Clock
     Siphon.Health
+    Siphon.Journal
+    Siphon.Poller
+    Siphon.RateLimit
     Siphon.Reddit
     Siphon.Reddit.Api
     Siphon.Reddit.Http
     Siphon.Render
     Siphon.Rule
     Siphon.Schedule
+    Siphon.Signal
     Siphon.Store
     Siphon.Store.Sqlite
     Siphon.Types
@@ -44,6 +48,8 @@ library
     http-client-tls,
     http-types,
     lens,
+    log-base,
+    log-effectful,
     network-uri,
     rss-conduit,
     servant,
@@ -70,15 +76,21 @@ test-suite test
   ghc-options:      -threaded
   other-modules:
     Siphon.ClockTest
+    Siphon.FakeWorld
     Siphon.Gen
     Siphon.HealthTest
+    Siphon.JournalTest
     Siphon.MockReddit
+    Siphon.PollerTest
     Siphon.Reddit.ClientTest
     Siphon.Reddit.HttpTest
     Siphon.RenderTest
     Siphon.RuleTest
     Siphon.ScheduleTest
+    Siphon.SequenceTest
+    Siphon.SignalTest
     Siphon.StoreTest
+    Siphon.TempDatabase
   build-depends:
     aeson,
     async,
@@ -93,6 +105,8 @@ test-suite test
     http-types,
     lens,
     lens-aeson,
+    log-base,
+    log-effectful,
     network,
     network-uri,
     pretty-simple,

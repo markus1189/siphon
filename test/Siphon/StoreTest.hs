@@ -38,10 +38,9 @@ import Siphon.Rule
 import Siphon.Schedule
 import Siphon.Store
 import Siphon.Store.Sqlite
+import Siphon.TempDatabase
 import Siphon.Types
-import System.Directory (doesDirectoryExist)
 import System.FilePath ((<.>), (</>))
-import System.IO.Temp (withSystemTempDirectory, withTempDirectory)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.Golden (goldenVsStringDiff)
 import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
@@ -467,14 +466,6 @@ gives :: (Show a, Eq a) => IO a -> a -> IO ()
 gives action expected = action >>= (@?= expected)
 
 type Run = forall a. Eff '[Store, IOE] a -> IO a
-
-withDatabase :: (FilePath -> Database -> IO a) -> IO a
-withDatabase action = do
-  -- SQLite waits for the disk after every write, which takes most of the time.
-  hasMemory <- doesDirectoryExist "/dev/shm"
-  (if hasMemory then withTempDirectory "/dev/shm" else withSystemTempDirectory) "siphon" $ \directory -> do
-    let path = directory </> "siphon.db"
-    runEff (prepareDatabase path) >>= action path
 
 withStoreOn :: Database -> (Run -> IO a) -> IO a
 withStoreOn database action =
