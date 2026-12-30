@@ -1,0 +1,11 @@
+{
+ "body": "302 Found\n\nThe resource was found at https://oauth.reddit.com/subreddits/search?q=zzqx_no_such_sub_91; you should be redirected automatically.  ",
+ "headers": {
+  "content-type": "text/plain; charset=UTF-8",
+  "location": "https://oauth.reddit.com/subreddits/search?q=zzqx_no_such_sub_91",
+  "x-ratelimit-remaining": "991.0",
+  "x-ratelimit-reset": "280",
+  "x-ratelimit-used": "9"
+ },
+ "status": 302
+}

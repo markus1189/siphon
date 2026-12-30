@@ -1,0 +1,10 @@
+{
+ "body": "{\"reason\": \"gold_only\", \"message\": \"Forbidden\", \"error\": 403}",
+ "headers": {
+  "content-type": "application/json; charset=UTF-8",
+  "x-ratelimit-remaining": "990.0",
+  "x-ratelimit-reset": "279",
+  "x-ratelimit-used": "10"
+ },
+ "status": 403
+}

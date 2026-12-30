@@ -1,0 +1,1143 @@
+{
+ "data": {
+  "after": null,
+  "before": null,
+  "children": [
+   {
+    "data": {
+     "all_awardings": [],
+     "allow_live_comments": false,
+     "approved_at_utc": null,
+     "approved_by": null,
+     "archived": false,
+     "author": "user_vbfig8",
+     "author_flair_background_color": null,
+     "author_flair_css_class": null,
+     "author_flair_richtext": [],
+     "author_flair_template_id": null,
+     "author_flair_text": null,
+     "author_flair_text_color": null,
+     "author_flair_type": "text",
+     "author_fullname": "t2_e5ah8y4r",
+     "author_is_blocked": false,
+     "author_patreon_flair": false,
+     "author_premium": false,
+     "awarders": [],
+     "banned_at_utc": null,
+     "banned_by": null,
+     "can_gild": false,
+     "can_mod_post": false,
+     "category": null,
+     "clicked": false,
+     "content_categories": null,
+     "contest_mode": false,
+     "created": 1796930247.0,
+     "created_utc": 1796930247.0,
+     "discussion_type": null,
+     "distinguished": null,
+     "domain": "self.emacs",
+     "downs": 0,
+     "edited": 1796930563.0,
+     "gilded": 0,
+     "gildings": {},
+     "hidden": false,
+     "hide_score": false,
+     "id": "oibwzzp",
+     "is_created_from_ads_ui": false,
+     "is_crosspostable": true,
+     "is_meta": false,
+     "is_original_content": false,
+     "is_reddit_media_domain": false,
+     "is_robot_indexable": true,
+     "is_self": true,
+     "is_video": false,
+     "likes": null,
+     "link_flair_background_color": "",
+     "link_flair_css_class": "xxxx",
+     "link_flair_richtext": [],
+     "link_flair_template_id": "69qu417udg3gm2ky6vhsrmve7syug2gtis8y",
+     "link_flair_text": "Xxxx",
+     "link_flair_text_color": "dark",
+     "link_flair_type": "text",
+     "locked": false,
+     "media": null,
+     "media_embed": {},
+     "media_only": false,
+     "mod_note": null,
+     "mod_reason_by": null,
+     "mod_reason_title": null,
+     "mod_reports": [],
+     "name": "t3_oibwzzp",
+     "no_follow": false,
+     "num_comments": 7,
+     "num_crossposts": 0,
+     "num_reports": null,
+     "over_18": false,
+     "permalink": "/r/emacs/comments/oibwzzp/bomf69rbefh23zehzy3hnhqza8rhhvd/",
+     "pinned": false,
+     "pwls": 6,
+     "quarantine": false,
+     "removal_reason": null,
+     "removed_by": null,
+     "removed_by_category": null,
+     "report_reasons": null,
+     "saved": false,
+     "score": 17,
+     "secure_media": null,
+     "secure_media_embed": {},
+     "selftext": "X xxxx xxxx xxxxxxxx x xxx xxxxxxx xx xxx Xxxxx Xxxx xxxx xx Xxxx: xxxx-xxxxx.  \n\nXxxx xxxxxxx xxx xxxxxxx xx Xxxxxx Xxxxx; X xxx xxxxxxxx xx.\n\n0. xxxx-xxxxx xxx xxxxxxxxxx Xxxx 00.0 xxx xxxxxxxx Xxxxx >= 00.0.\n0. Xxx xxxxxxxxxxxxxx xxxx/xxxxxx xxx Xxxx Xxxxxxxxxxx xxxxx xx xxx xxxxxxxxx Xxxxx xxxxxxxx.\n0. Xxx Xxxxx Xxxx xxxx xxxx xxx xxxxxx xxxxxxxx xxxx xx xxxxxxx xx xxx xxxxxxxxx Xxxxx xxxxxxxx.\n0. Xxx xxx xxxxxxxxxxxxxx xxxx:    \n\n* xxxxxxx xxx xxxxx-xxxx xxxxxxxxxx xx xxx XXXX,\n* xxxxxxx xxx xxxxxxxx xx xxx XXXX,\n* xxxxxxx xxxxxxxxxxxxx xx xxx XXXX xxxx xxxx-xxxx xx xxxxxxxxx,\n* XXX: xxxx Xxxx xxxxxxxx xxxx Xxxxx, xxxx Xxxxx xxxx Xxxx.\n\nXxxxxx: [xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxx/xxxx-xxxxx](xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxx/xxxx-xxxxx)\n\nXXXXX: [xxxxx://xxxxx.xxx/#/xxxx-xxxxx](xxxxx://xxxxx.xxx/#/xxxx-xxxxx)\n\nXxxx Xxxxxxxx Xxxx Xxxx: [xxxxx://xxxxxxxxxxxx.xxx/](xxxxx://xxxxxxxxxxxx.xxx/)",
+     "selftext_html": "<!-- SC_OFF --><div class=\"md\"><p>X xxxx xxxx xxxxxxxx x xxx xxxxxxx xx xxx Xxxxx Xxxx xxxx xx Xxxx: xxxx-xxxxx.  </p>\n\n<p>Xxxx xxxxxxx xxx xxxxxxx xx Xxxxxx Xxxxx; X xxx xxxxxxxx xx.</p>\n\n<ol>\n<li>xxxx-xxxxx xxx xxxxxxxxxx Xxxx 00.0 xxx xxxxxxxx Xxxxx &gt;= 00.0.</li>\n<li>Xxx xxxxxxxxxxxxxx xxxx/xxxxxx xxx Xxxx Xxxxxxxxxxx xxxxx xx xxx xxxxxxxxx Xxxxx xxxxxxxx.</li>\n<li>Xxx Xxxxx Xxxx xxxx xxxx xxx xxxxxx xxxxxxxx xxxx xx xxxxxxx xx xxx xxxxxxxxx Xxxxx xxxxxxxx.</li>\n<li>Xxx xxx xxxxxxxxxxxxxx xxxx:    </li>\n</ol>\n\n<ul>\n<li>xxxxxxx xxx xxxxx-xxxx xxxxxxxxxx xx xxx XXXX,</li>\n<li>xxxxxxx xxx xxxxxxxx xx xxx XXXX,</li>\n<li>xxxxxxx xxxxxxxxxxxxx xx xxx XXXX xxxx xxxx-xxxx xx xxxxxxxxx,</li>\n<li>XXX: xxxx Xxxx xxxxxxxx xxxx Xxxxx, xxxx Xxxxx xxxx Xxxx.</li>\n</ul>\n\n<p>Xxxxxx: <a href=\"https://example.com/8zostxffioo5qo/hgtwxf2obi\">xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxx/xxxx-xxxxx</a></p>\n\n<p>XXXXX: <a href=\"https://example.com/\">xxxxx://xxxxx.xxx/#/xxxx-xxxxx</a></p>\n\n<p>Xxxx Xxxxxxxx Xxxx Xxxx: <a href=\"https://example.com/\">xxxxx://xxxxxxxxxxxx.xxx/</a></p>\n</div><!-- SC_ON -->",
+     "send_replies": true,
+     "spoiler": false,
+     "stickied": false,
+     "subreddit": "emacs",
+     "subreddit_id": "t5_2qhwu",
+     "subreddit_name_prefixed": "r/emacs",
+     "subreddit_subscribers": 92058,
+     "subreddit_type": "public",
+     "suggested_sort": null,
+     "thumbnail": "",
+     "title": "Xxx xxxx-xxxxx: Xxxx 00.0 xx Xxxxx",
+     "top_awarded_type": null,
+     "total_awards_received": 0,
+     "treatment_tags": [],
+     "ups": 17,
+     "upvote_ratio": 0.88,
+     "url": "https://www.reddit.com/r/emacs/comments/oibwzzp/bomf69rbefh23zehzy3hnhqza8rhhvd/",
+     "user_reports": [],
+     "view_count": null,
+     "visited": false,
+     "wls": 6
+    },
+    "kind": "t3"
+   },
+   {
+    "data": {
+     "all_awardings": [],
+     "allow_live_comments": false,
+     "approved_at_utc": null,
+     "approved_by": null,
+     "archived": false,
+     "author": "user_f5z3xh",
+     "author_flair_background_color": null,
+     "author_flair_css_class": null,
+     "author_flair_richtext": [],
+     "author_flair_template_id": null,
+     "author_flair_text": null,
+     "author_flair_text_color": null,
+     "author_flair_type": "text",
+     "author_fullname": "t2_p73df",
+     "author_is_blocked": false,
+     "author_patreon_flair": false,
+     "author_premium": false,
+     "awarders": [],
+     "banned_at_utc": null,
+     "banned_by": null,
+     "can_gild": false,
+     "can_mod_post": false,
+     "category": null,
+     "clicked": false,
+     "content_categories": null,
+     "contest_mode": false,
+     "created": 1796843085.0,
+     "created_utc": 1796843085.0,
+     "discussion_type": null,
+     "distinguished": null,
+     "domain": "reddit.com",
+     "downs": 0,
+     "edited": false,
+     "gallery_data": {
+      "items": [
+       {
+        "id": 1127300516,
+        "is_deleted": false,
+        "media_id": "5d3o5gg4lprnn"
+       },
+       {
+        "id": 1127300517,
+        "is_deleted": false,
+        "media_id": "gt8a9m1nc6i1j"
+       },
+       {
+        "id": 1127300518,
+        "is_deleted": false,
+        "media_id": "eiya25km3w0l7"
+       },
+       {
+        "id": 1127300519,
+        "is_deleted": false,
+        "media_id": "597sfji097qp5"
+       },
+       {
+        "id": 1127300520,
+        "is_deleted": false,
+        "media_id": "1h12dkk6aol0i"
+       }
+      ]
+     },
+     "gilded": 0,
+     "gildings": {},
+     "hidden": false,
+     "hide_score": false,
+     "id": "lmc9xhf",
+     "is_created_from_ads_ui": false,
+     "is_crosspostable": true,
+     "is_gallery": true,
+     "is_meta": false,
+     "is_original_content": false,
+     "is_reddit_media_domain": false,
+     "is_robot_indexable": true,
+     "is_self": false,
+     "is_video": false,
+     "likes": null,
+     "link_flair_background_color": "",
+     "link_flair_css_class": null,
+     "link_flair_richtext": [],
+     "link_flair_text": null,
+     "link_flair_text_color": "dark",
+     "link_flair_type": "text",
+     "locked": false,
+     "media": null,
+     "media_embed": {},
+     "media_metadata": {
+      "1h12dkk6aol0i": {
+       "e": "Image",
+       "id": "1h12dkk6aol0i",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=108&crop=smart&auto=webp&s=1js1ah29fqg7c9n0u8dzyycyw8hfccyjca2na946",
+         "x": 108,
+         "y": 66
+        },
+        {
+         "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=216&crop=smart&auto=webp&s=1btksvv5yvai3g7dn4t89oiymp7jle9zywkqwitj",
+         "x": 216,
+         "y": 133
+        },
+        {
+         "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=320&crop=smart&auto=webp&s=25gs7qi5lz383k9tjo4cv3sfaheoo0c3psq6u1sx",
+         "x": 320,
+         "y": 197
+        },
+        {
+         "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=640&crop=smart&auto=webp&s=bm2fmh0dmztad9ww9hdt82w0vik4m64kq6xflgw1",
+         "x": 640,
+         "y": 395
+        },
+        {
+         "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=960&crop=smart&auto=webp&s=2oxyjflnqhpa3rsa8athmb4imxdrhayq5yzaxq6c",
+         "x": 960,
+         "y": 592
+        },
+        {
+         "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=1080&crop=smart&auto=webp&s=m141vdxhh6b5ybwb7x5pcyl7542etpbnx8xp7r1d",
+         "x": 1080,
+         "y": 666
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/1h12dkk6aol0i.png?width=1296&format=png&auto=webp&s=s9rposkteuky2xyw3a3e8arijk0vx3k8df3a5gua",
+        "x": 1296,
+        "y": 800
+       },
+       "status": "valid"
+      },
+      "597sfji097qp5": {
+       "e": "Image",
+       "id": "597sfji097qp5",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/597sfji097qp5.png?width=108&crop=smart&auto=webp&s=w7alcd84ob2onrg1rrp3pnms3mazifvd8886na1p",
+         "x": 108,
+         "y": 66
+        },
+        {
+         "u": "https://preview.redd.it/597sfji097qp5.png?width=216&crop=smart&auto=webp&s=w0vm5ofoxb8466rsqeepysz1czyxrx43te0b6avz",
+         "x": 216,
+         "y": 133
+        },
+        {
+         "u": "https://preview.redd.it/597sfji097qp5.png?width=320&crop=smart&auto=webp&s=kcuwzpz2zbp1s9hlb89is624wd1vhjnodz1ipsdy",
+         "x": 320,
+         "y": 197
+        },
+        {
+         "u": "https://preview.redd.it/597sfji097qp5.png?width=640&crop=smart&auto=webp&s=zsgse40tvorbqk50dhww1xbx9fhkaywzaktvdu2w",
+         "x": 640,
+         "y": 395
+        },
+        {
+         "u": "https://preview.redd.it/597sfji097qp5.png?width=960&crop=smart&auto=webp&s=rabr0t0lofce6ohj3zht9i15qrpr9tzxsx64wz00",
+         "x": 960,
+         "y": 592
+        },
+        {
+         "u": "https://preview.redd.it/597sfji097qp5.png?width=1080&crop=smart&auto=webp&s=w6cjgnk8exxkq44wrgbfh3ifsxhohcydwsiwyy8z",
+         "x": 1080,
+         "y": 666
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/597sfji097qp5.png?width=1296&format=png&auto=webp&s=9n1e6rwob9llhnueprnl0x1z33ddplb87aheak02",
+        "x": 1296,
+        "y": 800
+       },
+       "status": "valid"
+      },
+      "5d3o5gg4lprnn": {
+       "e": "Image",
+       "id": "5d3o5gg4lprnn",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=108&crop=smart&auto=webp&s=w62751z1ivhjtdge0asd1vjk5cs5dd2h9jdkrgan",
+         "x": 108,
+         "y": 66
+        },
+        {
+         "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=216&crop=smart&auto=webp&s=9ebyxvpao7xtamorjads462zrojucubjmqhzxjq9",
+         "x": 216,
+         "y": 133
+        },
+        {
+         "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=320&crop=smart&auto=webp&s=35ydtspt3lu7cwyku5u7c1l5juz3w9ksrxsns389",
+         "x": 320,
+         "y": 197
+        },
+        {
+         "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=640&crop=smart&auto=webp&s=58g2nr4lmot6bvocqwbtdpe9yftc5neh5k4cm9qw",
+         "x": 640,
+         "y": 395
+        },
+        {
+         "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=960&crop=smart&auto=webp&s=4grrvoyci0ri29d10vf514z4uzdhkj36ha18w4yd",
+         "x": 960,
+         "y": 592
+        },
+        {
+         "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=1080&crop=smart&auto=webp&s=pmhjpehk6y7unvq206zkjdkquhnmq9hpu7a4w3no",
+         "x": 1080,
+         "y": 666
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/5d3o5gg4lprnn.png?width=1296&format=png&auto=webp&s=7hslme8bes67bi6wxo5b7jqcfi7681nufawbpr7i",
+        "x": 1296,
+        "y": 800
+       },
+       "status": "valid"
+      },
+      "eiya25km3w0l7": {
+       "e": "Image",
+       "id": "eiya25km3w0l7",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/eiya25km3w0l7.png?width=108&crop=smart&auto=webp&s=w7izx0gw7e807udhg50l22b2vce9086nh5lf0wcr",
+         "x": 108,
+         "y": 66
+        },
+        {
+         "u": "https://preview.redd.it/eiya25km3w0l7.png?width=216&crop=smart&auto=webp&s=9j8ba8lyoc7gzzi1nosxo2uv19xbo2a7bourrm18",
+         "x": 216,
+         "y": 133
+        },
+        {
+         "u": "https://preview.redd.it/eiya25km3w0l7.png?width=320&crop=smart&auto=webp&s=9srd13svj2md11tjlx7qg9laxj3ry9621qsybvpf",
+         "x": 320,
+         "y": 197
+        },
+        {
+         "u": "https://preview.redd.it/eiya25km3w0l7.png?width=640&crop=smart&auto=webp&s=q7sxf0qftj7l11166uyh7mxgwybxjv3trtdrcrxk",
+         "x": 640,
+         "y": 395
+        },
+        {
+         "u": "https://preview.redd.it/eiya25km3w0l7.png?width=960&crop=smart&auto=webp&s=dtf213in5xiu6q6axzcxo1invnrp61p70y4tq32x",
+         "x": 960,
+         "y": 592
+        },
+        {
+         "u": "https://preview.redd.it/eiya25km3w0l7.png?width=1080&crop=smart&auto=webp&s=5u73vjyzm9fvqybdro7albpm1f2tsupzbbwd9bo9",
+         "x": 1080,
+         "y": 666
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/eiya25km3w0l7.png?width=1296&format=png&auto=webp&s=y8v9td5rbl9o9o9qemdtmw89map6xvdu5j5tk1s2",
+        "x": 1296,
+        "y": 800
+       },
+       "status": "valid"
+      },
+      "gt8a9m1nc6i1j": {
+       "e": "AnimatedImage",
+       "id": "gt8a9m1nc6i1j",
+       "m": "image/gif",
+       "p": [
+        {
+         "u": "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=108&crop=smart&format=png8&s=eudqbbvwkbie9t6vw9ha8awxplawwcrp2a3p1tqv",
+         "x": 108,
+         "y": 60
+        },
+        {
+         "u": "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=216&crop=smart&format=png8&s=19vpd423trozxjuxbma8t7zc8j7kiwufeobjzmvo",
+         "x": 216,
+         "y": 121
+        },
+        {
+         "u": "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=320&crop=smart&format=png8&s=5qaugcsqbse24qdwtps81jeu7c2vb3fc5607g232",
+         "x": 320,
+         "y": 180
+        },
+        {
+         "u": "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=640&crop=smart&format=png8&s=62zm7s37s4xa0rkxnbxjsxoxf3a7h2fcxk8qp4yg",
+         "x": 640,
+         "y": 360
+        },
+        {
+         "u": "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=960&crop=smart&format=png8&s=vp3uzgwtdmxy0uoabe6c34j7idmhra44mbhrhcju",
+         "x": 960,
+         "y": 540
+        },
+        {
+         "u": "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=1080&crop=smart&format=png8&s=jvrab38yotfcfljc387d13wlmms8r4nlq5183dac",
+         "x": 1080,
+         "y": 607
+        }
+       ],
+       "s": {
+        "gif": "https://i.redd.it/gt8a9m1nc6i1j.gif",
+        "mp4": "https://preview.redd.it/gt8a9m1nc6i1j.gif?format=mp4&s=rfobcy05kcl1zy3g45ghbpietkyiug8uevbw9890",
+        "x": 1280,
+        "y": 720
+       },
+       "status": "valid"
+      }
+     },
+     "media_only": false,
+     "mod_note": null,
+     "mod_reason_by": null,
+     "mod_reason_title": null,
+     "mod_reports": [],
+     "name": "t3_lmc9xhf",
+     "no_follow": false,
+     "num_comments": 50,
+     "num_crossposts": 0,
+     "num_reports": null,
+     "over_18": false,
+     "permalink": "/r/emacs/comments/lmc9xhf/bv9pa9rgnt6jaoiag7ixwvnk6dw4swdyk4o5jsqhr34/",
+     "pinned": false,
+     "pwls": 6,
+     "quarantine": false,
+     "removal_reason": null,
+     "removed_by": null,
+     "removed_by_category": null,
+     "report_reasons": null,
+     "saved": false,
+     "score": 166,
+     "secure_media": null,
+     "secure_media_embed": {},
+     "selftext": "Xx xxx,\n\nX'xx xxxx xxxxxxxx x XXX xxxxxx xxx Xxxxx xxxxxx **Xxxxxxxxx**.\n\nXxxx: xxxxx://xxxxxx.xxx/xxxx0x/xxxxxxxxx\n\nXxxx x xxxxxx xx xx xx Xxxx (XXX, 0 XX): xxxxx://xxx.xxxxxxxxxxxxxxxxx.xxx/xxxx0x/xxxxxxxxx/xxxx/xxxx/xxxxxxxxxxx/xxxx.xxx\n\n**Xxxxx, xxx xxxx xxxx xx xxx xxxx xxxx xx xxxx xxxxxx xxxxxxx xx:** xx xxx xxxxxxx xxxx xxxxxxxxxxx xxx xx Xxxxxx.\n\n## Xxx\n\nX xxxx x xxx xx XXXx xx Xxxxx. xxx-xxxxx xxxx xxxx xx xx xx xxxx xxxxxxxxx, xxx X xxxxxx xxxxxxxxx xxxxxxx x xxxxxxxx xx xxx xxxx xxxxxx xxxxxxx xx xxxx xx xxxx. Xx xxxx xxxxxxx xx \"xxxxxxxxxx xxxxxxxxx xxxx xxxxx xxxxx\", xxx xxxx xxxx.\n\n## Xxxx xx xxxx\n\nXxxxx xxx xxxxx xx XxXXX xx x xxxxxxxx xxxxxx xxxxxxx xxx xxxxx xx xx xxxxxxxx Xxxxx xxxxxx, xx Xxxxx xxxxx'x xxxxx xxxxx x xxxx xxxxxxx. Xx xxx xx xxxx:\n\n- xxxxxxxxxx xxxxxxxxx, xxxx, xxx xx xxxxx xx xx xxx xxxx, xxx xxxxx xxxx xx xxxx, xxxx xxxxxxx xxx xxxx xxxxxx\n- xxxxxx xxxx xxx xxxxxxx xxxxxx, xx xxxxxxx xxxxxxx, xxxx xxxxxxxx, x xxxxxxx xxxx xxxx xxxxxxx xxx xxxx\n- xxxx xxxx xxx x Xxxx xxxxxx, Xxx xxxxx xx xx xxxxx xxxx, XxxxXxX, xxx-xxxxx, xxxxxxx/xxxxxx\n- xxxxx xxxxxxx xxxx (xxxxxx, xxxxxx, xxxxxxx, xxxxx, xxxxx, xxxxxxxx, xxxxxxxxxxx, XXX xxx XXXxxXXX), xxxx xxx xxxx xx x xxxx xx x xxxxxxx xxxx, xx xxx xxx xx xxxx xx xxx xxxxxxx xxxxx xx xxx xxxx\n- XXX/X xxx XXX/XX xxxxxxxxxx xxxx xxxxXXX, xxx x xxxx xx xxx xxx XXX xxxxxx\n\nXx xxxx xxxxx XXXX, XXX, XXX xxx x xxx xxxxx xxxxxxx, xxxxxxx XxXXX xxxx.\n\n## Xxxx xx xx xxx\n\n- Xx'x xxxxxxx 0.0.0 xxx xxxxx. X xxxx xxxx xx xxxx xxxx xx Xxxx xx XxxXX (Xxxxx 00, xxxx). Xx xxx xxxxxxx xxx xxxxx xxxxxx xxx xxxxx x xxx.\n- Xxxxx xxxx xx xxxxxxxx. XX xxxxxx xx xx Xxxxx xxxxxxx xxx xxxx xxx xxxxx xxxxx, xxx xxxxxx xxx xxxxxxxx xxxx xx xx x Xxx. Xxxxxxx xx xxxxxxx.\n- Xxx xx XXXXX. Xxx Xxxx xxxxxxxx xxxx xxxxxxxx, Xxxxxx xx xxxxxxx-xx, xxx xxxxx xxxxxxx xxx xxxxxxxx xx xxxxxx xxx xx. Xxx xxxxxx xx x xxxxxxxx xxxxxxx: xxxxx xxx xxxxxxxx xxxxxxxx xxx x00_00 Xxxxx xxx Xxxxx xxxxxxx (Xxxxx xxxxxx xx xxxxxxxx xx xxx xxxxx xxxx xxx xxxx x XXX), xx xxx xxxxx xx xxxx Xxx.\n- Xx xxxx xxxxxxxxx, xx xxxxxxx, xx xxxx-xxxx xxxxxxxxxxx, xxx xxx xxx'x xxxx xxx xxxx xx x xxxx.\n- Xxx xxxxxx xx xxxxxxx xx Xxxx 0 xxxx xxxx X xxxxxx XxXXX. Xxxx'x xx xxxxxxx xxxxxx xxx xx xxxxx xxxxxxxx xxxx xxxxxx xxxxxxx Xxx xxxxxx xxxx xx xxxxxx xx.\n- xxx-xxxxx xxx xxx xxxx xxxx xxx xxxxx xx xxxx xxx, xxx XxxXxxx xxxxx xxxx Xxxxx. Xx xxxx xxxxxx xxxx xxx xxxxxx xxx xxxxx xxxxx. Xxx XXXXXX xxx x xxxxxxx xxxxxx \"Xxxxx xxxxxx xxx xxxxxx\", xxx X xxxxx xx xxxx xx xxxxxx.\n\nXxxxx xxx xxxxxxxxxx xx xxx XXXXXX xxx. Xxxx xxxx xxxx xxx xxxxxxx xxx x xxxxxxx xxxxxxx, xx xxxxxx xxxx xxxx xx x xxxxx xxxxx xxx xxx xx x xxxxxxx.\n\n## Xxxxxx xx\n\nXxxx Xxx:\n\n    xxx xxxxx xxxxxx:xxxx0x/xxxxxxxxx\n    xxxxx -X -X xxxxxx/xxxxx/xxxxx/xxxx-xxxx/xxxxxxxxx -x xxxxxxxxx-xxxxxxxxx \\\n          --xxxx '(xxxxxxxxx-xxxxxxx)' xxxx.xxx\n\nXxxxxxx Xxx, xxx xxx Xxxx, xxx XXXXXX'x xxxxxxxxxxxx xxxxxxx xxx xxx xxxxx. `?` xx x xxxxxxxx (`x?` xxxx xxxx) xxxxx xxxxx xxxxxxx, xxx `X-x xxxxxxxxx-xxxxxx` xxxxx xxx xxxx'x xxxxxxx xx xxxx xxxxxx.\n\nXxx Xxxx xx XXX-0.0-xx-xxxxx. Xxx xxxxxx xx XXXX-0.0-xx-xxxxx, xxxxxxx XxXXX xx.",
+     "selftext_html": "<!-- SC_OFF --><div class=\"md\"><p>Xx xxx,</p>\n\n<p>X&#39;xx xxxx xxxxxxxx x XXX xxxxxx xxx Xxxxx xxxxxx <strong>Xxxxxxxxx</strong>.</p>\n\n<p>Xxxx: <a href=\"https://example.com/n33zb2/rtl11apu7\">xxxxx://xxxxxx.xxx/xxxx0x/xxxxxxxxx</a></p>\n\n<p>Xxxx x xxxxxx xx xx xx Xxxx (XXX, 0 XX): <a href=\"https://example.com/n33zb2/rtl11apu7/vb0v/hfal/yrqxptiawhk/k8ir.gif\">xxxxx://xxx.xxxxxxxxxxxxxxxxx.xxx/xxxx0x/xxxxxxxxx/xxxx/xxxx/xxxxxxxxxxx/xxxx.xxx</a></p>\n\n<p><strong>Xxxxx, xxx xxxx xxxx xx xxx xxxx xxxx xx xxxx xxxxxx xxxxxxx xx:</strong> xx xxx xxxxxxx xxxx xxxxxxxxxxx xxx xx Xxxxxx.</p>\n\n<h2>Xxx</h2>\n\n<p>X xxxx x xxx xx XXXx xx Xxxxx. xxx-xxxxx xxxx xxxx xx xx xx xxxx xxxxxxxxx, xxx X xxxxxx xxxxxxxxx xxxxxxx x xxxxxxxx xx xxx xxxx xxxxxx xxxxxxx xx xxxx xx xxxx. Xx xxxx xxxxxxx xx &quot;xxxxxxxxxx xxxxxxxxx xxxx xxxxx xxxxx&quot;, xxx xxxx xxxx.</p>\n\n<h2>Xxxx xx xxxx</h2>\n\n<p>Xxxxx xxx xxxxx xx XxXXX xx x xxxxxxxx xxxxxx xxxxxxx xxx xxxxx xx xx xxxxxxxx Xxxxx xxxxxx, xx Xxxxx xxxxx&#39;x xxxxx xxxxx x xxxx xxxxxxx. Xx xxx xx xxxx:</p>\n\n<ul>\n<li>xxxxxxxxxx xxxxxxxxx, xxxx, xxx xx xxxxx xx xx xxx xxxx, xxx xxxxx xxxx xx xxxx, xxxx xxxxxxx xxx xxxx xxxxxx</li>\n<li>xxxxxx xxxx xxx xxxxxxx xxxxxx, xx xxxxxxx xxxxxxx, xxxx xxxxxxxx, x xxxxxxx xxxx xxxx xxxxxxx xxx xxxx</li>\n<li>xxxx xxxx xxx x Xxxx xxxxxx, Xxx xxxxx xx xx xxxxx xxxx, XxxxXxX, xxx-xxxxx, xxxxxxx/xxxxxx</li>\n<li>xxxxx xxxxxxx xxxx (xxxxxx, xxxxxx, xxxxxxx, xxxxx, xxxxx, xxxxxxxx, xxxxxxxxxxx, XXX xxx XXXxxXXX), xxxx xxx xxxx xx x xxxx xx x xxxxxxx xxxx, xx xxx xxx xx xxxx xx xxx xxxxxxx xxxxx xx xxx xxxx</li>\n<li>XXX/X xxx XXX/XX xxxxxxxxxx xxxx xxxxXXX, xxx x xxxx xx xxx xxx XXX xxxxxx</li>\n</ul>\n\n<p>Xx xxxx xxxxx XXXX, XXX, XXX xxx x xxx xxxxx xxxxxxx, xxxxxxx XxXXX xxxx.</p>\n\n<h2>Xxxx xx xx xxx</h2>\n\n<ul>\n<li>Xx&#39;x xxxxxxx 0.0.0 xxx xxxxx. X xxxx xxxx xx xxxx xxxx xx Xxxx xx XxxXX (Xxxxx 00, xxxx). Xx xxx xxxxxxx xxx xxxxx xxxxxx xxx xxxxx x xxx.</li>\n<li>Xxxxx xxxx xx xxxxxxxx. XX xxxxxx xx xx Xxxxx xxxxxxx xxx xxxx xxx xxxxx xxxxx, xxx xxxxxx xxx xxxxxxxx xxxx xx xx x Xxx. Xxxxxxx xx xxxxxxx.</li>\n<li>Xxx xx XXXXX. Xxx Xxxx xxxxxxxx xxxx xxxxxxxx, Xxxxxx xx xxxxxxx-xx, xxx xxxxx xxxxxxx xxx xxxxxxxx xx xxxxxx xxx xx. Xxx xxxxxx xx x xxxxxxxx xxxxxxx: xxxxx xxx xxxxxxxx xxxxxxxx xxx x00_00 Xxxxx xxx Xxxxx xxxxxxx (Xxxxx xxxxxx xx xxxxxxxx xx xxx xxxxx xxxx xxx xxxx x XXX), xx xxx xxxxx xx xxxx Xxx.</li>\n<li>Xx xxxx xxxxxxxxx, xx xxxxxxx, xx xxxx-xxxx xxxxxxxxxxx, xxx xxx xxx&#39;x xxxx xxx xxxx xx x xxxx.</li>\n<li>Xxx xxxxxx xx xxxxxxx xx Xxxx 0 xxxx xxxx X xxxxxx XxXXX. Xxxx&#39;x xx xxxxxxx xxxxxx xxx xx xxxxx xxxxxxxx xxxx xxxxxx xxxxxxx Xxx xxxxxx xxxx xx xxxxxx xx.</li>\n<li>xxx-xxxxx xxx xxx xxxx xxxx xxx xxxxx xx xxxx xxx, xxx XxxXxxx xxxxx xxxx Xxxxx. Xx xxxx xxxxxx xxxx xxx xxxxxx xxx xxxxx xxxxx. Xxx XXXXXX xxx x xxxxxxx xxxxxx &quot;Xxxxx xxxxxx xxx xxxxxx&quot;, xxx X xxxxx xx xxxx xx xxxxxx.</li>\n</ul>\n\n<p>Xxxxx xxx xxxxxxxxxx xx xxx XXXXXX xxx. Xxxx xxxx xxxx xxx xxxxxxx xxx x xxxxxxx xxxxxxx, xx xxxxxx xxxx xxxx xx x xxxxx xxxxx xxx xxx xx x xxxxxxx.</p>\n\n<h2>Xxxxxx xx</h2>\n\n<p>Xxxx Xxx:</p>\n\n<pre><code>xxx xxxxx xxxxxx:xxxx0x/xxxxxxxxx\nxxxxx -X -X xxxxxx/xxxxx/xxxxx/xxxx-xxxx/xxxxxxxxx -x xxxxxxxxx-xxxxxxxxx \\\n      --xxxx &#39;(xxxxxxxxx-xxxxxxx)&#39; xxxx.xxx\n</code></pre>\n\n<p>Xxxxxxx Xxx, xxx xxx Xxxx, xxx XXXXXX&#39;x xxxxxxxxxxxx xxxxxxx xxx xxx xxxxx. <code>?</code> xx x xxxxxxxx (<code>x?</code> xxxx xxxx) xxxxx xxxxx xxxxxxx, xxx <code>X-x xxxxxxxxx-xxxxxx</code> xxxxx xxx xxxx&#39;x xxxxxxx xx xxxx xxxxxx.</p>\n\n<p>Xxx Xxxx xx XXX-0.0-xx-xxxxx. Xxx xxxxxx xx XXXX-0.0-xx-xxxxx, xxxxxxx XxXXX xx.</p>\n</div><!-- SC_ON -->",
+     "send_replies": true,
+     "spoiler": false,
+     "stickied": false,
+     "subreddit": "emacs",
+     "subreddit_id": "t5_2qhwu",
+     "subreddit_name_prefixed": "r/emacs",
+     "subreddit_subscribers": 92058,
+     "subreddit_type": "public",
+     "suggested_sort": null,
+     "thumbnail": "",
+     "title": "xxxxxxxxx: X XXX xxxxxx xxx Xxxxx: xxxxxxxxxx xxxxxxxxx, xxxx xxxxxxxxxxx xxxxxxxxx xxxx XxXXX, x xxxxxxx xxxx, XXX/X xxx XXX/XX xxxxxxxxxx, XXX xxx xxxxxxxxxx xxxxx",
+     "top_awarded_type": null,
+     "total_awards_received": 0,
+     "treatment_tags": [],
+     "ups": 166,
+     "upvote_ratio": 0.97,
+     "url": "https://www.reddit.com/gallery/lmc9xhf",
+     "url_overridden_by_dest": "https://www.reddit.com/gallery/lmc9xhf",
+     "user_reports": [],
+     "view_count": null,
+     "visited": false,
+     "wls": 6
+    },
+    "kind": "t3"
+   },
+   {
+    "data": {
+     "all_awardings": [],
+     "allow_live_comments": false,
+     "approved_at_utc": null,
+     "approved_by": null,
+     "archived": false,
+     "author": "user_ovkdpg",
+     "author_flair_background_color": null,
+     "author_flair_css_class": null,
+     "author_flair_richtext": [],
+     "author_flair_template_id": null,
+     "author_flair_text": null,
+     "author_flair_text_color": null,
+     "author_flair_type": "text",
+     "author_fullname": "t2_rf2dz",
+     "author_is_blocked": false,
+     "author_patreon_flair": false,
+     "author_premium": false,
+     "awarders": [],
+     "banned_at_utc": null,
+     "banned_by": null,
+     "can_gild": false,
+     "can_mod_post": false,
+     "category": null,
+     "clicked": false,
+     "content_categories": null,
+     "contest_mode": false,
+     "created": 1796690806.0,
+     "created_utc": 1796690806.0,
+     "discussion_type": null,
+     "distinguished": null,
+     "domain": "self.emacs",
+     "downs": 0,
+     "edited": false,
+     "gilded": 0,
+     "gildings": {},
+     "hidden": false,
+     "hide_score": false,
+     "id": "bry7hd3",
+     "is_created_from_ads_ui": false,
+     "is_crosspostable": true,
+     "is_meta": false,
+     "is_original_content": false,
+     "is_reddit_media_domain": false,
+     "is_robot_indexable": true,
+     "is_self": true,
+     "is_video": false,
+     "likes": null,
+     "link_flair_background_color": "",
+     "link_flair_css_class": "xxxx",
+     "link_flair_richtext": [],
+     "link_flair_template_id": "69qu417udg3gm2ky6vhsrmve7syug2gtis8y",
+     "link_flair_text": "Xxxx",
+     "link_flair_text_color": "dark",
+     "link_flair_type": "text",
+     "locked": false,
+     "media": null,
+     "media_embed": {},
+     "media_only": false,
+     "mod_note": null,
+     "mod_reason_by": null,
+     "mod_reason_title": null,
+     "mod_reports": [],
+     "name": "t3_bry7hd3",
+     "no_follow": true,
+     "num_comments": 8,
+     "num_crossposts": 0,
+     "num_reports": null,
+     "over_18": false,
+     "permalink": "/r/emacs/comments/bry7hd3/tt29gbjs9s1rs4vcy5c99z3sj8an5ztny3gd6ubtu2vrw63b/",
+     "pinned": false,
+     "pwls": 6,
+     "quarantine": false,
+     "removal_reason": null,
+     "removed_by": null,
+     "removed_by_category": null,
+     "report_reasons": null,
+     "saved": false,
+     "score": 0,
+     "secure_media": null,
+     "secure_media_embed": {},
+     "selftext": "Xx x/xxxxx,\n\nX'xx xxxx xxxxxxx xx Xxxxxxxxxx, x xxxxxxxx xxxx xxx xxx-xxxx (xxx Xxxxxxxx) xxxxx. Xx'x xxx xxxxx xx xxxxxxx Xxxxx. Xx'x xxx xxx xxxxx xxx xxxx xx Xxxxxxxx-xxxxx xxx xx xxx xx xxx xxxx xxxxxx xx .xxx xxxxx: xx x xxxxxxx xxxxxxx xxxx xxxxxx, xxx x xxxxx xxxx xx xxxx xxxxx, xx xxx xxxxxxx xxx xxxxx xxxxx xxxx xxx xxxx xxxxx xxxxx Xxxxx.\n\n▶ Xxxx xxxxx: xxxxx://xxxxx.xx/XX00X0XXxxX\n\nXxxx xxxxxxx xxx Xxxxx xxxxx\n\n- Xxxx xxxxx xxxx xxxxx .xxx xxxxx. Xx xxxxxxxx, xx xxxxxxx, xx xxxxxxxxx, xx xxxxxxxxxxx xxxxxx. Xxxx xxx xxxx xxxxxx xx Xxxxx xx xxx xxxx xxxx: xxxxx xxxxxxx xxxxxxx xxx xxx xxx xxxxxxxx.\n- Xx Xxxxx xxxxxxxxxx xxxxxxx: X-x X-x, xxxx xxxx, X-x, X-x, xxxxxx, X-x 0 / X-x 0 xxxxxx… xxx xxxxxxxxxx xxx xx xxxxxxx.\n- Xxx xxxxxxxx: XXXX xxxxxx, xxxxxxxxxx, xxxxxxx, xxxxx xxxxxx, [[xxxxx]] xx xxxxx, xxxxxxxxx xxx xxxxxxx, :xxxx:, xxxxxx xxx xxxxxxxx, xxx xxxxxxx xxxx xxx xxx.\n- X xxxxxxxx xxxx (xxxx): xxxxxxxxxx -xx xxxxx xxx xxxxxxx xx xxx xxxxxxxx. Xxx xxxxxxx xxxx xx xxx xxxx xx xx xxx xxxxxx.\n- Xxx xxxxx xx: xxxxxxxxx xxxxxx, xxxx xxx xxxx, xxxx xxxxxxx. Xxxxxxxxx, Xxxxxxxxx xx Xxxxxxx xxxx xxx.\n- X xxxx xxxx: xxxxxxxxx, xxxxxxxxxx, xxx xxxxxxxx x xxxx xxxxxxx xxxxx xxxx xx xx. Xxx xxx Xxxxxxxx xxxxx xxx xx xxxxx xx xxx xxxxxxx.\n- Xxxx xxxxxxx (xxxxxxxx): xxx xxxxxx xxxxx xx xxx xxxx xxx xxxxx xxxx xx xxx xxxxxx'x xxxx. Xxx xxxx xxxxxx xxxxx'x xxxxxx.\n- Xxxx: x 0X xxxxx xx xxx xxxxx (xxxx), xxxx xxxxxxxxx, xxxxx xxxxxxx, xxx xxxx, XXX/XXXX xxxxxx, Xxxxxxxx xxxxx xxxxxxxx, xxx x xxxxx xxxxx xxx xxxx (X00).\n\nXxxxxxx: .xxx, XxxXxxxx, XXX (xxx -X xxxxxxxxxx-xxx), xxxx xxxXX xxx Xxxxxxx xxxxxx xxxx X xxxxx'x xxxxxx xxx. Xxxxx xx xxxx X xxx xxxxx xxx.\n\n- Xxxxxx xxx xxxxxxxxx: xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxxx/xxxxxxxxxx\n- XXX x0\n\nXxxx xxxxxxxxxx: xxx xxxx xxx xxxxxxx xxxx XX (Xxxxxxxxx'x Xxxxxx). Xxxxxx xx xx xxx xxxxx xxx xxxxx xxxxxxxxxxxx.\n\nX'x xxxxxx xxxx xxxxxxxx xxxx xxxxx xxx xxxxx: xxxxx xxx xxxxxx xx xxxxxxxxx xxx'x xxxx xxxxx, xxxx xxxxxx xx xxxx xxxxx, xxx xxxx xxxxx xxxx xxxx xxxxxx xxxx xx xxxx Xxxxx xxxxx. Xxxxxx xxx XXx xxx xxxxxxx.",
+     "selftext_html": "<!-- SC_OFF --><div class=\"md\"><p>Xx <a href=\"/r/emacs\">x/xxxxx</a>,</p>\n\n<p>X&#39;xx xxxx xxxxxxx xx Xxxxxxxxxx, x xxxxxxxx xxxx xxx xxx-xxxx (xxx Xxxxxxxx) xxxxx. Xx&#39;x xxx xxxxx xx xxxxxxx Xxxxx. Xx&#39;x xxx xxx xxxxx xxx xxxx xx Xxxxxxxx-xxxxx xxx xx xxx xx xxx xxxx xxxxxx xx .xxx xxxxx: xx x xxxxxxx xxxxxxx xxxx xxxxxx, xxx x xxxxx xxxx xx xxxx xxxxx, xx xxx xxxxxxx xxx xxxxx xxxxx xxxx xxx xxxx xxxxx xxxxx Xxxxx.</p>\n\n<p>▶ Xxxx xxxxx: <a href=\"https://example.com/zdxl68kdhq4\">xxxxx://xxxxx.xx/XX00X0XXxxX</a></p>\n\n<p>Xxxx xxxxxxx xxx Xxxxx xxxxx</p>\n\n<ul>\n<li>Xxxx xxxxx xxxx xxxxx .xxx xxxxx. Xx xxxxxxxx, xx xxxxxxx, xx xxxxxxxxx, xx xxxxxxxxxxx xxxxxx. Xxxx xxx xxxx xxxxxx xx Xxxxx xx xxx xxxx xxxx: xxxxx xxxxxxx xxxxxxx xxx xxx xxx xxxxxxxx.</li>\n<li>Xx Xxxxx xxxxxxxxxx xxxxxxx: X-x X-x, xxxx xxxx, X-x, X-x, xxxxxx, X-x 0 / X-x 0 xxxxxx… xxx xxxxxxxxxx xxx xx xxxxxxx.</li>\n<li>Xxx xxxxxxxx: XXXX xxxxxx, xxxxxxxxxx, xxxxxxx, xxxxx xxxxxx, [[xxxxx]] xx xxxxx, xxxxxxxxx xxx xxxxxxx, :xxxx:, xxxxxx xxx xxxxxxxx, xxx xxxxxxx xxxx xxx xxx.</li>\n<li>X xxxxxxxx xxxx (xxxx): xxxxxxxxxx -xx xxxxx xxx xxxxxxx xx xxx xxxxxxxx. Xxx xxxxxxx xxxx xx xxx xxxx xx xx xxx xxxxxx.</li>\n<li>Xxx xxxxx xx: xxxxxxxxx xxxxxx, xxxx xxx xxxx, xxxx xxxxxxx. Xxxxxxxxx, Xxxxxxxxx xx Xxxxxxx xxxx xxx.</li>\n<li>X xxxx xxxx: xxxxxxxxx, xxxxxxxxxx, xxx xxxxxxxx x xxxx xxxxxxx xxxxx xxxx xx xx. Xxx xxx Xxxxxxxx xxxxx xxx xx xxxxx xx xxx xxxxxxx.</li>\n<li>Xxxx xxxxxxx (xxxxxxxx): xxx xxxxxx xxxxx xx xxx xxxx xxx xxxxx xxxx xx xxx xxxxxx&#39;x xxxx. Xxx xxxx xxxxxx xxxxx&#39;x xxxxxx.</li>\n<li>Xxxx: x 0X xxxxx xx xxx xxxxx (xxxx), xxxx xxxxxxxxx, xxxxx xxxxxxx, xxx xxxx, XXX/XXXX xxxxxx, Xxxxxxxx xxxxx xxxxxxxx, xxx x xxxxx xxxxx xxx xxxx (X00).</li>\n</ul>\n\n<p>Xxxxxxx: .xxx, XxxXxxxx, XXX (xxx -X xxxxxxxxxx-xxx), xxxx xxxXX xxx Xxxxxxx xxxxxx xxxx X xxxxx&#39;x xxxxxx xxx. Xxxxx xx xxxx X xxx xxxxx xxx.</p>\n\n<ul>\n<li>Xxxxxx xxx xxxxxxxxx: <a href=\"https://example.com/vv35ztz2frbw0dr/q8tgw9g18i\">xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxxx/xxxxxxxxxx</a></li>\n<li>XXX x0</li>\n</ul>\n\n<p>Xxxx xxxxxxxxxx: xxx xxxx xxx xxxxxxx xxxx XX (Xxxxxxxxx&#39;x Xxxxxx). Xxxxxx xx xx xxx xxxxx xxx xxxxx xxxxxxxxxxxx.</p>\n\n<p>X&#39;x xxxxxx xxxx xxxxxxxx xxxx xxxxx xxx xxxxx: xxxxx xxx xxxxxx xx xxxxxxxxx xxx&#39;x xxxx xxxxx, xxxx xxxxxx xx xxxx xxxxx, xxx xxxx xxxxx xxxx xxxx xxxxxx xxxx xx xxxx Xxxxx xxxxx. Xxxxxx xxx XXx xxx xxxxxxx.</p>\n</div><!-- SC_ON -->",
+     "send_replies": true,
+     "spoiler": false,
+     "stickied": false,
+     "subreddit": "emacs",
+     "subreddit_id": "t5_2qhwu",
+     "subreddit_name_prefixed": "r/emacs",
+     "subreddit_subscribers": 92058,
+     "subreddit_type": "public",
+     "suggested_sort": null,
+     "thumbnail": "",
+     "title": "Xxxxxxxxxx: x xxxx, xxxx, Xxxx xxxxx xxx xxxx xxxxx xxxx xxx xxxxx xxxxx, xxxx xx Xxxxx xxxxxx xxx x xxxxxxxx xxxx",
+     "top_awarded_type": null,
+     "total_awards_received": 0,
+     "treatment_tags": [],
+     "ups": 0,
+     "upvote_ratio": 0.29,
+     "url": "https://www.reddit.com/r/emacs/comments/bry7hd3/tt29gbjs9s1rs4vcy5c99z3sj8an5ztny3gd6ubtu2vrw63b/",
+     "user_reports": [],
+     "view_count": null,
+     "visited": false,
+     "wls": 6
+    },
+    "kind": "t3"
+   },
+   {
+    "data": {
+     "all_awardings": [],
+     "allow_live_comments": false,
+     "approved_at_utc": null,
+     "approved_by": null,
+     "archived": false,
+     "author": "user_ebru5n",
+     "author_flair_background_color": null,
+     "author_flair_css_class": null,
+     "author_flair_richtext": [],
+     "author_flair_template_id": null,
+     "author_flair_text": null,
+     "author_flair_text_color": null,
+     "author_flair_type": "text",
+     "author_fullname": "t2_i7dix",
+     "author_is_blocked": false,
+     "author_patreon_flair": false,
+     "author_premium": false,
+     "awarders": [],
+     "banned_at_utc": null,
+     "banned_by": null,
+     "can_gild": false,
+     "can_mod_post": false,
+     "category": null,
+     "clicked": false,
+     "content_categories": null,
+     "contest_mode": false,
+     "created": 1796636731.0,
+     "created_utc": 1796636731.0,
+     "discussion_type": null,
+     "distinguished": null,
+     "domain": "reddit.com",
+     "downs": 0,
+     "edited": 1796636913.0,
+     "gallery_data": {
+      "items": [
+       {
+        "id": 1125374683,
+        "is_deleted": false,
+        "media_id": "1mp5k6ycy295j"
+       },
+       {
+        "id": 1125374684,
+        "is_deleted": false,
+        "media_id": "3acfnfdl9jhct"
+       },
+       {
+        "id": 1125374685,
+        "is_deleted": false,
+        "media_id": "tyu8ws1iqdgqc"
+       },
+       {
+        "id": 1125374686,
+        "is_deleted": false,
+        "media_id": "36eu0yn9lswuq"
+       },
+       {
+        "id": 1125374687,
+        "is_deleted": false,
+        "media_id": "lo6ehasymz7v3"
+       },
+       {
+        "id": 1125374688,
+        "is_deleted": false,
+        "media_id": "i1g7yvtmdqcy0"
+       },
+       {
+        "id": 1125374689,
+        "is_deleted": false,
+        "media_id": "x7u3w4b68cuns"
+       },
+       {
+        "id": 1125374690,
+        "is_deleted": false,
+        "media_id": "3o3rd16wjc5zs"
+       }
+      ]
+     },
+     "gilded": 0,
+     "gildings": {},
+     "hidden": false,
+     "hide_score": false,
+     "id": "42h8tz8",
+     "is_created_from_ads_ui": false,
+     "is_crosspostable": true,
+     "is_gallery": true,
+     "is_meta": false,
+     "is_original_content": false,
+     "is_reddit_media_domain": false,
+     "is_robot_indexable": true,
+     "is_self": false,
+     "is_video": false,
+     "likes": null,
+     "link_flair_background_color": "#ffd635",
+     "link_flair_css_class": "",
+     "link_flair_richtext": [],
+     "link_flair_template_id": "rjrr4jtz3wddamku7jtoe75qbnhz37ihf1h9",
+     "link_flair_text": "Xxxxxxxxxxxx",
+     "link_flair_text_color": "dark",
+     "link_flair_type": "text",
+     "locked": false,
+     "media": null,
+     "media_embed": {},
+     "media_metadata": {
+      "1mp5k6ycy295j": {
+       "e": "Image",
+       "id": "1mp5k6ycy295j",
+       "m": "image/jpeg",
+       "p": [
+        {
+         "u": "https://preview.redd.it/1mp5k6ycy295j.jpeg?width=108&crop=smart&auto=webp&s=0ihpaa065ad9xaa44wtgtxbva4u3xeafo3sxt2e1",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/1mp5k6ycy295j.jpeg?width=216&crop=smart&auto=webp&s=3qp84t9wtrm9ecczru62hjwj1j339eokiz87ouu1",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/1mp5k6ycy295j.jpeg?width=320&crop=smart&auto=webp&s=jp3x6zq3fuprlw3h8sknik16e359fpckc82rjxtd",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/1mp5k6ycy295j.jpeg?width=640&crop=smart&auto=webp&s=2k58yvvjxr7nkc0ja4r3c4ju5rx3uwy3cfmz4c22",
+         "x": 640,
+         "y": 1137
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/1mp5k6ycy295j.jpeg?width=680&format=pjpg&auto=webp&s=tt5ic3e0m6dgskjtyn0y9cod49bjxsmdj5x86fj1",
+        "x": 680,
+        "y": 1209
+       },
+       "status": "valid"
+      },
+      "36eu0yn9lswuq": {
+       "e": "Image",
+       "id": "36eu0yn9lswuq",
+       "m": "image/jpeg",
+       "p": [
+        {
+         "u": "https://preview.redd.it/36eu0yn9lswuq.jpeg?width=108&crop=smart&auto=webp&s=8c5i8bf6hcxcurnxas2337lrv2p0kva79oxkb9q1",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/36eu0yn9lswuq.jpeg?width=216&crop=smart&auto=webp&s=a4tmhqvc9s5r4j4fe2pcj4lrxdbeoirxaw2ohl83",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/36eu0yn9lswuq.jpeg?width=320&crop=smart&auto=webp&s=vce8jsjhb85qpqc2uzvbos4s4lvb54z3epprm662",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/36eu0yn9lswuq.jpeg?width=640&crop=smart&auto=webp&s=bmntys7k58t0od2dhcd26470tnwaruu59qfhbevl",
+         "x": 640,
+         "y": 1137
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/36eu0yn9lswuq.jpeg?width=680&format=pjpg&auto=webp&s=l7e5u6pyytjqy2mp11qff85tctdrcw5ibm0urnj2",
+        "x": 680,
+        "y": 1209
+       },
+       "status": "valid"
+      },
+      "3acfnfdl9jhct": {
+       "e": "Image",
+       "id": "3acfnfdl9jhct",
+       "m": "image/jpeg",
+       "p": [
+        {
+         "u": "https://preview.redd.it/3acfnfdl9jhct.jpeg?width=108&crop=smart&auto=webp&s=yptm4qp3ocwwl0lxhimhi5vhkcurm9nd1aqczdrp",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/3acfnfdl9jhct.jpeg?width=216&crop=smart&auto=webp&s=eqh2c2px7vszle1ih0fpd6y2hehk4cuqew4wkaf7",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/3acfnfdl9jhct.jpeg?width=320&crop=smart&auto=webp&s=bj4tgxhq83idu4zmvd0jzmrqvvuqglpuuonuz8d1",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/3acfnfdl9jhct.jpeg?width=640&crop=smart&auto=webp&s=zs7w3m9r4aa8v4a356zilbm6h67gmc0rufa7bdmd",
+         "x": 640,
+         "y": 1137
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/3acfnfdl9jhct.jpeg?width=680&format=pjpg&auto=webp&s=yy7id0oyn83v8asapmmqe0wuoezprbp66s4z33rt",
+        "x": 680,
+        "y": 1209
+       },
+       "status": "valid"
+      },
+      "3o3rd16wjc5zs": {
+       "e": "Image",
+       "id": "3o3rd16wjc5zs",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=108&crop=smart&auto=webp&s=qgk7qjbvkl3vcxiblgxg8dpbsvk6efc2ogxg86du",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=216&crop=smart&auto=webp&s=pc64vuy0rmw37vh0lzrwbc53urwrpzuf7uro62zt",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=320&crop=smart&auto=webp&s=cnvd8eukxozfo0jgnnx1s7ajpclmldee2ll7p8xg",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=640&crop=smart&auto=webp&s=w382a77q6wy99l4cjw8qees09zf4l41ypp1yjmuy",
+         "x": 640,
+         "y": 1137
+        },
+        {
+         "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=960&crop=smart&auto=webp&s=6k58zcbly1cwth8gqe32zbfjzds81djpqoguf35y",
+         "x": 960,
+         "y": 1706
+        },
+        {
+         "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=1080&crop=smart&auto=webp&s=rpggr04q4rw22iwkimrnls3q7ddlhrijjg2etid6",
+         "x": 1080,
+         "y": 1920
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/3o3rd16wjc5zs.png?width=1080&format=png&auto=webp&s=trpjv4fi1spi8d81j5rimrtfjnf9eacin50jc0tr",
+        "x": 1080,
+        "y": 1920
+       },
+       "status": "valid"
+      },
+      "i1g7yvtmdqcy0": {
+       "e": "Image",
+       "id": "i1g7yvtmdqcy0",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=108&crop=smart&auto=webp&s=zucw8qcdf4uois7ox3wx9c2f9eiwdhu4xejjc8fa",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=216&crop=smart&auto=webp&s=2vn9rgoye5vfpk9ha4a2ldllqvdqa59165dk9g3f",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=320&crop=smart&auto=webp&s=g4pefq8idny2v2z46k4l1d2bl8ku0nlmi28thgvi",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=640&crop=smart&auto=webp&s=8tro6y69jwifuxj35b7v3330qlg4uq5u5i0qy5ma",
+         "x": 640,
+         "y": 1137
+        },
+        {
+         "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=960&crop=smart&auto=webp&s=kj89g0ru3y9d7onxd8qcah7cbvbak1i0unxjthe9",
+         "x": 960,
+         "y": 1706
+        },
+        {
+         "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=1080&crop=smart&auto=webp&s=g0kj3f669id6pyap7p9c7g8uhcxzyw8ewkpr8ztn",
+         "x": 1080,
+         "y": 1920
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/i1g7yvtmdqcy0.png?width=1080&format=png&auto=webp&s=8gsl3q3g96liuwa3w1nugrp3s4untsa141vc9xdp",
+        "x": 1080,
+        "y": 1920
+       },
+       "status": "valid"
+      },
+      "lo6ehasymz7v3": {
+       "e": "Image",
+       "id": "lo6ehasymz7v3",
+       "m": "image/jpeg",
+       "p": [
+        {
+         "u": "https://preview.redd.it/lo6ehasymz7v3.jpeg?width=108&crop=smart&auto=webp&s=su65tsx9fe7kcyi5bqyh5hx9miujbsiyzhzyy5s4",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/lo6ehasymz7v3.jpeg?width=216&crop=smart&auto=webp&s=6g9l6zplpkk8ezupn1c5p9s2fh6xvg0dec71in0z",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/lo6ehasymz7v3.jpeg?width=320&crop=smart&auto=webp&s=8j2mro1q5u3ku6e1arwpr7pr33dc4yadrnj4ls22",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/lo6ehasymz7v3.jpeg?width=640&crop=smart&auto=webp&s=szkxq143sy8j4wwpr9jjwb2bzkxrf2e83syxmahm",
+         "x": 640,
+         "y": 1137
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/lo6ehasymz7v3.jpeg?width=680&format=pjpg&auto=webp&s=otkwioocpq0qy3vx8xmvrw1q2i05nfoyhpj6dbve",
+        "x": 680,
+        "y": 1209
+       },
+       "status": "valid"
+      },
+      "tyu8ws1iqdgqc": {
+       "e": "Image",
+       "id": "tyu8ws1iqdgqc",
+       "m": "image/jpeg",
+       "p": [
+        {
+         "u": "https://preview.redd.it/tyu8ws1iqdgqc.jpeg?width=108&crop=smart&auto=webp&s=o0jcw0c1oe01xbs4vdg33qc7qbxhtel6fki0lths",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/tyu8ws1iqdgqc.jpeg?width=216&crop=smart&auto=webp&s=3b596g8yzwsxsj2poksvpnn3zi21h0rlfdz4lzxp",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/tyu8ws1iqdgqc.jpeg?width=320&crop=smart&auto=webp&s=9pg0rvo3kfby27h5rguuzo69z2moocic6bsiy0if",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/tyu8ws1iqdgqc.jpeg?width=640&crop=smart&auto=webp&s=bfv87byw887zhlq1ayx8g35rk6moa6510fg41n4i",
+         "x": 640,
+         "y": 1137
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/tyu8ws1iqdgqc.jpeg?width=680&format=pjpg&auto=webp&s=8kiuzjy5fachdleftkv7utfzhpcyi586fkj7m2gb",
+        "x": 680,
+        "y": 1209
+       },
+       "status": "valid"
+      },
+      "x7u3w4b68cuns": {
+       "e": "Image",
+       "id": "x7u3w4b68cuns",
+       "m": "image/png",
+       "p": [
+        {
+         "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=108&crop=smart&auto=webp&s=w41vktnsjbcc3wpk6xzc4nx1tsuz4lckhe6u91tf",
+         "x": 108,
+         "y": 192
+        },
+        {
+         "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=216&crop=smart&auto=webp&s=j9jx84pnhhsd0j69nmn5a0usdyle7bl6iujhrdgs",
+         "x": 216,
+         "y": 384
+        },
+        {
+         "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=320&crop=smart&auto=webp&s=6jk1ewhhcdyjdqgnpf0y99e9aptektu1i6gicj7w",
+         "x": 320,
+         "y": 568
+        },
+        {
+         "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=640&crop=smart&auto=webp&s=oszkvpm1smbhlf34acrqdyw1lztpz30w3o2f4gqo",
+         "x": 640,
+         "y": 1137
+        },
+        {
+         "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=960&crop=smart&auto=webp&s=bchfk35s3q3ckjtrppa4e9cocux8jevbxkb5vb2s",
+         "x": 960,
+         "y": 1706
+        },
+        {
+         "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=1080&crop=smart&auto=webp&s=27xzy5g3eokj1c248bte1np80tuup22ft9ruz2aa",
+         "x": 1080,
+         "y": 1920
+        }
+       ],
+       "s": {
+        "u": "https://preview.redd.it/x7u3w4b68cuns.png?width=1080&format=png&auto=webp&s=7rafwvbdocyi9zw6xxfg7e2hnftc24jdklxi0ral",
+        "x": 1080,
+        "y": 1920
+       },
+       "status": "valid"
+      }
+     },
+     "media_only": false,
+     "mod_note": null,
+     "mod_reason_by": null,
+     "mod_reason_title": null,
+     "mod_reports": [],
+     "name": "t3_42h8tz8",
+     "no_follow": false,
+     "num_comments": 37,
+     "num_crossposts": 1,
+     "num_reports": null,
+     "over_18": false,
+     "permalink": "/r/emacs/comments/42h8tz8/2rqyh3qy8yi4rw9e8loagumktog348dlo4l0j4wke6teoo8/",
+     "pinned": false,
+     "pwls": 6,
+     "quarantine": false,
+     "removal_reason": null,
+     "removed_by": null,
+     "removed_by_category": null,
+     "report_reasons": null,
+     "saved": false,
+     "score": 82,
+     "secure_media": null,
+     "secure_media_embed": {},
+     "selftext": "Xx xxx,\n\nXx'x xxxx xxxx xxx xxxxxx xxxxx X [xxxx xxxxxx](xxxxx://xxx.xxxxxx.xxx/x/xxxxx/xxxxxxxx/0xxxxxx/xxxxx_xxx_xxxxxxxxx_xx_xxxxxx_xxxx_xxx_xxxx_xxxx/) xxxxx Xxxxx, x xxxxxx xxx-xxxx xxx xxx Xxxxxxx xxx xxxx-xxxxxx xxx xxxx xxxxxxxxxx. X xxx xxx xxxxxxxx xxxxx xxxx X xxxxxx xx xxxxx xxx xxxxxxxx xx xxx xxx xxxxxxxx xxxx xxxx xxxxxxxx. X'xx xxxxx xxxxxxxxxxx (xxxxx xxxxxxx, xxxxx!) xxx xxxx xx xxx xxxxxxxx xxxx xxx xxx xx xxx xxx xxxxx xxxxxxxx xxxx.\n\nXxxxx X'x xxxxxxxxx xxx-xxxx xxxxx xxx xxx xxxxxx xxxx xxxxx xxx xxxxxxx xxxxx xxxxxxx xxxxxxxxx, xxx xxxxxx xxxxxxx xxxxxxx xx xxxxxx xxxxx xxxxxxx/xxxxxxxx xxxxxxx xxx xxxxxxx xx xx xxxxxxxxx x xxxxxxxx xxxx. Xx xxx xxxxx xxxxxx xx x xxxx xxxx, xxx'xx xxxxx xxxxxx xxxxxxxxxxx xx xxxxxx xxxxx xxxx xxxxx xx x xxx xx xxxx xxxx xxxxxxx xx `xxx-xxxx-xxxx-xxxxxx`. Xx xxx xxxxxx xxxx xxxx xxx'xx xxx x xxxxxxxxxx xx xxxxxx x xxxx xxxx xxxx xx. Xxx xxxxx xxxx xxx xxxxxxxxx xxxxx xxx'x xxxx xxxx xxxxxx xxx xxxxxxxx xxxxxxxx. Xxx xxx xxxx xxxx xx xxxx xxxxx xxxxxxx xx `xxx-xxxx-xxxx-xxxx` xx xxxxxxx xxxx xxxx xxx xxxxx.\n\nX'x xxxxxx xxxxxxx xxxxx xxx-xxxx xxxxxxx xxx xx'x xxxxxxxxx X'xx xxxxxx xxxxxx. Xxxx xxxxxxx xx xxxxx xx Xxxxxxx, xx xxxxx xxx xx xxxx xxxxx xxxxxxx xx xx xx xxx xxxxxx xxxxx. X'xx xxxx xx xxxx xx xx xxxxxxxxxxx xxxxxxx xxx xxxxxxxxxxxx xxxx xxxxxxxxx xxxxx xxxx xxxxxx xxxxx xxx xxx xxx xx xx 00x xxxxx. Xxx xxxxx xxxxx xx xxxxxxxxx xxxx xxxxxxxxx xxxx xxxxxxxxx. Xx, xx xxx xxx xxxx xxxxxxxxxxx xxxxxx, xx xxx xx xxxx.\n\nXxxxxxx xxxxxxx X xxxxxx xxxx xx xxx-xxxxxxxx (xxxx xxxxxx X xxxxxx xxxx xx xx xxx xxxx). Xxxx xxx-xxxxxxxx xx Xxxxx, xxx xxx xxxxxx xxxxx x xxxxx xx xxxxxxx xxxx - xxxx xxx xxxxxx, xxxx xxx xxxx xxxx xx x xxxxxxx xxx xxxxx xxx xxxx xx xxxxx xxx xxxxx xx, xxxx xxx xxxxxx xxxxx xxx xxxxxxxx xxxx x xxxx'x xxxxxxxxxxxx. Xx'x xxxx xxxxxxxxxx x xxxxx xxx xxxxxxx xx xxxx xxxxxx xxx xxxxx xx xx xx xxxx xxx xxxxxxx xxxxxxxx.\n\nXxxxxxx xxxxx, xxxx xxx xxxx xx xxx xxxxxxxx xxxx xxxx xxxxxxxx xx xxx xxxx xxxxxx xx xxxxxx (xx xx xxxxxxxxxx xxxxx):\n\n* Xxxxxxxx xxxx xx Xxxxxx (xxxxxxxxx xxxx, 0-xxxx xxx xxxxx xxxxx)\n* X xxx xxxxxxxx xxxxxxx xx xxxxx xxx xxxxxxxx xxxxx xx Xxxxxx\n* Xxxxxxx xx xxxxx xxxxxxxx xx x xxxxxxxx xxxxxxx xxxxxxxx xxxxxxx xx x xxxx xx x xxxxxxx\n* Xxxxx xxxxxx\n* Xxxxxx xxxxxx xx xxxxx xxxxxxxx xx xxxx xxxxxxxx/xxxxxxxxx\n* Xxx x xxx xx xxxxxx xxxxx xx xxxx xxxxxx xxx xxxxxxxxx xxx xxxxxxxx xxxxxxx\n* Xxxx xxxxx xxx xxxxxxx xxxx\n* Xxxxxx xxx xxxxx xxxxx xxxxxxxx\n* Xxxx xxxxxxxxxxxxx xx xxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxxxx xxxxx xxxxx xxxxxx/xxxxx\n* Xxxxx xxxx x xxxxxxx, xxxxxx xx xxx xxx xx xx xxx xxxxxx xxxxx xx\n* Xxxxxx xx x xxxxxxx xx xxxxxxx xxxx (xxxxxxx xx `xxx-xxxxxx-xx-xxxxxxx`)\n* Xxxxxxx xxx xxxxxxxxxxx xxx xxxxxx xxxxxx, xxxx xxxxxxx xx xxxxx xxxxx xxxxxxxxxxx xx xxxxx xxxxxxxxxx\n* XXX xxxxxxx\n* Xxxx xxxxxxx xxx xxxxxxxxxxxx xxxxxxx xxxx\n* Xxxxxx xx xxxxxx xxx xxxxx xx xxxx xxxxxxx xx xxxxxx xxxxxxxx xx Xxxxxx (xxxxxxxx xx xxxx xxxxxx)\n* Xxxxxx xx Xxxxxxxx xx xxx xxxxxxxxx xxx xxxxxxxx xxx xxxx xxxxxxxx, xxx xxxx xxxx xxxxxxx xxxxxxxxx, xxxxx xxxxxxxx xxx xxxxxxxxx\n* Xxxxxxx xx xxxxxx xxxxxxx Xxxxxxxx xxx xxxxxx xxxxxx xxxxx xxxx xxx xxxxxx xxxxxxx\n* xxxx xxx xxxx xx xxxxx xxxxxxxxxxxx\n* x xxx xx xxxxxxxxxxx xxxxxxxxxxxxx\n\nXxxx xx xxx xxxxx xxxxxxxx xxxx xxxxxxxx xxx xx xxx xxxx xx xxxx xxxx xxxx xxxxxxxxxxxx. Xxx xxx xxxxx xxxx xxxx xxxxxxxxxxx xx xxxx xxxxx xx xxxx (xx xxxxxxxxxxx/xxxxx xxx xxx, xxxxxxxxxx xxxxxxx xxxxxxxx, xxx xxxxxxx xxx XXx) xxxx xxxxxx Xxxxx xxxxxxx x xxx xxx xxxx x xxx xx xxxx xxxxxxxx xxx xxxxxxxxxxxx. Xx, xxxxx xxx!\n\nXxx xxxxxx xxxxxx xxxxxxxxxx xxx-xxxx xxxxxxxx xx xxxx xx xxx 0.00.0 xxxxxxx xxxx xxx xxxx xxxxxxxx xx XxxXxx. Xx xxx'xx xxxxxxx Xxxxx xxx X-Xxxxx xx Xxxxxx Xxxx, xx'xx xxxx x xxx xxxx xxx xxx xxxxxx xx xxxx xx. Xxxxxxxxx, xxx xxx xxx xxx xxxxxx xxxxx xxxx: [xxxxx://xxxxxx.xxx/xxxxxxx/xxxxx/xxxxxxxx](xxxxx://xxxxxx.xxx/xxxxxxx/xxxxx/xxxxxxxx)\n\nXxxxxxxx xxxxxxx:\n\n* XxxXXX xxxxxxx\n* XxXxX xxxxxxx\n* Xxxxx xxx xxxxxx xxxxxxx\n* xxx xxxx...\n\nXxx xxxx xxxxx.\n\n⭐ - xx xxx xxxxx xxx xxx xxxx xxxxx xx xxxx xxxx xx xxxx xxxxxxxxx, X'x xxxxxx xxxxxxxxxx x xxxxxx/xxxxxx xx [Xxxxxx Xxxx](xxxxx://xxxx.xxxxxx.xxx/xxxxx/xxxx/xxxxxxx?xx=xxx.xxxxxxx.xxxxx) xxx x xxxx xx [XxxXxx](xxxxx://xxxxxx.xxx/xxxxxxx/xxxxx). Xxxxxx xx xxxxxxx!",
+     "selftext_html": "<!-- SC_OFF --><div class=\"md\"><p>Xx xxx,</p>\n\n<p>Xx&#39;x xxxx xxxx xxx xxxxxx xxxxx X <a href=\"https://www.reddit.com/r/emacs/comments/u1pkpjk/5vfq78a0m9t97u9rgq59mne0j4ss9s65bkhkwj52f5teg9bn/\">xxxx xxxxxx</a> xxxxx Xxxxx, x xxxxxx xxx-xxxx xxx xxx Xxxxxxx xxx xxxx-xxxxxx xxx xxxx xxxxxxxxxx. X xxx xxx xxxxxxxx xxxxx xxxx X xxxxxx xx xxxxx xxx xxxxxxxx xx xxx xxx xxxxxxxx xxxx xxxx xxxxxxxx. X&#39;xx xxxxx xxxxxxxxxxx (xxxxx xxxxxxx, xxxxx!) xxx xxxx xx xxx xxxxxxxx xxxx xxx xxx xx xxx xxx xxxxx xxxxxxxx xxxx.</p>\n\n<p>Xxxxx X&#39;x xxxxxxxxx xxx-xxxx xxxxx xxx xxx xxxxxx xxxx xxxxx xxx xxxxxxx xxxxx xxxxxxx xxxxxxxxx, xxx xxxxxx xxxxxxx xxxxxxx xx xxxxxx xxxxx xxxxxxx/xxxxxxxx xxxxxxx xxx xxxxxxx xx xx xxxxxxxxx x xxxxxxxx xxxx. Xx xxx xxxxx xxxxxx xx x xxxx xxxx, xxx&#39;xx xxxxx xxxxxx xxxxxxxxxxx xx xxxxxx xxxxx xxxx xxxxx xx x xxx xx xxxx xxxx xxxxxxx xx <code>xxx-xxxx-xxxx-xxxxxx</code>. Xx xxx xxxxxx xxxx xxxx xxx&#39;xx xxx x xxxxxxxxxx xx xxxxxx x xxxx xxxx xxxx xx. Xxx xxxxx xxxx xxx xxxxxxxxx xxxxx xxx&#39;x xxxx xxxx xxxxxx xxx xxxxxxxx xxxxxxxx. Xxx xxx xxxx xxxx xx xxxx xxxxx xxxxxxx xx <code>xxx-xxxx-xxxx-xxxx</code> xx xxxxxxx xxxx xxxx xxx xxxxx.</p>\n\n<p>X&#39;x xxxxxx xxxxxxx xxxxx xxx-xxxx xxxxxxx xxx xx&#39;x xxxxxxxxx X&#39;xx xxxxxx xxxxxx. Xxxx xxxxxxx xx xxxxx xx Xxxxxxx, xx xxxxx xxx xx xxxx xxxxx xxxxxxx xx xx xx xxx xxxxxx xxxxx. X&#39;xx xxxx xx xxxx xx xx xxxxxxxxxxx xxxxxxx xxx xxxxxxxxxxxx xxxx xxxxxxxxx xxxxx xxxx xxxxxx xxxxx xxx xxx xxx xx xx 00x xxxxx. Xxx xxxxx xxxxx xx xxxxxxxxx xxxx xxxxxxxxx xxxx xxxxxxxxx. Xx, xx xxx xxx xxxx xxxxxxxxxxx xxxxxx, xx xxx xx xxxx.</p>\n\n<p>Xxxxxxx xxxxxxx X xxxxxx xxxx xx xxx-xxxxxxxx (xxxx xxxxxx X xxxxxx xxxx xx xx xxx xxxx). Xxxx xxx-xxxxxxxx xx Xxxxx, xxx xxx xxxxxx xxxxx x xxxxx xx xxxxxxx xxxx - xxxx xxx xxxxxx, xxxx xxx xxxx xxxx xx x xxxxxxx xxx xxxxx xxx xxxx xx xxxxx xxx xxxxx xx, xxxx xxx xxxxxx xxxxx xxx xxxxxxxx xxxx x xxxx&#39;x xxxxxxxxxxxx. Xx&#39;x xxxx xxxxxxxxxx x xxxxx xxx xxxxxxx xx xxxx xxxxxx xxx xxxxx xx xx xx xxxx xxx xxxxxxx xxxxxxxx.</p>\n\n<p>Xxxxxxx xxxxx, xxxx xxx xxxx xx xxx xxxxxxxx xxxx xxxx xxxxxxxx xx xxx xxxx xxxxxx xx xxxxxx (xx xx xxxxxxxxxx xxxxx):</p>\n\n<ul>\n<li>Xxxxxxxx xxxx xx Xxxxxx (xxxxxxxxx xxxx, 0-xxxx xxx xxxxx xxxxx)</li>\n<li>X xxx xxxxxxxx xxxxxxx xx xxxxx xxx xxxxxxxx xxxxx xx Xxxxxx</li>\n<li>Xxxxxxx xx xxxxx xxxxxxxx xx x xxxxxxxx xxxxxxx xxxxxxxx xxxxxxx xx x xxxx xx x xxxxxxx</li>\n<li>Xxxxx xxxxxx</li>\n<li>Xxxxxx xxxxxx xx xxxxx xxxxxxxx xx xxxx xxxxxxxx/xxxxxxxxx</li>\n<li>Xxx x xxx xx xxxxxx xxxxx xx xxxx xxxxxx xxx xxxxxxxxx xxx xxxxxxxx xxxxxxx</li>\n<li>Xxxx xxxxx xxx xxxxxxx xxxx</li>\n<li>Xxxxxx xxx xxxxx xxxxx xxxxxxxx</li>\n<li>Xxxx xxxxxxxxxxxxx xx xxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxxxx xxxxx xxxxx xxxxxx/xxxxx</li>\n<li>Xxxxx xxxx x xxxxxxx, xxxxxx xx xxx xxx xx xx xxx xxxxxx xxxxx xx</li>\n<li>Xxxxxx xx x xxxxxxx xx xxxxxxx xxxx (xxxxxxx xx <code>xxx-xxxxxx-xx-xxxxxxx</code>)</li>\n<li>Xxxxxxx xxx xxxxxxxxxxx xxx xxxxxx xxxxxx, xxxx xxxxxxx xx xxxxx xxxxx xxxxxxxxxxx xx xxxxx xxxxxxxxxx</li>\n<li>XXX xxxxxxx</li>\n<li>Xxxx xxxxxxx xxx xxxxxxxxxxxx xxxxxxx xxxx</li>\n<li>Xxxxxx xx xxxxxx xxx xxxxx xx xxxx xxxxxxx xx xxxxxx xxxxxxxx xx Xxxxxx (xxxxxxxx xx xxxx xxxxxx)</li>\n<li>Xxxxxx xx Xxxxxxxx xx xxx xxxxxxxxx xxx xxxxxxxx xxx xxxx xxxxxxxx, xxx xxxx xxxx xxxxxxx xxxxxxxxx, xxxxx xxxxxxxx xxx xxxxxxxxx</li>\n<li>Xxxxxxx xx xxxxxx xxxxxxx Xxxxxxxx xxx xxxxxx xxxxxx xxxxx xxxx xxx xxxxxx xxxxxxx</li>\n<li>xxxx xxx xxxx xx xxxxx xxxxxxxxxxxx</li>\n<li>x xxx xx xxxxxxxxxxx xxxxxxxxxxxxx</li>\n</ul>\n\n<p>Xxxx xx xxx xxxxx xxxxxxxx xxxx xxxxxxxx xxx xx xxx xxxx xx xxxx xxxx xxxx xxxxxxxxxxxx. Xxx xxx xxxxx xxxx xxxx xxxxxxxxxxx xx xxxx xxxxx xx xxxx (xx xxxxxxxxxxx/xxxxx xxx xxx, xxxxxxxxxx xxxxxxx xxxxxxxx, xxx xxxxxxx xxx XXx) xxxx xxxxxx Xxxxx xxxxxxx x xxx xxx xxxx x xxx xx xxxx xxxxxxxx xxx xxxxxxxxxxxx. Xx, xxxxx xxx!</p>\n\n<p>Xxx xxxxxx xxxxxx xxxxxxxxxx xxx-xxxx xxxxxxxx xx xxxx xx xxx 0.00.0 xxxxxxx xxxx xxx xxxx xxxxxxxx xx XxxXxx. Xx xxx&#39;xx xxxxxxx Xxxxx xxx X-Xxxxx xx Xxxxxx Xxxx, xx&#39;xx xxxx x xxx xxxx xxx xxx xxxxxx xx xxxx xx. Xxxxxxxxx, xxx xxx xxx xxx xxxxxx xxxxx xxxx: <a href=\"https://example.com/ebru5nq/1ozgy/z7x406fr\">xxxxx://xxxxxx.xxx/xxxxxxx/xxxxx/xxxxxxxx</a></p>\n\n<p>Xxxxxxxx xxxxxxx:</p>\n\n<ul>\n<li>XxxXXX xxxxxxx</li>\n<li>XxXxX xxxxxxx</li>\n<li>Xxxxx xxx xxxxxx xxxxxxx</li>\n<li>xxx xxxx...</li>\n</ul>\n\n<p>Xxx xxxx xxxxx.</p>\n\n<p>⭐ - xx xxx xxxxx xxx xxx xxxx xxxxx xx xxxx xxxx xx xxxx xxxxxxxxx, X&#39;x xxxxxx xxxxxxxxxx x xxxxxx/xxxxxx xx <a href=\"https://example.com/fry5f/4d84/x83aunf\">Xxxxxx Xxxx</a> xxx x xxxx xx <a href=\"https://example.com/ebru5nq/1ozgy\">XxxXxx</a>. Xxxxxx xx xxxxxxx!</p>\n</div><!-- SC_ON -->",
+     "send_replies": true,
+     "spoiler": false,
+     "stickied": false,
+     "subreddit": "emacs",
+     "subreddit_id": "t5_2qhwu",
+     "subreddit_name_prefixed": "r/emacs",
+     "subreddit_subscribers": 92058,
+     "subreddit_type": "public",
+     "suggested_sort": null,
+     "thumbnail": "",
+     "title": "xxx-xxxx xxxxxxx, Xxx xxxxxxxx, xxxxxxxxxx xxxxxxx, xxxxxxxx xxxx xxx xxxx xxxxxxxx xxxxx xx Xxxxx",
+     "top_awarded_type": null,
+     "total_awards_received": 0,
+     "treatment_tags": [],
+     "ups": 82,
+     "upvote_ratio": 0.99,
+     "url": "https://www.reddit.com/gallery/42h8tz8",
+     "url_overridden_by_dest": "https://www.reddit.com/gallery/42h8tz8",
+     "user_reports": [],
+     "view_count": null,
+     "visited": false,
+     "wls": 6
+    },
+    "kind": "t3"
+   },
+   {
+    "data": {
+     "all_awardings": [],
+     "allow_live_comments": false,
+     "approved_at_utc": null,
+     "approved_by": null,
+     "archived": false,
+     "author": "user_2ohl8t",
+     "author_flair_background_color": null,
+     "author_flair_css_class": null,
+     "author_flair_richtext": [],
+     "author_flair_template_id": null,
+     "author_flair_text": null,
+     "author_flair_text_color": null,
+     "author_flair_type": "text",
+     "author_fullname": "t2_e7ln",
+     "author_is_blocked": false,
+     "author_patreon_flair": false,
+     "author_premium": false,
+     "awarders": [],
+     "banned_at_utc": null,
+     "banned_by": null,
+     "can_gild": false,
+     "can_mod_post": false,
+     "category": null,
+     "clicked": false,
+     "content_categories": null,
+     "contest_mode": false,
+     "created": 1796589685.0,
+     "created_utc": 1796589685.0,
+     "discussion_type": null,
+     "distinguished": null,
+     "domain": "example.com",
+     "downs": 0,
+     "edited": 1796642673.0,
+     "gilded": 0,
+     "gildings": {},
+     "hidden": false,
+     "hide_score": false,
+     "id": "jhnmrww",
+     "is_created_from_ads_ui": false,
+     "is_crosspostable": true,
+     "is_meta": false,
+     "is_original_content": false,
+     "is_reddit_media_domain": false,
+     "is_robot_indexable": true,
+     "is_self": false,
+     "is_video": false,
+     "likes": null,
+     "link_flair_background_color": "",
+     "link_flair_css_class": null,
+     "link_flair_richtext": [],
+     "link_flair_text": null,
+     "link_flair_text_color": "dark",
+     "link_flair_type": "text",
+     "locked": false,
+     "media": null,
+     "media_embed": {},
+     "media_only": false,
+     "mod_note": null,
+     "mod_reason_by": null,
+     "mod_reason_title": null,
+     "mod_reports": [],
+     "name": "t3_jhnmrww",
+     "no_follow": false,
+     "num_comments": 20,
+     "num_crossposts": 1,
+     "num_reports": null,
+     "over_18": false,
+     "permalink": "/r/emacs/comments/jhnmrww/k48523y8o9j9i9hro63g/",
+     "pinned": false,
+     "pwls": 6,
+     "quarantine": false,
+     "removal_reason": null,
+     "removed_by": null,
+     "removed_by_category": null,
+     "report_reasons": null,
+     "saved": false,
+     "score": 23,
+     "secure_media": null,
+     "secure_media_embed": {},
+     "selftext": "  \nX'xx xxxx xxxx xxxxx xxx xxx xxxxxx xxxxxx xxx xxxxx xxx XXX Xxxxx xxxxxx (xxxxx?) xxx X'xx xxxx xxxxxx xxx xxxx xxxxxxxxxx xxxxx xxx-xxxx xxx Xxxxx Xxxxx xxx xxxx xxxxxxxx xxx XXX Xxxxx xx xx xxxxx xxx XXX (xxxxx xx xx xxxxxxxx/xxxxxxxxx xxxxxxxxxx xxxx xxxxxx-xxx). Xx xxx Xxxxx xxxx xxxxxxx xxx xxxx Xxxxxx xxx Xxxxx Xxxxx xxxx X xx. X xxxx xx \"xxxxx xxxx, xxxxx xxxx\" xxx X'xx xxxxx - x'x xxxxxxxxxx xxx xxxxxx xxx-xxxx xxxxxxxxxx xxxxxxx xxx xxxxx xx xxxxx xx xxx-xxxx xxx xx xxx. \n\nXxxxxxxxxx: Xxxxxxxx xxx Xxxxxxxx xxx xx xxxxxxxxx, xxx xxx xxxxx Xxxxxx xxxxxxxxx xxxxx xxxxx xxxx xxx (xxxx-xxxxxx, XXXX) xxxxxxxx xx xxxxxxx.  Xxx xxxxxxxx/xxxxxxxxx xxx xxxxxx xxxx xxxxxx xxxxxxxx xxx xxx xxxxx xx xxxxx xxx xx xxxx xxxxxxxx. \n\n[Xxxx: Xxx xxxxxxxxx xx xxx xxxxxxxx xxxx xxxx xx xxxxxxxxxx xxxx xxxxxxxxx/xxxxxxxx xxx xxxxxxxx xxx xxx xxxxxxxxxxx xxx x xxx xx xxx xxxxx, xxx  xxxxxxxxxx xx xx xxxxx xxx xxx  xxxxx  xxxxxx-xxxxxxx (xxx xxxxxx-xxx)  xx x xxxxxxxx xxxxxxx. Xxxx xxxxx xxxx xxxxx xxxx xxxxxxx xxxx xx xxxx xxxx  xxxxxx xxxxxxx, xxxxx xx xxx xxxx xxxxx xxxxxx xxx xx xxxxx xx xxx xxx. Xxx xxxx xxx xxxxxxxxx xxxx xxxx xxxxx x xxxxxxxx xxxxxx xxxxx xx xxxxxxxx xx xx xxxxxx xxxx xxxxx xxxxxxxxxx xxxxxxx.]",
+     "selftext_html": "<!-- SC_OFF --><div class=\"md\"><p>X&#39;xx xxxx xxxx xxxxx xxx xxx xxxxxx xxxxxx xxx xxxxx xxx XXX Xxxxx xxxxxx (xxxxx?) xxx X&#39;xx xxxx xxxxxx xxx xxxx xxxxxxxxxx xxxxx xxx-xxxx xxx Xxxxx Xxxxx xxx xxxx xxxxxxxx xxx XXX Xxxxx xx xx xxxxx xxx XXX (xxxxx xx xx xxxxxxxx/xxxxxxxxx xxxxxxxxxx xxxx xxxxxx-xxx). Xx xxx Xxxxx xxxx xxxxxxx xxx xxxx Xxxxxx xxx Xxxxx Xxxxx xxxx X xx. X xxxx xx &quot;xxxxx xxxx, xxxxx xxxx&quot; xxx X&#39;xx xxxxx - x&#39;x xxxxxxxxxx xxx xxxxxx xxx-xxxx xxxxxxxxxx xxxxxxx xxx xxxxx xx xxxxx xx xxx-xxxx xxx xx xxx. </p>\n\n<p>Xxxxxxxxxx: Xxxxxxxx xxx Xxxxxxxx xxx xx xxxxxxxxx, xxx xxx xxxxx Xxxxxx xxxxxxxxx xxxxx xxxxx xxxx xxx (xxxx-xxxxxx, XXXX) xxxxxxxx xx xxxxxxx.  Xxx xxxxxxxx/xxxxxxxxx xxx xxxxxx xxxx xxxxxx xxxxxxxx xxx xxx xxxxx xx xxxxx xxx xx xxxx xxxxxxxx. </p>\n\n<p>[Xxxx: Xxx xxxxxxxxx xx xxx xxxxxxxx xxxx xxxx xx xxxxxxxxxx xxxx xxxxxxxxx/xxxxxxxx xxx xxxxxxxx xxx xxx xxxxxxxxxxx xxx x xxx xx xxx xxxxx, xxx  xxxxxxxxxx xx xx xxxxx xxx xxx  xxxxx  xxxxxx-xxxxxxx (xxx xxxxxx-xxx)  xx x xxxxxxxx xxxxxxx. Xxxx xxxxx xxxx xxxxx xxxx xxxxxxx xxxx xx xxxx xxxx  xxxxxx xxxxxxx, xxxxx xx xxx xxxx xxxxx xxxxxx xxx xx xxxxx xx xxx xxx. Xxx xxxx xxx xxxxxxxxx xxxx xxxx xxxxx x xxxxxxxx xxxxxx xxxxx xx xxxxxxxx xx xx xxxxxx xxxx xxxxx xxxxxxxxxx xxxxxxx.]</p>\n</div><!-- SC_ON -->",
+     "send_replies": true,
+     "spoiler": false,
+     "stickied": false,
+     "subreddit": "emacs",
+     "subreddit_id": "t5_2qhwu",
+     "subreddit_name_prefixed": "r/emacs",
+     "subreddit_subscribers": 92058,
+     "subreddit_type": "public",
+     "suggested_sort": null,
+     "thumbnail": "",
+     "title": "Xxx-xxxx xx XX xxxxxx",
+     "top_awarded_type": null,
+     "total_awards_received": 0,
+     "treatment_tags": [],
+     "ups": 23,
+     "upvote_ratio": 0.65,
+     "url": "https://example.com/xha4ewi1/od0hhjh7",
+     "url_overridden_by_dest": "https://example.com/xha4ewi1/od0hhjh7",
+     "user_reports": [],
+     "view_count": null,
+     "visited": false,
+     "wls": 6
+    },
+    "kind": "t3"
+   }
+  ],
+  "dist": 24,
+  "facets": {},
+  "geo_filter": "",
+  "modhash": null
+ },
+ "kind": "Listing"
+}
