@@ -32,13 +32,15 @@ timeTests :: [TestTree]
 timeTests =
   [ testProperty "time alone never turns it red" . property $ do
       now <- forAll genTime
-      states <- forAll (Gen.list (Range.linear 0 5) (genState now))
-      asleep <- forAll (fromIntegral <$> Gen.int (Range.linear 0 (60 * 86400)))
+      let upTo longest = fromIntegral <$> Gen.int (Range.constant 0 (longest * 86400))
+          requested ago = #feeds . traverse . #lastRequested .~ addUTCTime (negate ago) now
+      states <- forAll (Gen.list (Range.linear 0 5) (requested <$> upTo 4 <*> genState now))
+      asleep <- forAll (upTo 5)
       let later = addUTCTime asleep now
-          before = reasons (assess now states (LastTick now))
-          after = reasons (assess later states (LastTick later))
+          before = reasons (assess now states awake)
+          after = reasons (assess later states awake)
       cover 10 "healthy" (null before)
-      cover 5 "unhealthy, and still so later" (not (null before) && not (null after))
+      cover 2 "unhealthy, and still so later" (not (null before) && not (null after))
       annotateShow (before, after)
       assert (length after <= length before),
     testProperty "a night without a network counts as one failed round" . property $ do
@@ -51,17 +53,20 @@ timeTests =
       cover 30 "polled" (failed /= state)
       assert (and [count failed listing <= count state listing + 1 | listing <- [minBound ..]]),
     testCase "a poller without a wake-up for 10 minutes is stuck" $ do
-      assess (addUTCTime (minutes 10) start) [] (LastTick start) @?= Healthy
-      assess (addUTCTime (minutes 10 + 1) start) [] (LastTick start)
-        @?= Unhealthy ("The poller has not woken up since 2026-12-30 00:00:00 UTC" :| []),
-    testProperty "only sources that are still requested count" . property $ do
+      assess start [] (SinceLastTick (minutes 10)) @?= Healthy
+      assess start [] (SinceLastTick (minutes 10 + 1)) @?= Unhealthy ("The poller has not woken up for 10 minutes" :| []),
+    testProperty "only sources requested in the last 3 days count" . property $ do
       state <- forAll (genState start)
-      let (forgotten, stillUsed) = (addUTCTime (days (-30)) start, addUTCTime (1 - days 30) start)
-          requestedAt time = state & #feeds .~ Map.singleton (percent 60) (newFeed time)
-          check s = reasons (assess start [s] (LastTick start))
+      let requestedAt time = state & #feeds .~ Map.singleton (percent 60) (newFeed time)
+          check s = reasons (assess start [s] awake)
       cover 10 "a reason to be red" (not (null (check (requestedAt start))))
-      check (requestedAt stillUsed) === check (requestedAt start)
-      check (requestedAt forgotten) === []
+      check (requestedAt (addUTCTime (1 - days 3) start)) === check (requestedAt start)
+      check (requestedAt (addUTCTime (days (-3)) start)) === [],
+    testCase "a source that no longer counts is still polled" $ do
+      let state = failing "emacs" Hot 24 (Refused RateLimited)
+          later = addUTCTime (days 3) start
+      reasons (assess later [state] awake) @?= []
+      map (\(Job _ _ listing) -> listing) (due later [state]) @?= [TopMonth, Hot]
   ]
 
 failureTests :: [TestTree]
@@ -98,12 +103,19 @@ failureTests =
       check [snd (runRound start Hot (Right (pageOf [])) (failing "emacs" Hot 30 (Refused Unauthorized)))] @?= []
   ]
   where
-    check states = reasons (assess start states (LastTick start))
-    failing name listing n problem =
-      newSource start [percent 60]
-        & #source .~ sub name
-        & #polls .~ Map.singleton listing (failedPoll n problem)
-    failedPoll n problem = Poll start Nothing (Just (Failure n problem))
+    check states = reasons (assess start states awake)
+
+awake :: SinceLastTick
+awake = SinceLastTick 0
+
+failing :: Text -> Listing -> Int -> Problem -> SourceState
+failing name listing n problem =
+  newSource start [percent 60]
+    & #source .~ sub name
+    & #polls .~ Map.singleton listing (failedPoll n problem)
+
+failedPoll :: Int -> Problem -> Poll
+failedPoll n problem = Poll start Nothing (Just (Failure n problem))
 
 reasons :: Health -> [Text]
 reasons Healthy = []

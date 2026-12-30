@@ -8,7 +8,7 @@ module Siphon.Schedule
     Poll (..),
     Failure (..),
     Problem (..),
-    isRequested,
+    requestedWithin,
     retention,
 
     -- * Polling
@@ -106,12 +106,14 @@ data FeedState = FeedState
   }
   deriving (Show, Eq, Generic)
 
--- | If none of its feeds was requested for 30 days, a source is neither polled
--- nor watched.
-isRequested :: UTCTime -> SourceState -> Bool
-isRequested now = any (isRecent . view #lastRequested) . view #feeds
+-- | Whether one of its feeds was requested less than this long ago.
+requestedWithin :: NominalDiffTime -> UTCTime -> SourceState -> Bool
+requestedWithin limit now = any (isRecent . view #lastRequested) . view #feeds
   where
-    isRecent time = diffUTCTime now time < 30 * nominalDay
+    isRecent time = diffUTCTime now time < limit
+
+isPolled :: UTCTime -> SourceState -> Bool
+isPolled = requestedWithin (30 * nominalDay)
 
 -- | A feed shows a post while less than this has passed since it qualified.
 retention :: NominalDiffTime
@@ -120,7 +122,7 @@ retention = 7 * nominalDay
 -- | In the order they should run. A job stays due until its result is saved, and
 -- needs the results of those before it: ask again after each one.
 due :: UTCTime -> [SourceState] -> [Job]
-due now = sortOn priority . concatMap (sourceJobs now) . filter (isRequested now)
+due now = sortOn priority . concatMap (sourceJobs now) . filter (isPolled now)
   where
     priority (Job p _ _) = p
 

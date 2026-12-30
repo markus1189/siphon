@@ -2,7 +2,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 module Siphon.Health
-  ( LastTick (..),
+  ( SinceLastTick (..),
     Health (..),
     assess,
   )
@@ -17,14 +17,17 @@ import Data.Maybe (maybeToList)
 import Data.Ord (Down (Down))
 import Data.Text (Text)
 import Data.Text qualified as Text
-import Data.Time (UTCTime, diffUTCTime)
+import Data.Time (NominalDiffTime, UTCTime, nominalDay)
 import Siphon.Schedule
 import Siphon.Types
 
--- | When the poller last showed that it is alive. It has to do so before every
--- request too: a round over all sources, or a pause until the budget's reset,
--- can take longer than the 10 minutes 'assess' allows.
-newtype LastTick = LastTick UTCTime
+-- | How long ago the poller last showed that it is alive. To be measured with a
+-- clock that stands still during suspend (Linux: @CLOCK_MONOTONIC@), or every
+-- long sleep would look like a stuck poller.
+--
+-- The poller has to show it before every request too: a round over all sources,
+-- or a pause until the budget's reset, can take longer than 'assess' allows.
+newtype SinceLastTick = SinceLastTick NominalDiffTime
   deriving (Show, Eq)
 
 data Health
@@ -33,12 +36,18 @@ data Health
     Unhealthy (NonEmpty Text)
   deriving (Show, Eq)
 
-assess :: UTCTime -> [SourceState] -> LastTick -> Health
-assess now states (LastTick tick) =
+assess :: UTCTime -> [SourceState] -> SinceLastTick -> Health
+assess now states (SinceLastTick silence) =
   maybe Healthy Unhealthy (nonEmpty (stuck <> rejectedLogin watched <> concatMap sourceReasons watched))
   where
-    watched = filter (isRequested now) states
-    stuck = ["The poller has not woken up since " <> showText tick | diffUTCTime now tick > 10 * 60]
+    watched = filter (isWatched now) states
+    stuck = ["The poller has not woken up for " <> showText (minutes silence) <> " minutes" | silence > 10 * 60]
+    minutes time = floor (time / 60) :: Integer
+
+-- | Polling goes on for much longer, but removing a bad feed should soon clear
+-- its alarm.
+isWatched :: UTCTime -> SourceState -> Bool
+isWatched = requestedWithin (3 * nominalDay)
 
 rejectedLogin :: [SourceState] -> [Text]
 rejectedLogin states =
