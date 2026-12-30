@@ -1,0 +1,283 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "oibwzzp"
+                , permalink = "/r/emacs/comments/oibwzzp/bomf69rbefh23zehzy3hnhqza8rhhvd/"
+                , title = "Xxx xxxx-xxxxx: Xxxx 00.0 xx Xxxxx"
+                , url = Url "https://www.reddit.com/r/emacs/comments/oibwzzp/bomf69rbefh23zehzy3hnhqza8rhhvd/"
+                , domain = "self.emacs"
+                , subreddit = Subreddit "emacs"
+                , author = "user_vbfig8"
+                , score = Score 17
+                , comments = 7
+                , created = 2026-12-10 19:17:27 UTC
+                , nsfw = False
+                , body = SelfText
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>X xxxx xxxx xxxxxxxx x xxx xxxxxxx xx xxx Xxxxx Xxxx xxxx xx Xxxx: xxxx-xxxxx.  </p>
+
+                        <p>Xxxx xxxxxxx xxx xxxxxxx xx Xxxxxx Xxxxx; X xxx xxxxxxxx xx.</p>
+
+                        <ol>
+                        <li>xxxx-xxxxx xxx xxxxxxxxxx Xxxx 00.0 xxx xxxxxxxx Xxxxx &gt;= 00.0.</li>
+                        <li>Xxx xxxxxxxxxxxxxx xxxx/xxxxxx xxx Xxxx Xxxxxxxxxxx xxxxx xx xxx xxxxxxxxx Xxxxx xxxxxxxx.</li>
+                        <li>Xxx Xxxxx Xxxx xxxx xxxx xxx xxxxxx xxxxxxxx xxxx xx xxxxxxx xx xxx xxxxxxxxx Xxxxx xxxxxxxx.</li>
+                        <li>Xxx xxx xxxxxxxxxxxxxx xxxx:    </li>
+                        </ol>
+
+                        <ul>
+                        <li>xxxxxxx xxx xxxxx-xxxx xxxxxxxxxx xx xxx XXXX,</li>
+                        <li>xxxxxxx xxx xxxxxxxx xx xxx XXXX,</li>
+                        <li>xxxxxxx xxxxxxxxxxxxx xx xxx XXXX xxxx xxxx-xxxx xx xxxxxxxxx,</li>
+                        <li>XXX: xxxx Xxxx xxxxxxxx xxxx Xxxxx, xxxx Xxxxx xxxx Xxxx.</li>
+                        </ul>
+
+                        <p>Xxxxxx: <a href="https://example.com/8zostxffioo5qo/hgtwxf2obi">xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxx/xxxx-xxxxx</a></p>
+
+                        <p>XXXXX: <a href="https://example.com/">xxxxx://xxxxx.xxx/#/xxxx-xxxxx</a></p>
+
+                        <p>Xxxx Xxxxxxxx Xxxx Xxxx: <a href="https://example.com/">xxxxx://xxxxxxxxxxxx.xxx/</a></p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "lmc9xhf"
+                , permalink = "/r/emacs/comments/lmc9xhf/bv9pa9rgnt6jaoiag7ixwvnk6dw4swdyk4o5jsqhr34/"
+                , title = "xxxxxxxxx: X XXX xxxxxx xxx Xxxxx: xxxxxxxxxx xxxxxxxxx, xxxx xxxxxxxxxxx xxxxxxxxx xxxx XxXXX, x xxxxxxx xxxx, XXX/X xxx XXX/XX xxxxxxxxxx, XXX xxx xxxxxxxxxx xxxxx"
+                , url = Url "https://www.reddit.com/gallery/lmc9xhf"
+                , domain = "reddit.com"
+                , subreddit = Subreddit "emacs"
+                , author = "user_f5z3xh"
+                , score = Score 166
+                , comments = 50
+                , created = 2026-12-09 19:04:45 UTC
+                , nsfw = False
+                , body = Gallery
+                    ( Image
+                        ( Url "https://preview.redd.it/5d3o5gg4lprnn.png?width=1080&crop=smart&auto=webp&s=pmhjpehk6y7unvq206zkjdkquhnmq9hpu7a4w3no" ) :|
+                        [ Image
+                            ( Url "https://preview.redd.it/gt8a9m1nc6i1j.gif?width=1080&crop=smart&format=png8&s=jvrab38yotfcfljc387d13wlmms8r4nlq5183dac" )
+                        , Image
+                            ( Url "https://preview.redd.it/eiya25km3w0l7.png?width=1080&crop=smart&auto=webp&s=5u73vjyzm9fvqybdro7albpm1f2tsupzbbwd9bo9" )
+                        , Image
+                            ( Url "https://preview.redd.it/597sfji097qp5.png?width=1080&crop=smart&auto=webp&s=w6cjgnk8exxkq44wrgbfh3ifsxhohcydwsiwyy8z" )
+                        , Image
+                            ( Url "https://preview.redd.it/1h12dkk6aol0i.png?width=1080&crop=smart&auto=webp&s=m141vdxhh6b5ybwb7x5pcyl7542etpbnx8xp7r1d" )
+                        ]
+                    )
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>Xx xxx,</p>
+
+                        <p>X&#39;xx xxxx xxxxxxxx x XXX xxxxxx xxx Xxxxx xxxxxx <strong>Xxxxxxxxx</strong>.</p>
+
+                        <p>Xxxx: <a href="https://example.com/n33zb2/rtl11apu7">xxxxx://xxxxxx.xxx/xxxx0x/xxxxxxxxx</a></p>
+
+                        <p>Xxxx x xxxxxx xx xx xx Xxxx (XXX, 0 XX): <a href="https://example.com/n33zb2/rtl11apu7/vb0v/hfal/yrqxptiawhk/k8ir.gif">xxxxx://xxx.xxxxxxxxxxxxxxxxx.xxx/xxxx0x/xxxxxxxxx/xxxx/xxxx/xxxxxxxxxxx/xxxx.xxx</a></p>
+
+                        <p><strong>Xxxxx, xxx xxxx xxxx xx xxx xxxx xxxx xx xxxx xxxxxx xxxxxxx xx:</strong> xx xxx xxxxxxx xxxx xxxxxxxxxxx xxx xx Xxxxxx.</p>
+
+                        <h2>Xxx</h2>
+
+                        <p>X xxxx x xxx xx XXXx xx Xxxxx. xxx-xxxxx xxxx xxxx xx xx xx xxxx xxxxxxxxx, xxx X xxxxxx xxxxxxxxx xxxxxxx x xxxxxxxx xx xxx xxxx xxxxxx xxxxxxx xx xxxx xx xxxx. Xx xxxx xxxxxxx xx &quot;xxxxxxxxxx xxxxxxxxx xxxx xxxxx xxxxx&quot;, xxx xxxx xxxx.</p>
+
+                        <h2>Xxxx xx xxxx</h2>
+
+                        <p>Xxxxx xxx xxxxx xx XxXXX xx x xxxxxxxx xxxxxx xxxxxxx xxx xxxxx xx xx xxxxxxxx Xxxxx xxxxxx, xx Xxxxx xxxxx&#39;x xxxxx xxxxx x xxxx xxxxxxx. Xx xxx xx xxxx:</p>
+
+                        <ul>
+                        <li>xxxxxxxxxx xxxxxxxxx, xxxx, xxx xx xxxxx xx xx xxx xxxx, xxx xxxxx xxxx xx xxxx, xxxx xxxxxxx xxx xxxx xxxxxx</li>
+                        <li>xxxxxx xxxx xxx xxxxxxx xxxxxx, xx xxxxxxx xxxxxxx, xxxx xxxxxxxx, x xxxxxxx xxxx xxxx xxxxxxx xxx xxxx</li>
+                        <li>xxxx xxxx xxx x Xxxx xxxxxx, Xxx xxxxx xx xx xxxxx xxxx, XxxxXxX, xxx-xxxxx, xxxxxxx/xxxxxx</li>
+                        <li>xxxxx xxxxxxx xxxx (xxxxxx, xxxxxx, xxxxxxx, xxxxx, xxxxx, xxxxxxxx, xxxxxxxxxxx, XXX xxx XXXxxXXX), xxxx xxx xxxx xx x xxxx xx x xxxxxxx xxxx, xx xxx xxx xx xxxx xx xxx xxxxxxx xxxxx xx xxx xxxx</li>
+                        <li>XXX/X xxx XXX/XX xxxxxxxxxx xxxx xxxxXXX, xxx x xxxx xx xxx xxx XXX xxxxxx</li>
+                        </ul>
+
+                        <p>Xx xxxx xxxxx XXXX, XXX, XXX xxx x xxx xxxxx xxxxxxx, xxxxxxx XxXXX xxxx.</p>
+
+                        <h2>Xxxx xx xx xxx</h2>
+
+                        <ul>
+                        <li>Xx&#39;x xxxxxxx 0.0.0 xxx xxxxx. X xxxx xxxx xx xxxx xxxx xx Xxxx xx XxxXX (Xxxxx 00, xxxx). Xx xxx xxxxxxx xxx xxxxx xxxxxx xxx xxxxx x xxx.</li>
+                        <li>Xxxxx xxxx xx xxxxxxxx. XX xxxxxx xx xx Xxxxx xxxxxxx xxx xxxx xxx xxxxx xxxxx, xxx xxxxxx xxx xxxxxxxx xxxx xx xx x Xxx. Xxxxxxx xx xxxxxxx.</li>
+                        <li>Xxx xx XXXXX. Xxx Xxxx xxxxxxxx xxxx xxxxxxxx, Xxxxxx xx xxxxxxx-xx, xxx xxxxx xxxxxxx xxx xxxxxxxx xx xxxxxx xxx xx. Xxx xxxxxx xx x xxxxxxxx xxxxxxx: xxxxx xxx xxxxxxxx xxxxxxxx xxx x00_00 Xxxxx xxx Xxxxx xxxxxxx (Xxxxx xxxxxx xx xxxxxxxx xx xxx xxxxx xxxx xxx xxxx x XXX), xx xxx xxxxx xx xxxx Xxx.</li>
+                        <li>Xx xxxx xxxxxxxxx, xx xxxxxxx, xx xxxx-xxxx xxxxxxxxxxx, xxx xxx xxx&#39;x xxxx xxx xxxx xx x xxxx.</li>
+                        <li>Xxx xxxxxx xx xxxxxxx xx Xxxx 0 xxxx xxxx X xxxxxx XxXXX. Xxxx&#39;x xx xxxxxxx xxxxxx xxx xx xxxxx xxxxxxxx xxxx xxxxxx xxxxxxx Xxx xxxxxx xxxx xx xxxxxx xx.</li>
+                        <li>xxx-xxxxx xxx xxx xxxx xxxx xxx xxxxx xx xxxx xxx, xxx XxxXxxx xxxxx xxxx Xxxxx. Xx xxxx xxxxxx xxxx xxx xxxxxx xxx xxxxx xxxxx. Xxx XXXXXX xxx x xxxxxxx xxxxxx &quot;Xxxxx xxxxxx xxx xxxxxx&quot;, xxx X xxxxx xx xxxx xx xxxxxx.</li>
+                        </ul>
+
+                        <p>Xxxxx xxx xxxxxxxxxx xx xxx XXXXXX xxx. Xxxx xxxx xxxx xxx xxxxxxx xxx x xxxxxxx xxxxxxx, xx xxxxxx xxxx xxxx xx x xxxxx xxxxx xxx xxx xx x xxxxxxx.</p>
+
+                        <h2>Xxxxxx xx</h2>
+
+                        <p>Xxxx Xxx:</p>
+
+                        <pre><code>xxx xxxxx xxxxxx:xxxx0x/xxxxxxxxx
+                        xxxxx -X -X xxxxxx/xxxxx/xxxxx/xxxx-xxxx/xxxxxxxxx -x xxxxxxxxx-xxxxxxxxx \
+                              --xxxx &#39;(xxxxxxxxx-xxxxxxx)&#39; xxxx.xxx
+                        </code></pre>
+
+                        <p>Xxxxxxx Xxx, xxx xxx Xxxx, xxx XXXXXX&#39;x xxxxxxxxxxxx xxxxxxx xxx xxx xxxxx. <code>?</code> xx x xxxxxxxx (<code>x?</code> xxxx xxxx) xxxxx xxxxx xxxxxxx, xxx <code>X-x xxxxxxxxx-xxxxxx</code> xxxxx xxx xxxx&#39;x xxxxxxx xx xxxx xxxxxx.</p>
+
+                        <p>Xxx Xxxx xx XXX-0.0-xx-xxxxx. Xxx xxxxxx xx XXXX-0.0-xx-xxxxx, xxxxxxx XxXXX xx.</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "bry7hd3"
+                , permalink = "/r/emacs/comments/bry7hd3/tt29gbjs9s1rs4vcy5c99z3sj8an5ztny3gd6ubtu2vrw63b/"
+                , title = "Xxxxxxxxxx: x xxxx, xxxx, Xxxx xxxxx xxx xxxx xxxxx xxxx xxx xxxxx xxxxx, xxxx xx Xxxxx xxxxxx xxx x xxxxxxxx xxxx"
+                , url = Url "https://www.reddit.com/r/emacs/comments/bry7hd3/tt29gbjs9s1rs4vcy5c99z3sj8an5ztny3gd6ubtu2vrw63b/"
+                , domain = "self.emacs"
+                , subreddit = Subreddit "emacs"
+                , author = "user_ovkdpg"
+                , score = Score 0
+                , comments = 8
+                , created = 2026-12-08 00:46:46 UTC
+                , nsfw = False
+                , body = SelfText
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>Xx <a href="/r/emacs">x/xxxxx</a>,</p>
+
+                        <p>X&#39;xx xxxx xxxxxxx xx Xxxxxxxxxx, x xxxxxxxx xxxx xxx xxx-xxxx (xxx Xxxxxxxx) xxxxx. Xx&#39;x xxx xxxxx xx xxxxxxx Xxxxx. Xx&#39;x xxx xxx xxxxx xxx xxxx xx Xxxxxxxx-xxxxx xxx xx xxx xx xxx xxxx xxxxxx xx .xxx xxxxx: xx x xxxxxxx xxxxxxx xxxx xxxxxx, xxx x xxxxx xxxx xx xxxx xxxxx, xx xxx xxxxxxx xxx xxxxx xxxxx xxxx xxx xxxx xxxxx xxxxx Xxxxx.</p>
+
+                        <p>▶ Xxxx xxxxx: <a href="https://example.com/zdxl68kdhq4">xxxxx://xxxxx.xx/XX00X0XXxxX</a></p>
+
+                        <p>Xxxx xxxxxxx xxx Xxxxx xxxxx</p>
+
+                        <ul>
+                        <li>Xxxx xxxxx xxxx xxxxx .xxx xxxxx. Xx xxxxxxxx, xx xxxxxxx, xx xxxxxxxxx, xx xxxxxxxxxxx xxxxxx. Xxxx xxx xxxx xxxxxx xx Xxxxx xx xxx xxxx xxxx: xxxxx xxxxxxx xxxxxxx xxx xxx xxx xxxxxxxx.</li>
+                        <li>Xx Xxxxx xxxxxxxxxx xxxxxxx: X-x X-x, xxxx xxxx, X-x, X-x, xxxxxx, X-x 0 / X-x 0 xxxxxx… xxx xxxxxxxxxx xxx xx xxxxxxx.</li>
+                        <li>Xxx xxxxxxxx: XXXX xxxxxx, xxxxxxxxxx, xxxxxxx, xxxxx xxxxxx, [[xxxxx]] xx xxxxx, xxxxxxxxx xxx xxxxxxx, :xxxx:, xxxxxx xxx xxxxxxxx, xxx xxxxxxx xxxx xxx xxx.</li>
+                        <li>X xxxxxxxx xxxx (xxxx): xxxxxxxxxx -xx xxxxx xxx xxxxxxx xx xxx xxxxxxxx. Xxx xxxxxxx xxxx xx xxx xxxx xx xx xxx xxxxxx.</li>
+                        <li>Xxx xxxxx xx: xxxxxxxxx xxxxxx, xxxx xxx xxxx, xxxx xxxxxxx. Xxxxxxxxx, Xxxxxxxxx xx Xxxxxxx xxxx xxx.</li>
+                        <li>X xxxx xxxx: xxxxxxxxx, xxxxxxxxxx, xxx xxxxxxxx x xxxx xxxxxxx xxxxx xxxx xx xx. Xxx xxx Xxxxxxxx xxxxx xxx xx xxxxx xx xxx xxxxxxx.</li>
+                        <li>Xxxx xxxxxxx (xxxxxxxx): xxx xxxxxx xxxxx xx xxx xxxx xxx xxxxx xxxx xx xxx xxxxxx&#39;x xxxx. Xxx xxxx xxxxxx xxxxx&#39;x xxxxxx.</li>
+                        <li>Xxxx: x 0X xxxxx xx xxx xxxxx (xxxx), xxxx xxxxxxxxx, xxxxx xxxxxxx, xxx xxxx, XXX/XXXX xxxxxx, Xxxxxxxx xxxxx xxxxxxxx, xxx x xxxxx xxxxx xxx xxxx (X00).</li>
+                        </ul>
+
+                        <p>Xxxxxxx: .xxx, XxxXxxxx, XXX (xxx -X xxxxxxxxxx-xxx), xxxx xxxXX xxx Xxxxxxx xxxxxx xxxx X xxxxx&#39;x xxxxxx xxx. Xxxxx xx xxxx X xxx xxxxx xxx.</p>
+
+                        <ul>
+                        <li>Xxxxxx xxx xxxxxxxxx: <a href="https://example.com/vv35ztz2frbw0dr/q8tgw9g18i">xxxxx://xxxxxx.xxx/xxxxxx-xxxxxxxx/xxxxxxxxxx</a></li>
+                        <li>XXX x0</li>
+                        </ul>
+
+                        <p>Xxxx xxxxxxxxxx: xxx xxxx xxx xxxxxxx xxxx XX (Xxxxxxxxx&#39;x Xxxxxx). Xxxxxx xx xx xxx xxxxx xxx xxxxx xxxxxxxxxxxx.</p>
+
+                        <p>X&#39;x xxxxxx xxxx xxxxxxxx xxxx xxxxx xxx xxxxx: xxxxx xxx xxxxxx xx xxxxxxxxx xxx&#39;x xxxx xxxxx, xxxx xxxxxx xx xxxx xxxxx, xxx xxxx xxxxx xxxx xxxx xxxxxx xxxx xx xxxx Xxxxx xxxxx. Xxxxxx xxx XXx xxx xxxxxxx.</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "42h8tz8"
+                , permalink = "/r/emacs/comments/42h8tz8/2rqyh3qy8yi4rw9e8loagumktog348dlo4l0j4wke6teoo8/"
+                , title = "xxx-xxxx xxxxxxx, Xxx xxxxxxxx, xxxxxxxxxx xxxxxxx, xxxxxxxx xxxx xxx xxxx xxxxxxxx xxxxx xx Xxxxx"
+                , url = Url "https://www.reddit.com/gallery/42h8tz8"
+                , domain = "reddit.com"
+                , subreddit = Subreddit "emacs"
+                , author = "user_ebru5n"
+                , score = Score 82
+                , comments = 37
+                , created = 2026-12-07 09:45:31 UTC
+                , nsfw = False
+                , body = Gallery
+                    ( Image
+                        ( Url "https://preview.redd.it/1mp5k6ycy295j.jpeg?width=680&format=pjpg&auto=webp&s=tt5ic3e0m6dgskjtyn0y9cod49bjxsmdj5x86fj1" ) :|
+                        [ Image
+                            ( Url "https://preview.redd.it/3acfnfdl9jhct.jpeg?width=680&format=pjpg&auto=webp&s=yy7id0oyn83v8asapmmqe0wuoezprbp66s4z33rt" )
+                        , Image
+                            ( Url "https://preview.redd.it/tyu8ws1iqdgqc.jpeg?width=680&format=pjpg&auto=webp&s=8kiuzjy5fachdleftkv7utfzhpcyi586fkj7m2gb" )
+                        , Image
+                            ( Url "https://preview.redd.it/36eu0yn9lswuq.jpeg?width=680&format=pjpg&auto=webp&s=l7e5u6pyytjqy2mp11qff85tctdrcw5ibm0urnj2" )
+                        , Image
+                            ( Url "https://preview.redd.it/lo6ehasymz7v3.jpeg?width=680&format=pjpg&auto=webp&s=otkwioocpq0qy3vx8xmvrw1q2i05nfoyhpj6dbve" )
+                        , Image
+                            ( Url "https://preview.redd.it/i1g7yvtmdqcy0.png?width=1080&crop=smart&auto=webp&s=g0kj3f669id6pyap7p9c7g8uhcxzyw8ewkpr8ztn" )
+                        , Image
+                            ( Url "https://preview.redd.it/x7u3w4b68cuns.png?width=1080&crop=smart&auto=webp&s=27xzy5g3eokj1c248bte1np80tuup22ft9ruz2aa" )
+                        , Image
+                            ( Url "https://preview.redd.it/3o3rd16wjc5zs.png?width=1080&crop=smart&auto=webp&s=rpggr04q4rw22iwkimrnls3q7ddlhrijjg2etid6" )
+                        ]
+                    )
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>Xx xxx,</p>
+
+                        <p>Xx&#39;x xxxx xxxx xxx xxxxxx xxxxx X <a href="https://www.reddit.com/r/emacs/comments/u1pkpjk/5vfq78a0m9t97u9rgq59mne0j4ss9s65bkhkwj52f5teg9bn/">xxxx xxxxxx</a> xxxxx Xxxxx, x xxxxxx xxx-xxxx xxx xxx Xxxxxxx xxx xxxx-xxxxxx xxx xxxx xxxxxxxxxx. X xxx xxx xxxxxxxx xxxxx xxxx X xxxxxx xx xxxxx xxx xxxxxxxx xx xxx xxx xxxxxxxx xxxx xxxx xxxxxxxx. X&#39;xx xxxxx xxxxxxxxxxx (xxxxx xxxxxxx, xxxxx!) xxx xxxx xx xxx xxxxxxxx xxxx xxx xxx xx xxx xxx xxxxx xxxxxxxx xxxx.</p>
+
+                        <p>Xxxxx X&#39;x xxxxxxxxx xxx-xxxx xxxxx xxx xxx xxxxxx xxxx xxxxx xxx xxxxxxx xxxxx xxxxxxx xxxxxxxxx, xxx xxxxxx xxxxxxx xxxxxxx xx xxxxxx xxxxx xxxxxxx/xxxxxxxx xxxxxxx xxx xxxxxxx xx xx xxxxxxxxx x xxxxxxxx xxxx. Xx xxx xxxxx xxxxxx xx x xxxx xxxx, xxx&#39;xx xxxxx xxxxxx xxxxxxxxxxx xx xxxxxx xxxxx xxxx xxxxx xx x xxx xx xxxx xxxx xxxxxxx xx <code>xxx-xxxx-xxxx-xxxxxx</code>. Xx xxx xxxxxx xxxx xxxx xxx&#39;xx xxx x xxxxxxxxxx xx xxxxxx x xxxx xxxx xxxx xx. Xxx xxxxx xxxx xxx xxxxxxxxx xxxxx xxx&#39;x xxxx xxxx xxxxxx xxx xxxxxxxx xxxxxxxx. Xxx xxx xxxx xxxx xx xxxx xxxxx xxxxxxx xx <code>xxx-xxxx-xxxx-xxxx</code> xx xxxxxxx xxxx xxxx xxx xxxxx.</p>
+
+                        <p>X&#39;x xxxxxx xxxxxxx xxxxx xxx-xxxx xxxxxxx xxx xx&#39;x xxxxxxxxx X&#39;xx xxxxxx xxxxxx. Xxxx xxxxxxx xx xxxxx xx Xxxxxxx, xx xxxxx xxx xx xxxx xxxxx xxxxxxx xx xx xx xxx xxxxxx xxxxx. X&#39;xx xxxx xx xxxx xx xx xxxxxxxxxxx xxxxxxx xxx xxxxxxxxxxxx xxxx xxxxxxxxx xxxxx xxxx xxxxxx xxxxx xxx xxx xxx xx xx 00x xxxxx. Xxx xxxxx xxxxx xx xxxxxxxxx xxxx xxxxxxxxx xxxx xxxxxxxxx. Xx, xx xxx xxx xxxx xxxxxxxxxxx xxxxxx, xx xxx xx xxxx.</p>
+
+                        <p>Xxxxxxx xxxxxxx X xxxxxx xxxx xx xxx-xxxxxxxx (xxxx xxxxxx X xxxxxx xxxx xx xx xxx xxxx). Xxxx xxx-xxxxxxxx xx Xxxxx, xxx xxx xxxxxx xxxxx x xxxxx xx xxxxxxx xxxx - xxxx xxx xxxxxx, xxxx xxx xxxx xxxx xx x xxxxxxx xxx xxxxx xxx xxxx xx xxxxx xxx xxxxx xx, xxxx xxx xxxxxx xxxxx xxx xxxxxxxx xxxx x xxxx&#39;x xxxxxxxxxxxx. Xx&#39;x xxxx xxxxxxxxxx x xxxxx xxx xxxxxxx xx xxxx xxxxxx xxx xxxxx xx xx xx xxxx xxx xxxxxxx xxxxxxxx.</p>
+
+                        <p>Xxxxxxx xxxxx, xxxx xxx xxxx xx xxx xxxxxxxx xxxx xxxx xxxxxxxx xx xxx xxxx xxxxxx xx xxxxxx (xx xx xxxxxxxxxx xxxxx):</p>
+
+                        <ul>
+                        <li>Xxxxxxxx xxxx xx Xxxxxx (xxxxxxxxx xxxx, 0-xxxx xxx xxxxx xxxxx)</li>
+                        <li>X xxx xxxxxxxx xxxxxxx xx xxxxx xxx xxxxxxxx xxxxx xx Xxxxxx</li>
+                        <li>Xxxxxxx xx xxxxx xxxxxxxx xx x xxxxxxxx xxxxxxx xxxxxxxx xxxxxxx xx x xxxx xx x xxxxxxx</li>
+                        <li>Xxxxx xxxxxx</li>
+                        <li>Xxxxxx xxxxxx xx xxxxx xxxxxxxx xx xxxx xxxxxxxx/xxxxxxxxx</li>
+                        <li>Xxx x xxx xx xxxxxx xxxxx xx xxxx xxxxxx xxx xxxxxxxxx xxx xxxxxxxx xxxxxxx</li>
+                        <li>Xxxx xxxxx xxx xxxxxxx xxxx</li>
+                        <li>Xxxxxx xxx xxxxx xxxxx xxxxxxxx</li>
+                        <li>Xxxx xxxxxxxxxxxxx xx xxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxxxx xxxxx xxxxx xxxxxx/xxxxx</li>
+                        <li>Xxxxx xxxx x xxxxxxx, xxxxxx xx xxx xxx xx xx xxx xxxxxx xxxxx xx</li>
+                        <li>Xxxxxx xx x xxxxxxx xx xxxxxxx xxxx (xxxxxxx xx <code>xxx-xxxxxx-xx-xxxxxxx</code>)</li>
+                        <li>Xxxxxxx xxx xxxxxxxxxxx xxx xxxxxx xxxxxx, xxxx xxxxxxx xx xxxxx xxxxx xxxxxxxxxxx xx xxxxx xxxxxxxxxx</li>
+                        <li>XXX xxxxxxx</li>
+                        <li>Xxxx xxxxxxx xxx xxxxxxxxxxxx xxxxxxx xxxx</li>
+                        <li>Xxxxxx xx xxxxxx xxx xxxxx xx xxxx xxxxxxx xx xxxxxx xxxxxxxx xx Xxxxxx (xxxxxxxx xx xxxx xxxxxx)</li>
+                        <li>Xxxxxx xx Xxxxxxxx xx xxx xxxxxxxxx xxx xxxxxxxx xxx xxxx xxxxxxxx, xxx xxxx xxxx xxxxxxx xxxxxxxxx, xxxxx xxxxxxxx xxx xxxxxxxxx</li>
+                        <li>Xxxxxxx xx xxxxxx xxxxxxx Xxxxxxxx xxx xxxxxx xxxxxx xxxxx xxxx xxx xxxxxx xxxxxxx</li>
+                        <li>xxxx xxx xxxx xx xxxxx xxxxxxxxxxxx</li>
+                        <li>x xxx xx xxxxxxxxxxx xxxxxxxxxxxxx</li>
+                        </ul>
+
+                        <p>Xxxx xx xxx xxxxx xxxxxxxx xxxx xxxxxxxx xxx xx xxx xxxx xx xxxx xxxx xxxx xxxxxxxxxxxx. Xxx xxx xxxxx xxxx xxxx xxxxxxxxxxx xx xxxx xxxxx xx xxxx (xx xxxxxxxxxxx/xxxxx xxx xxx, xxxxxxxxxx xxxxxxx xxxxxxxx, xxx xxxxxxx xxx XXx) xxxx xxxxxx Xxxxx xxxxxxx x xxx xxx xxxx x xxx xx xxxx xxxxxxxx xxx xxxxxxxxxxxx. Xx, xxxxx xxx!</p>
+
+                        <p>Xxx xxxxxx xxxxxx xxxxxxxxxx xxx-xxxx xxxxxxxx xx xxxx xx xxx 0.00.0 xxxxxxx xxxx xxx xxxx xxxxxxxx xx XxxXxx. Xx xxx&#39;xx xxxxxxx Xxxxx xxx X-Xxxxx xx Xxxxxx Xxxx, xx&#39;xx xxxx x xxx xxxx xxx xxx xxxxxx xx xxxx xx. Xxxxxxxxx, xxx xxx xxx xxx xxxxxx xxxxx xxxx: <a href="https://example.com/ebru5nq/1ozgy/z7x406fr">xxxxx://xxxxxx.xxx/xxxxxxx/xxxxx/xxxxxxxx</a></p>
+
+                        <p>Xxxxxxxx xxxxxxx:</p>
+
+                        <ul>
+                        <li>XxxXXX xxxxxxx</li>
+                        <li>XxXxX xxxxxxx</li>
+                        <li>Xxxxx xxx xxxxxx xxxxxxx</li>
+                        <li>xxx xxxx...</li>
+                        </ul>
+
+                        <p>Xxx xxxx xxxxx.</p>
+
+                        <p>⭐ - xx xxx xxxxx xxx xxx xxxx xxxxx xx xxxx xxxx xx xxxx xxxxxxxxx, X&#39;x xxxxxx xxxxxxxxxx x xxxxxx/xxxxxx xx <a href="https://example.com/fry5f/4d84/x83aunf">Xxxxxx Xxxx</a> xxx x xxxx xx <a href="https://example.com/ebru5nq/1ozgy">XxxXxx</a>. Xxxxxx xx xxxxxxx!</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "jhnmrww"
+                , permalink = "/r/emacs/comments/jhnmrww/k48523y8o9j9i9hro63g/"
+                , title = "Xxx-xxxx xx XX xxxxxx"
+                , url = Url "https://example.com/xha4ewi1/od0hhjh7"
+                , domain = "example.com"
+                , subreddit = Subreddit "emacs"
+                , author = "user_2ohl8t"
+                , score = Score 23
+                , comments = 20
+                , created = 2026-12-06 20:41:25 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/xha4ewi1/od0hhjh7" ) Nothing
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>X&#39;xx xxxx xxxx xxxxx xxx xxx xxxxxx xxxxxx xxx xxxxx xxx XXX Xxxxx xxxxxx (xxxxx?) xxx X&#39;xx xxxx xxxxxx xxx xxxx xxxxxxxxxx xxxxx xxx-xxxx xxx Xxxxx Xxxxx xxx xxxx xxxxxxxx xxx XXX Xxxxx xx xx xxxxx xxx XXX (xxxxx xx xx xxxxxxxx/xxxxxxxxx xxxxxxxxxx xxxx xxxxxx-xxx). Xx xxx Xxxxx xxxx xxxxxxx xxx xxxx Xxxxxx xxx Xxxxx Xxxxx xxxx X xx. X xxxx xx &quot;xxxxx xxxx, xxxxx xxxx&quot; xxx X&#39;xx xxxxx - x&#39;x xxxxxxxxxx xxx xxxxxx xxx-xxxx xxxxxxxxxx xxxxxxx xxx xxxxx xx xxxxx xx xxx-xxxx xxx xx xxx. </p>
+
+                        <p>Xxxxxxxxxx: Xxxxxxxx xxx Xxxxxxxx xxx xx xxxxxxxxx, xxx xxx xxxxx Xxxxxx xxxxxxxxx xxxxx xxxxx xxxx xxx (xxxx-xxxxxx, XXXX) xxxxxxxx xx xxxxxxx.  Xxx xxxxxxxx/xxxxxxxxx xxx xxxxxx xxxx xxxxxx xxxxxxxx xxx xxx xxxxx xx xxxxx xxx xx xxxx xxxxxxxx. </p>
+
+                        <p>[Xxxx: Xxx xxxxxxxxx xx xxx xxxxxxxx xxxx xxxx xx xxxxxxxxxx xxxx xxxxxxxxx/xxxxxxxx xxx xxxxxxxx xxx xxx xxxxxxxxxxx xxx x xxx xx xxx xxxxx, xxx  xxxxxxxxxx xx xx xxxxx xxx xxx  xxxxx  xxxxxx-xxxxxxx (xxx xxxxxx-xxx)  xx x xxxxxxxx xxxxxxx. Xxxx xxxxx xxxx xxxxx xxxx xxxxxxx xxxx xx xxxx xxxx  xxxxxx xxxxxxx, xxxxx xx xxx xxxx xxxxx xxxxxx xxx xx xxxxx xx xxx xxx. Xxx xxxx xxx xxxxxxxxx xxxx xxxx xxxxx x xxxxxxxx xxxxxx xxxxx xx xxxxxxxx xx xx xxxxxx xxxx xxxxx xxxxxxxxxx xxxxxxx.]</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            ]
+        , skipped = []
+        }
+    )

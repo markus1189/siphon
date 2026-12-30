@@ -1,0 +1,27 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "vlfe67i"
+                , permalink = "/r/startrek/comments/vlfe67i/u207m0t8djifke5gw800qoic6iule1fzb347rxiexdlkd/"
+                , title = "Xxxxx Xxxxxx & Xxxxxxxx Xxxxxx Xxxxxxxx Xxxxxxx Xxxxxxx"
+                , url = Url "https://example.com/tirwu"
+                , domain = "example.com"
+                , subreddit = Subreddit "startrek"
+                , author = "user_yh7an6"
+                , score = Score 185
+                , comments = 11
+                , created = 2026-12-14 16:16:11 UTC
+                , nsfw = False
+                , body = Video
+                    ( Url "https://example.com/tirwu" )
+                    ( Just
+                        ( Image
+                            ( Url "https://external-preview.redd.it/zw3loj7npei97bshjf7x40h8fn2b1c0krdx6lkta31j.jpeg?auto=webp&s=31h9nuhz4kbq9bgv50o8w1zglsartcz051u8xz0z" )
+                        )
+                    ) Nothing
+                }
+            ]
+        , skipped = []
+        }
+    )

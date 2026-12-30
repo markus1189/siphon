@@ -1,0 +1,21 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "removd1"
+                , permalink = "/r/startrek/comments/removd1/xxxx_xx_xxx/"
+                , title = "Xxxx xx xxx xxxxxx xxxx xxx'x xxx xxxx Xxxxxxxxx Xxxxxxx xx?"
+                , url = Url "https://www.reddit.com/r/startrek/comments/removd1/xxxx_xx_xxx/"
+                , domain = "self.startrek"
+                , subreddit = Subreddit "startrek"
+                , author = "user_uh8s7y"
+                , score = Score 147
+                , comments = 368
+                , created = 2026-12-11 05:49:18 UTC
+                , nsfw = False
+                , body = Removed
+                }
+            ]
+        , skipped = []
+        }
+    )

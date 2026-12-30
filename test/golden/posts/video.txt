@@ -1,0 +1,22 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "au56ovg"
+                , permalink = "/r/emacs/comments/au56ovg/s2tebr2ti2mq5vch8dnfmayfgpndwvq5/"
+                , title = "X xxxxx xxxx xx XxXxx xx Xxxxxxx"
+                , url = Url "https://v.redd.it/5yn4fci0jr04q"
+                , domain = "v.redd.it"
+                , subreddit = Subreddit "emacs"
+                , author = "user_1u0cio"
+                , score = Score 13
+                , comments = 1
+                , created = 2026-12-05 11:26:15 UTC
+                , nsfw = False
+                , body = Video
+                    ( Url "https://v.redd.it/5yn4fci0jr04q" ) Nothing Nothing
+                }
+            ]
+        , skipped = []
+        }
+    )

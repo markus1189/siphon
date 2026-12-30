@@ -1,6 +1,14 @@
 module Main (main) where
 
-import Test.Tasty (defaultMain, testGroup)
+import Siphon.Reddit.HttpTest qualified
+import Test.Tasty (askOption, defaultMain, localOption, testGroup)
+import Test.Tasty.Golden (NoCreateFile (NoCreateFile))
+import Test.Tasty.Golden.Manage (AcceptTests (AcceptTests))
 
 main :: IO ()
-main = defaultMain (testGroup "siphon" [])
+main = do
+  httpTests <- Siphon.Reddit.HttpTest.tests
+  -- By default tasty-golden writes a missing golden file and passes, so it
+  -- would never be missed in the Nix sandbox.
+  defaultMain . askOption $ \(AcceptTests accept) ->
+    localOption (NoCreateFile (not accept)) (testGroup "siphon" [httpTests])

@@ -1,0 +1,12 @@
+Right
+    ( Page
+        { posts = []
+        , skipped =
+            [ DecodeError
+                { postId = Just
+                    ( PostId "brokn01" )
+                , reason = "Error in $.data['created_utc']: parsing NominalDiffTime failed, expected Number, but encountered Null"
+                }
+            ]
+        }
+    )

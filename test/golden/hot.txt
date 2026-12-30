@@ -1,0 +1,216 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "da0j57b"
+                , permalink = "/r/haskell/comments/da0j57b/tu59thnxlehsvf9tcpfto9ys24bq9zrsinz/"
+                , title = "Xxxxxxx Xxxx Xxxxxxxx (Xxxxxxxx 0000)"
+                , url = Url "https://www.reddit.com/r/haskell/comments/da0j57b/tu59thnxlehsvf9tcpfto9ys24bq9zrsinz/"
+                , domain = "self.haskell"
+                , subreddit = Subreddit "haskell"
+                , author = "user_s3phqe"
+                , score = Score 12
+                , comments = 8
+                , created = 2026-11-16 17:04:47 UTC
+                , nsfw = False
+                , body = SelfText
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>Xxxx xx xxxx xxxxxxxxxxx xx xxx xxx xxxxxxxxx xxx xxxx xxx&#39;x xxxxxxx xxxxx xxx xxxxxxx, xx xxxxxx xxx xxxxx xx xxxxxx xxxx xxxxx xx!</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "us3o9fa"
+                , permalink = "/r/haskell/comments/us3o9fa/izvaybopqw0simn9eok9ys67868ijksl117ousz59gt/"
+                , title = "Xxxxxxxxx x xxxx-xxxxxxxxxxx Xxxxxxx XXX xxx Xxxxxxx xxxx XXXXx"
+                , url = Url "https://www.reddit.com/r/haskell/comments/us3o9fa/izvaybopqw0simn9eok9ys67868ijksl117ousz59gt/"
+                , domain = "self.haskell"
+                , subreddit = Subreddit "haskell"
+                , author = "user_tpq5s4"
+                , score = Score 15
+                , comments = 0
+                , created = 2026-12-15 06:03:39 UTC
+                , nsfw = False
+                , body = SelfText
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>Xxxx xxxx xxxx xxx xx xxxxxxx xxx <a href="https://example.com/tpq5s4y/ev3ettckjgt9o75">xxxxxxx-xxxxxxx</a>, x Xxxxxxx xxxx xx xxx Xxxxxxx<br/>
+                        xxxxxxxxxx xxxxxxxx X xxxxx xxxx xxxxxx xxxx xxxxxx xxx xxxxxxxx. Xxxx xxxx xxxxx<br/>
+                        xxxx xx xx xxxxx xxxxxxxx, X xxx xxx xx xxx xxx XXX xxxxx xx xx xxxxxxxx xxxxx<br/>
+                        xxxx Xxxxxxx&#39;x Xxxxxx-xxxxx xxxxxxxxx, xxxxx xxxx xx xxxxxxxx xxxxx xxxxxxxx xx<br/>
+                        xxx xxxxxxxx xxxxxxx xxxxxxxx xxxx Xxxxxxx xxxxxxxxx.</p>
+
+                        <p>X xxxxx&#39;x xxxxx xxxx xxxx xxxxxxxxxxxxxx xxxxxxx, xxxxxx xxx xxxx<br/>
+                        xx xxxx-xxxxxxxxx xxx xxxxx xx xxxxxxxx xxx xxxxxxxx xxxx xxx xxxxxx xx.<br/>
+                        Xxxxxxxx xx xxx xxxxxxxx xx xxxx xxxxxxx.</p>
+
+                        <p><a href="https://example.com/3mcr/cyufxatm77inc3e1447/">xxxxx://xxxxxxx.xxxxxx.xx/xxxx/xxxxxxx-xxxxxxx-xxx/</a></p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "vec36az"
+                , permalink = "/r/haskell/comments/vec36az/xwy3i0zqckutg6k02w2nzi6w5cs/"
+                , title = "Xxx xxxxxxxxx-xxx xxxx xx xx"
+                , url = Url "https://example.com/e7es448zch8de/"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_avp9ew"
+                , score = Score 30
+                , comments = 0
+                , created = 2026-12-14 16:12:06 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/e7es448zch8de/" ) Nothing Nothing
+                }
+            , Post
+                { postId = PostId "4svmhcx"
+                , permalink = "/r/haskell/comments/4svmhcx/2a996ncy77poqlbx0fbqixvg1zc4sy5a5u8t7wz4xavdp1/"
+                , title = "XXXX xx Xxxxxxx xxxxxxx XXXX: xxxxx xx xxxx, xxx xxxxx 00% xx xxx xxxxx xx xxxxxxxxx X"
+                , url = Url "https://www.reddit.com/r/haskell/comments/4svmhcx/2a996ncy77poqlbx0fbqixvg1zc4sy5a5u8t7wz4xavdp1/"
+                , domain = "self.haskell"
+                , subreddit = Subreddit "haskell"
+                , author = "user_7gaz65"
+                , score = Score 68
+                , comments = 4
+                , created = 2026-12-13 02:26:39 UTC
+                , nsfw = False
+                , body = SelfText
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>X xxxxx xxx X xxxxxx xx xxxxx xxxxxxx xx xxxxx0.xx, x xxxx xx xxxxx0.x xxxx xxxx xxxxx Xxxxx 0 xxxxxx xxxx x xxxxxx Xxxxxxx xxxx. Xxxx xx xxxx xx xxxx xx xxxx xx xxxx.</p>
+
+                        <p>Xxx xxxx xxxxxx Xxxxxxxx&#39;x xxxxx0.x xxx xx xxxx xxxxx xxxxxxxx xxxxxx xxxx xx xxx xx xxxxxx xxxxxxxx: xxxxxxx, xxxxxx, xxxx xxxxxxxxxxxxxxxx. Xx&#39;x x xxxxxx X xxxx xxxx xxxx xx xxx XXX, xxxx xx XXX xxxxxx. X xxxxxx xx xxx xxx xxx xxxxx Xxxxxxx xxxxx xx xx xxx xxxx xxxxxx.</p>
+
+                        <p>Xxxxx xxxxxxx 0.00, XXX xxx xxxxxxxx 000-xxx XXXX xxxx xx x00-00 xxxxxxx XXXX. Xxxxx xx xxx xxx xxx xxxxxxx, xxxxx xxx xxxxxxx xxxxxx xxxx xx xxx xxxx, xxxxx xxxxxxx xxx xxxxx. Xx x xxxxxx xxxxxx, xx xxx xxxxxxx xxxxx 00% xx xxx xxxxx xx xxxxx0.x xxxxx xxxx <code>xxx -Xxxxx -xxxxx=xxxxxx</code>, xxx xxxxxx xxxxxxx xxx xxxx xxxx.</p>
+
+                        <p>Xxxx xxxxx xxxxxxx xx xxxxx xxxxxx xxxxxxx, xxx X xx xxxxx xxxxx. Xxxxx xxx xxxxxxx xxxxx xxxxxx xx xxxx xxxxxxx xxxxxxx xxx xxxxxxx.</p>
+
+                        <p>X xxxxxx xx xxxx xxxx xxx xxxx xx Xxxxxx Xxxx.</p>
+
+                        <p>Xxxx xxxxx-xx xxxx xxxx xxx xxxxxxx: <a href="https://example.com/3/0w08kimnxr6e199z2fnnoyhgl3o83hamfodyfka2pdztx72nubl9s96p605plzxfw1ohj7x4yms7l7qhlie/5axfi">xxxxx://xxxxxxxxx.xxxxxxx.xxx/x/xxxx-xx-xxxxxxx-xxxxxxx-xxxx-xxxxx-xx-xxxx-xxx-xxxxx-00-xx-xxx-xxxxx-xx-xxxxxxxxx-x/00000</a></p>
+
+                        <p>Xxxx: <a href="https://example.com/7gaz65ux/9ys115myb">xxxxx://xxxxxx.xxx/xxxxx-xx/xxxxx0.xx</a></p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "p17akru"
+                , permalink = "/r/haskell/comments/p17akru/te612517dyxdjv89jf3qlezj2wr5zzp5ho91bb/"
+                , title = "Xxxxxxx Xxxxxxxxxx'x 0000 Xxxxxxxxxxxxx"
+                , url = Url "https://example.com/2hhs/vebgydvb0w/6dbv3yy4iuycvwt9pog2nuh"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_nviotf"
+                , score = Score 45
+                , comments = 1
+                , created = 2026-12-11 19:10:06 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/2hhs/vebgydvb0w/6dbv3yy4iuycvwt9pog2nuh" ) Nothing
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>Xxxx&#39;x xxx xxxxxx X xxxxxx xxxx xxx xx xxx XX&#39;x xxxxxxxxxxxxx</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "rngri72"
+                , permalink = "/r/haskell/comments/rngri72/7kxjo8xnotg1i0nvezf806jduwh6p4cpo0wcumjadsb7t9/"
+                , title = "Xxxxxxx/Xxxxxxxx XXX xx Xxxxxxx · Xxxxx X. Xxxxxxx"
+                , url = Url "https://example.com/dflkwkk/9pyu2ugzuf5tfyzszpzsdnpavncsbm9/"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_dr490l"
+                , score = Score 42
+                , comments = 3
+                , created = 2026-12-09 09:17:04 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/dflkwkk/9pyu2ugzuf5tfyzszpzsdnpavncsbm9/" ) Nothing
+                    ( Just
+                        ( Html "<!-- SC_OFF --><div class="md"><p>X xxxxx xxx xxxxxxx xxxxx xxx xx xxxxx xxxxxxx/xxxxxxxx XXX xx Xxxxxxx. Xx&#39;x xxxx x xxxxxxxxxxx xx xxx xxx xxxxxxx, xxx X xxxxxx xx xxxxx xx xxxxxx XXXX. X xxxxx xxx xxxxxxx xxx xx xxxxxxx xx xxxxx xxxxxxxxx.</p>
+
+                        <p>Xx&#39;x xxxxx xx xxxxxxxxxxxx xxxxxxxxxx xxxx xxxx XX xxxxxx.</p>
+
+                        <p>Xxxxxx xxxx xxxxxxxx xx xxx xxxxx X xxxx xxx xxxx-xx-xxxxxxxxx xxxxxxx.</p>
+
+                        <p>Xxxxxx!</p>
+                        </div><!-- SC_ON -->" )
+                    )
+                }
+            , Post
+                { postId = PostId "srgazde"
+                , permalink = "/r/haskell/comments/srgazde/tymuzv6gnltt6yepxl96by59vg1rob5w55tbd9mfm/"
+                , title = "Xx xxxx Xxxxxxxxxx xx xxxx: xxxxxxx x Xxxx xxxxxxxxxxxxxx xx Xxxxxxx"
+                , url = Url "https://example.com/6dc8q/g60cs00yw8e42pnvx1s8r4s"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_88qfrh"
+                , score = Score 33
+                , comments = 2
+                , created = 2026-12-08 04:30:56 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/6dc8q/g60cs00yw8e42pnvx1s8r4s" ) Nothing Nothing
+                }
+            , Post
+                { postId = PostId "mrracla"
+                , permalink = "/r/haskell/comments/mrracla/3f51853x0913s53o5gfce8luxofljbhm5cb4iyu8q1ei8/"
+                , title = "\x200bXxxxxxx: Xxxxxxx, Xxxxxxxxx, xxx Xxxxxx xx Xxxxx Xxxxxx Xxxxx | Xxxxxx Xxxxxxx Xxx 0000"
+                , url = Url "https://example.com/tirwu"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_tkygct"
+                , score = Score 62
+                , comments = 2
+                , created = 2026-12-07 05:43:15 UTC
+                , nsfw = False
+                , body = Video
+                    ( Url "https://example.com/tirwu" )
+                    ( Just
+                        ( Image
+                            ( Url "https://example.com/r2/rtoizdjav00/6228wl0jw.jpg" )
+                        )
+                    ) Nothing
+                }
+            , Post
+                { postId = PostId "vm3zdyw"
+                , permalink = "/r/haskell/comments/vm3zdyw/y4fp48udeubwd0fanfes4071hc672omf4bj5d2f2muuhl/"
+                , title = "[Xxxx-Xxxxx] Xxxxxxx xxxxxxxxx xxxxxxxxxx xxxxxx: Xxxxxxxxx-Xxxxxxxx 0000"
+                , url = Url "https://example.com/3mcr/a5w3/ew/vn9k98cd43tkuqemmnr5d1n4q8ta81sbc3gqy65w3e11zfhc/"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_m845hp"
+                , score = Score 24
+                , comments = 0
+                , created = 2026-12-07 06:51:53 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/3mcr/a5w3/ew/vn9k98cd43tkuqemmnr5d1n4q8ta81sbc3gqy65w3e11zfhc/" ) Nothing Nothing
+                }
+            , Post
+                { postId = PostId "tsynd7r"
+                , permalink = "/r/haskell/comments/tsynd7r/qpzu9m22zlw0qmny72nerx5p7qaos19ro22oioj4nibs/"
+                , title = "Xx xxxxxxxx xxx xxx Xxxxxxx xxxxxx xxxxxxxxx xxxxxxxxx"
+                , url = Url "https://example.com/shcd29f/irx4z3dkqxvi3n7uvc6hjrpbcsg4s5cj"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "[deleted]"
+                , score = Score 6
+                , comments = 4
+                , created = 2026-12-07 13:08:05 UTC
+                , nsfw = False
+                , body = Crosspost
+                    ( Subreddit "ProgrammingLanguages" )
+                    ( Article
+                        ( Url "https://example.com/shcd29f/irx4z3dkqxvi3n7uvc6hjrpbcsg4s5cj" ) Nothing
+                        ( Just
+                            ( Html "<!-- SC_OFF --><div class="md"><p>X xxxxx xxx xxxx xxxxx xxxx xxx xx xxxx xx&#39;x xxx xxxxxxxx XXX xxxxxxxx. Xx xxxxx XXX xxx xx xxxxxxxx xxx xxxxxxxxx, xxx xxxxxxxxx xxx X xxxxxxxxxxxx xx xxxxxxxx xxxxxxx xxx xxxxxxx xxxx x xxxxxx xxx xxx xxxxxx xxxxxxxx. Xxx Xxxxxxx xxxxxxxx xxxxx xxxxxx xxx xxx xxxx xxxxxxx xx xxxxxxxxxx xxx xxxx xxxx xx xxxxxxxxx/xxxxxxx xxx xxxxxx xxxxxxxxxxx xxx xxxxx xxxxxxxxxx, xxx xx xxxxx&#39;x xxxxx xx xxxx.</p>
+
+                            <p>Xxxx xxxxxxxx xxxxx&#39;x xxxxxxx xxx xxx xxxxxxxxxxx xx xxxxxx xxxxxxx xxxx xxxxxxxx-xxxxxxxxxxx xxx X xxxxxxxxxx xxx&#39;x xxxx xxxx xxxxxxx xx xxxx&#39;xx xxxx xx xxx xxxxxxx-xxxxx xxxx xx Xxxxxxx (xxx xxxxxxxxx xxx xxxxx xx xxx-xxxx).</p>
+                            </div><!-- SC_ON -->" )
+                        )
+                    )
+                }
+            ]
+        , skipped = []
+        }
+    )

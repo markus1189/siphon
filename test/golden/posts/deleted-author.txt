@@ -1,0 +1,31 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "tsynd7r"
+                , permalink = "/r/haskell/comments/tsynd7r/qpzu9m22zlw0qmny72nerx5p7qaos19ro22oioj4nibs/"
+                , title = "Xx xxxxxxxx xxx xxx Xxxxxxx xxxxxx xxxxxxxxx xxxxxxxxx"
+                , url = Url "https://example.com/shcd29f/irx4z3dkqxvi3n7uvc6hjrpbcsg4s5cj"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "[deleted]"
+                , score = Score 6
+                , comments = 4
+                , created = 2026-12-07 13:08:05 UTC
+                , nsfw = False
+                , body = Crosspost
+                    ( Subreddit "ProgrammingLanguages" )
+                    ( Article
+                        ( Url "https://example.com/shcd29f/irx4z3dkqxvi3n7uvc6hjrpbcsg4s5cj" ) Nothing
+                        ( Just
+                            ( Html "<!-- SC_OFF --><div class="md"><p>X xxxxx xxx xxxx xxxxx xxxx xxx xx xxxx xx&#39;x xxx xxxxxxxx XXX xxxxxxxx. Xx xxxxx XXX xxx xx xxxxxxxx xxx xxxxxxxxx, xxx xxxxxxxxx xxx X xxxxxxxxxxxx xx xxxxxxxx xxxxxxx xxx xxxxxxx xxxx x xxxxxx xxx xxx xxxxxx xxxxxxxx. Xxx Xxxxxxx xxxxxxxx xxxxx xxxxxx xxx xxx xxxx xxxxxxx xx xxxxxxxxxx xxx xxxx xxxx xx xxxxxxxxx/xxxxxxx xxx xxxxxx xxxxxxxxxxx xxx xxxxx xxxxxxxxxx, xxx xx xxxxx&#39;x xxxxx xx xxxx.</p>
+
+                            <p>Xxxx xxxxxxxx xxxxx&#39;x xxxxxxx xxx xxx xxxxxxxxxxx xx xxxxxx xxxxxxx xxxx xxxxxxxx-xxxxxxxxxxx xxx X xxxxxxxxxx xxx&#39;x xxxx xxxx xxxxxxx xx xxxx&#39;xx xxxx xx xxx xxxxxxx-xxxxx xxxx xx Xxxxxxx (xxx xxxxxxxxx xxx xxxxx xx xxx-xxxx).</p>
+                            </div><!-- SC_ON -->" )
+                        )
+                    )
+                }
+            ]
+        , skipped = []
+        }
+    )

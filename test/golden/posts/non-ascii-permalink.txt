@@ -1,0 +1,27 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "limi5di"
+                , permalink = "/r/worldnews/comments/limi5di/éw0zebcio6je4h8e58fmyzbjfnlsyb4rg1totu279r663z/"
+                , title = "Xxxx xxxx Xxéx Xxxxxx xxx Xxxxxxxxx Xéxx-Xxxxx xxxx xxxx xx xxx xxxxxxx"
+                , url = Url "https://example.com/qcw5jim/c6e62n2g41/d425z5ol/1pofnguqh3mcyvuhavldmxw1bssdloxnflmdz85em13ik20ls99zblhdge1rde96"
+                , domain = "example.com"
+                , subreddit = Subreddit "worldnews"
+                , author = "user_g20wxa"
+                , score = Score 2390
+                , comments = 387
+                , created = 2026-12-14 13:39:23 UTC
+                , nsfw = False
+                , body = Article
+                    ( Url "https://example.com/qcw5jim/c6e62n2g41/d425z5ol/1pofnguqh3mcyvuhavldmxw1bssdloxnflmdz85em13ik20ls99zblhdge1rde96" )
+                    ( Just
+                        ( Image
+                            ( Url "https://external-preview.redd.it/mqcshdmxrtdm9apy0l13syvqlhdoy9dd99tsvfhamg0.jpeg?auto=webp&s=2c71fb3dh7znbdtgj85qq5p0nsvva05st6k1bnv9" )
+                        )
+                    ) Nothing
+                }
+            ]
+        , skipped = []
+        }
+    )

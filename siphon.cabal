@@ -14,7 +14,18 @@ common shared
 library
   import:           shared
   hs-source-dirs:   src
-  exposed-modules:  Siphon.Types
+  exposed-modules:
+    Siphon.Reddit.Http
+    Siphon.Types
+  build-depends:
+    aeson,
+    bytestring,
+    case-insensitive,
+    containers,
+    generic-lens,
+    lens,
+    text,
+    time
 
 executable siphon
   import:           shared
@@ -28,4 +39,18 @@ test-suite test
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Main.hs
-  build-depends:    siphon, tasty
+  other-modules:    Siphon.Reddit.HttpTest
+  build-depends:
+    aeson,
+    bytestring,
+    containers,
+    filepath,
+    generic-lens,
+    lens,
+    lens-aeson,
+    pretty-simple,
+    siphon,
+    tasty,
+    tasty-golden,
+    tasty-hunit,
+    text

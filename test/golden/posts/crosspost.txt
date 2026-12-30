@@ -1,0 +1,25 @@
+Right
+    ( Page
+        { posts =
+            [ Post
+                { postId = PostId "48krl9y"
+                , permalink = "/r/haskell/comments/48krl9y/9atlqys5nndbu0o971flforb3a3gba8wu19kq6pyr/"
+                , title = "Xxxx-xxxxxxxx xx xxxx Xxxxxxx-xxxx xxxxxxxx"
+                , url = Url "https://example.com/vlmbxo/"
+                , domain = "example.com"
+                , subreddit = Subreddit "haskell"
+                , author = "user_8jf46j"
+                , score = Score 6
+                , comments = 0
+                , created = 2026-11-27 15:06:00 UTC
+                , nsfw = False
+                , body = Crosspost
+                    ( Subreddit "javascript" )
+                    ( Article
+                        ( Url "https://example.com/vlmbxo/" ) Nothing Nothing
+                    )
+                }
+            ]
+        , skipped = []
+        }
+    )
