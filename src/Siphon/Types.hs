@@ -1,15 +1,20 @@
 {-# LANGUAGE DuplicateRecordFields #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Siphon.Types
   ( Subreddit,
     parseSubreddit,
     subredditName,
+    Source (..),
+    sourceName,
+    sourceKey,
     PostId (..),
     Score (..),
     Url (..),
     Html (..),
     Image (..),
     Body (..),
+    isRemoved,
     Post (..),
     Page (..),
     DecodeError (..),
@@ -42,6 +47,18 @@ parseSubreddit name
 subredditName :: Subreddit -> Text
 subredditName (Subreddit name) = CI.original name
 
+-- | Where the posts of a feed come from. Searches follow in v1.1.
+newtype Source = Sub Subreddit
+  deriving (Show, Eq, Ord)
+
+-- | For people. Differs between two spellings of one source, unlike 'sourceKey'.
+sourceName :: Source -> Text
+sourceName (Sub name) = "r/" <> subredditName name
+
+-- | For the database, and for the minute a source is polled in.
+sourceKey :: Source -> Text
+sourceKey = Text.toLower . sourceName
+
 newtype PostId = PostId Text
   deriving (Show, Eq, Ord)
 
@@ -68,6 +85,12 @@ data Body
   | -- | Reddit only sends a placeholder, which must not replace a stored body.
     Removed
   deriving (Show, Eq)
+
+-- | Whether the content is gone, also if this only links to a removed original.
+isRemoved :: Body -> Bool
+isRemoved Removed = True
+isRemoved (Crosspost _ original) = isRemoved original
+isRemoved _ = False
 
 data Post = Post
   { postId :: PostId,

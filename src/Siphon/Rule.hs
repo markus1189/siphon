@@ -1,0 +1,64 @@
+{-# LANGUAGE OverloadedLabels #-}
+
+module Siphon.Rule
+  ( Rule (..),
+    Percent (..),
+    Average (..),
+    averageScore,
+    Cutoff (..),
+    cutoff,
+    Qualified,
+    qualifiedPost,
+    select,
+    restore,
+  )
+where
+
+import Control.Lens ((^.))
+import Data.Generics.Labels ()
+import Numeric.Natural (Natural)
+import Siphon.Types
+
+newtype Rule = Threshold Percent
+  deriving (Show, Eq, Ord)
+
+-- | May exceed 100.
+newtype Percent = Percent Natural
+  deriving (Show, Eq, Ord)
+
+newtype Average = Average Int
+  deriving (Show, Eq, Ord)
+
+newtype Cutoff = Cutoff Double
+  deriving (Show, Eq, Ord)
+
+-- | A post that passed its rule. No 'GHC.Generics.Generic' instance: it would
+-- give away the constructor.
+newtype Qualified = Qualified Post
+  deriving (Show, Eq)
+
+qualifiedPost :: Qualified -> Post
+qualifiedPost (Qualified post) = post
+
+-- | As in Upvote RSS: scores of 0 are left out and the result is rounded down.
+averageScore :: [Score] -> Maybe Average
+averageScore scores
+  | null counted = Nothing
+  | otherwise = Just (Average (sum counted `div` length counted))
+  where
+    counted = [score | Score score <- scores, score /= 0]
+
+cutoff :: Percent -> Average -> Cutoff
+cutoff (Percent percent) (Average average) =
+  Cutoff (fromIntegral (toInteger percent * toInteger average) / 100)
+
+-- | Removed posts never pass.
+select :: Cutoff -> [Post] -> [Qualified]
+select (Cutoff minimal) posts =
+  [Qualified post | post <- posts, passes (post ^. #score), not (isRemoved (post ^. #body))]
+  where
+    passes (Score score) = fromIntegral score >= minimal
+
+-- | Only for "Siphon.Store.Sqlite", to load posts that passed earlier.
+restore :: Post -> Qualified
+restore = Qualified
