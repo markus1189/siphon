@@ -22,6 +22,19 @@
       {
         packages.default = pkgs.haskell.lib.justStaticExecutables siphon;
 
+        checks = {
+          default = self.packages.${system}.default;
+
+          elfeed =
+            pkgs.runCommand "siphon-elfeed-test"
+              { nativeBuildInputs = [ (pkgs.emacs-nox.pkgs.withPackages (epkgs: [ epkgs.elfeed ])) ]; }
+              ''
+                export HOME=$TMPDIR
+                emacs --batch --load ${./test}/elfeed.el --funcall ert-run-tests-batch-and-exit
+                touch $out
+              '';
+        };
+
         devShells.default = hsPkgs.shellFor {
           packages = _: [ siphon ];
           nativeBuildInputs = [

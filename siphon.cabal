@@ -17,18 +17,26 @@ library
   exposed-modules:
     Siphon.Health
     Siphon.Reddit.Http
+    Siphon.Render
     Siphon.Rule
     Siphon.Schedule
     Siphon.Types
   build-depends:
     aeson,
+    blaze-html,
     bytestring,
     case-insensitive,
+    conduit,
     containers,
     generic-lens,
     lens,
+    network-uri,
+    rss-conduit,
     text,
-    time
+    time,
+    uri-bytestring,
+    xml-conduit,
+    xml-types
 
 executable siphon
   import:           shared
@@ -46,6 +54,7 @@ test-suite test
     Siphon.Gen
     Siphon.HealthTest
     Siphon.Reddit.HttpTest
+    Siphon.RenderTest
     Siphon.RuleTest
     Siphon.ScheduleTest
   build-depends:
@@ -57,6 +66,7 @@ test-suite test
     hedgehog,
     lens,
     lens-aeson,
+    network-uri,
     pretty-simple,
     siphon,
     tasty,
@@ -64,4 +74,5 @@ test-suite test
     tasty-hedgehog,
     tasty-hunit,
     text,
-    time
+    time,
+    xml-conduit
