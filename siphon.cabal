@@ -20,7 +20,11 @@ library
     Siphon.Render
     Siphon.Rule
     Siphon.Schedule
+    Siphon.Store
+    Siphon.Store.Sqlite
     Siphon.Types
+  other-modules:
+    Siphon.Store.Format
   build-depends:
     aeson,
     blaze-html,
@@ -28,10 +32,12 @@ library
     case-insensitive,
     conduit,
     containers,
+    effectful,
     generic-lens,
     lens,
     network-uri,
     rss-conduit,
+    sqlite-simple,
     text,
     time,
     uri-bytestring,
@@ -50,6 +56,7 @@ test-suite test
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          Main.hs
+  ghc-options:      -threaded
   other-modules:
     Siphon.Gen
     Siphon.HealthTest
@@ -57,10 +64,14 @@ test-suite test
     Siphon.RenderTest
     Siphon.RuleTest
     Siphon.ScheduleTest
+    Siphon.StoreTest
   build-depends:
     aeson,
+    async,
     bytestring,
     containers,
+    directory,
+    effectful,
     filepath,
     generic-lens,
     hedgehog,
@@ -69,10 +80,12 @@ test-suite test
     network-uri,
     pretty-simple,
     siphon,
+    sqlite-simple,
     tasty,
     tasty-golden,
     tasty-hedgehog,
     tasty-hunit,
+    temporary,
     text,
     time,
     xml-conduit

@@ -155,10 +155,11 @@ save result state =
   state
     & #average .~ (result ^. #average)
     & #polls %~ Map.insert listing (result ^. #poll)
-    & #feeds %~ Map.intersectionWith change (result ^. #feeds)
+    -- A feed can be added while the round runs.
+    & #feeds %~ Map.mapWithKey (\rule feed -> maybe feed (change feed) (Map.lookup rule (result ^. #feeds)))
   where
     Job _ _ listing = result ^. #job
-    change changes feed =
+    change feed changes =
       feed
         & #waiting .~ (changes ^. #waiting)
         & #qualified %~ (Map.fromList [(qualifiedPost q ^. #postId, result ^. #time) | q <- changes ^. #passed] <>)

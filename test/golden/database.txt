@@ -1,0 +1,107 @@
+CREATE TABLE feeds (
+  source TEXT NOT NULL,
+  rule TEXT NOT NULL,
+  source_name TEXT NOT NULL, -- as last requested; source is all lower case
+  registered TEXT NOT NULL,
+  last_requested TEXT NOT NULL,
+  waiting INTEGER NOT NULL CHECK (waiting IN (0, 1)),
+  PRIMARY KEY (source, rule)
+) STRICT;
+CREATE TABLE sources (
+  source TEXT NOT NULL,
+  listing TEXT NOT NULL,
+  attempted TEXT NOT NULL,
+  succeeded TEXT,
+  failed_rounds INTEGER, -- in a row, NULL if the last one succeeded
+  problem TEXT,
+  average INTEGER, -- only for top-month
+  PRIMARY KEY (source, listing),
+  CHECK ((failed_rounds IS NULL) = (problem IS NULL))
+) STRICT;
+CREATE TABLE posts (
+  id TEXT NOT NULL PRIMARY KEY,
+  score INTEGER NOT NULL,
+  comments INTEGER NOT NULL,
+  created TEXT NOT NULL,
+  last_seen TEXT NOT NULL,
+  content TEXT NOT NULL
+) STRICT;
+CREATE INDEX posts_last_seen ON posts (last_seen);
+CREATE TABLE qualified (
+  source TEXT NOT NULL,
+  rule TEXT NOT NULL,
+  post TEXT NOT NULL REFERENCES posts,
+  qualified TEXT NOT NULL,
+  PRIMARY KEY (source, rule, post),
+  FOREIGN KEY (source, rule) REFERENCES feeds
+) STRICT;
+CREATE INDEX qualified_post ON qualified (post);
+CREATE TABLE rounds (
+  id INTEGER PRIMARY KEY,
+  source TEXT NOT NULL,
+  listing TEXT NOT NULL,
+  time TEXT NOT NULL,
+  duration REAL NOT NULL, -- in seconds
+  problem TEXT, -- NULL if it succeeded
+  fetched INTEGER NOT NULL,
+  qualified INTEGER NOT NULL
+) STRICT;
+CREATE INDEX rounds_time ON rounds (time);
+CREATE TABLE budget (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  remaining INTEGER NOT NULL,
+  resets_at TEXT NOT NULL
+) STRICT;
+
+-- feeds
+r/emacs | threshold=60 | r/Emacs | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.000000000000Z | 0
+r/emacs | threshold=80 | r/emacs | 2026-12-30T00:00:01.000000000000Z | 2026-12-30T00:00:01.000000000000Z | 1
+r/sub2 | threshold=100 | r/sub2 | 2026-12-30T00:00:02.000000000000Z | 2026-12-30T00:00:02.000000000000Z | 0
+r/sub3 | threshold=100 | r/sub3 | 2026-12-30T00:00:03.000000000000Z | 2026-12-30T00:00:03.000000000000Z | 0
+r/sub4 | threshold=100 | r/sub4 | 2026-12-30T00:00:04.000000000000Z | 2026-12-30T00:00:04.000000000000Z | 0
+r/sub5 | threshold=100 | r/sub5 | 2026-12-30T00:00:05.000000000000Z | 2026-12-30T00:00:05.000000000000Z | 0
+r/sub6 | threshold=100 | r/sub6 | 2026-12-30T00:00:06.000000000000Z | 2026-12-30T00:00:06.000000000000Z | 0
+r/sub7 | threshold=100 | r/sub7 | 2026-12-30T00:00:07.000000000000Z | 2026-12-30T00:00:07.000000000000Z | 0
+
+-- sources
+r/emacs | top-month | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.000000000000Z | NULL | NULL | 100
+r/emacs | hot | 2026-12-30T00:00:00.250000000000Z | 2026-12-30T00:00:00.250000000000Z | NULL | NULL | NULL
+r/sub2 | top-week | 2026-12-30T00:00:02.000000000000Z | NULL | 1 | {"type":"missing"} | NULL
+r/sub3 | top-week | 2026-12-30T00:00:03.000000000000Z | NULL | 1 | {"type":"private"} | NULL
+r/sub4 | top-week | 2026-12-30T00:00:04.000000000000Z | NULL | 1 | {"type":"unauthorized"} | NULL
+r/sub5 | top-week | 2026-12-30T00:00:05.000000000000Z | NULL | 1 | {"type":"rate-limited"} | NULL
+r/sub6 | top-week | 2026-12-30T00:00:06.000000000000Z | NULL | 1 | {"message":"timeout","type":"unavailable"} | NULL
+r/sub7 | top-week | 2026-12-30T00:00:07.000000000000Z | NULL | 1 | {"broken":1,"total":1,"type":"undecodable"} | NULL
+
+-- posts
+body1 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"html":"<p>ü \"quoted\"</p>","type":"text"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body1/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body1"}
+body2 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"html":null,"type":"text"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body2/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body2"}
+body3 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"html":"<p>ü \"quoted\"</p>","image":"https://i.redd.it/1.png","type":"article","url":"https://example.org/?a=1&b=2"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body3/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body3"}
+body4 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"html":null,"image":null,"type":"article","url":"https://example.org/?a=1&b=2"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body4/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body4"}
+body5 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"html":"<p>ü \"quoted\"</p>","images":["https://i.redd.it/1.png","https://example.org/?a=1&b=2"],"type":"gallery"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body5/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body5"}
+body6 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"html":null,"image":"https://i.redd.it/1.png","type":"video","url":"https://example.org/?a=1&b=2"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body6/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body6"}
+body7 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"original":{"html":"<p>ü \"quoted\"</p>","type":"text"},"subreddit":"Haskell","type":"crosspost"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body7/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body7"}
+body8 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"original":{"type":"removed"},"subreddit":"Haskell","type":"crosspost"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body8/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body8"}
+body9 | 100 | 3 | 2026-12-30T00:00:00.000000000000Z | 2026-12-30T00:00:00.250000000000Z | {"author":"someone","body":{"type":"removed"},"domain":"example.org","nsfw":false,"permalink":"/r/emacs/comments/body9/title/","subreddit":"emacs","title":"Title","url":"https://example.org/body9"}
+
+-- qualified
+r/emacs | threshold=60 | body1 | 2026-12-30T00:00:00.250000000000Z
+r/emacs | threshold=60 | body2 | 2026-12-30T00:00:00.250000000000Z
+r/emacs | threshold=60 | body3 | 2026-12-30T00:00:00.250000000000Z
+r/emacs | threshold=60 | body4 | 2026-12-30T00:00:00.250000000000Z
+r/emacs | threshold=60 | body5 | 2026-12-30T00:00:00.250000000000Z
+r/emacs | threshold=60 | body6 | 2026-12-30T00:00:00.250000000000Z
+r/emacs | threshold=60 | body7 | 2026-12-30T00:00:00.250000000000Z
+
+-- rounds
+1 | r/emacs | top-month | 2026-12-30T00:00:00.000000000000Z | 1.0 | NULL | 1 | 0
+2 | r/emacs | hot | 2026-12-30T00:00:00.250000000000Z | 1.0 | NULL | 9 | 7
+3 | r/sub2 | top-week | 2026-12-30T00:00:02.000000000000Z | 1.0 | {"type":"missing"} | 0 | 0
+4 | r/sub3 | top-week | 2026-12-30T00:00:03.000000000000Z | 1.0 | {"type":"private"} | 0 | 0
+5 | r/sub4 | top-week | 2026-12-30T00:00:04.000000000000Z | 1.0 | {"type":"unauthorized"} | 0 | 0
+6 | r/sub5 | top-week | 2026-12-30T00:00:05.000000000000Z | 1.0 | {"type":"rate-limited"} | 0 | 0
+7 | r/sub6 | top-week | 2026-12-30T00:00:06.000000000000Z | 1.0 | {"message":"timeout","type":"unavailable"} | 0 | 0
+8 | r/sub7 | top-week | 2026-12-30T00:00:07.000000000000Z | 1.0 | {"broken":1,"total":1,"type":"undecodable"} | 0 | 0
+
+-- budget
+1 | 987 | 2026-12-30T00:10:00.000000000000Z

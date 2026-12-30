@@ -5,6 +5,7 @@ import Siphon.Reddit.HttpTest qualified
 import Siphon.RenderTest qualified
 import Siphon.RuleTest qualified
 import Siphon.ScheduleTest qualified
+import Siphon.StoreTest qualified
 import Test.Tasty (askOption, defaultMain, localOption, testGroup)
 import Test.Tasty.Golden (NoCreateFile (NoCreateFile))
 import Test.Tasty.Golden.Manage (AcceptTests (AcceptTests))
@@ -22,5 +23,6 @@ main = do
           httpTests,
           Siphon.RenderTest.tests,
           Siphon.RuleTest.tests,
-          Siphon.ScheduleTest.tests
+          Siphon.ScheduleTest.tests,
+          Siphon.StoreTest.tests
         ]

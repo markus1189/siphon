@@ -2,6 +2,7 @@
 
 module Siphon.Rule
   ( Rule (..),
+    FeedKey (..),
     Percent (..),
     Average (..),
     averageScore,
@@ -20,6 +21,10 @@ import Numeric.Natural (Natural)
 import Siphon.Types
 
 newtype Rule = Threshold Percent
+  deriving (Show, Eq, Ord)
+
+-- | What a feed URL asks for, and what makes two requests ask for the same feed.
+data FeedKey = FeedKey Source Rule
   deriving (Show, Eq, Ord)
 
 -- | May exceed 100.
