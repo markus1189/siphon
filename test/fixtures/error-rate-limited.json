@@ -1,0 +1,11 @@
+{
+ "body": "{\"message\": \"Too Many Requests\", \"error\": 429}",
+ "headers": {
+  "content-type": "application/json; charset=UTF-8",
+  "retry-after": "120",
+  "x-ratelimit-remaining": "0.0",
+  "x-ratelimit-reset": "280",
+  "x-ratelimit-used": "1000"
+ },
+ "status": 429
+}

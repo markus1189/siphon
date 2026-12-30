@@ -1,4 +1,4 @@
-cabal-version:      3.0
+cabal-version:      3.12
 name:               siphon
 version:            0.1.0.0
 synopsis:           Reddit to RSS daemon with score-based filtering
@@ -15,7 +15,10 @@ library
   import:           shared
   hs-source-dirs:   src
   exposed-modules:
+    Siphon.Clock
     Siphon.Health
+    Siphon.Reddit
+    Siphon.Reddit.Api
     Siphon.Reddit.Http
     Siphon.Render
     Siphon.Rule
@@ -23,7 +26,10 @@ library
     Siphon.Store
     Siphon.Store.Sqlite
     Siphon.Types
+  autogen-modules:
+    PackageInfo_siphon
   other-modules:
+    PackageInfo_siphon
     Siphon.Store.Format
   build-depends:
     aeson,
@@ -34,9 +40,14 @@ library
     containers,
     effectful,
     generic-lens,
+    http-client,
+    http-client-tls,
+    http-types,
     lens,
     network-uri,
     rss-conduit,
+    servant,
+    servant-client,
     sqlite-simple,
     text,
     time,
@@ -58,8 +69,11 @@ test-suite test
   main-is:          Main.hs
   ghc-options:      -threaded
   other-modules:
+    Siphon.ClockTest
     Siphon.Gen
     Siphon.HealthTest
+    Siphon.MockReddit
+    Siphon.Reddit.ClientTest
     Siphon.Reddit.HttpTest
     Siphon.RenderTest
     Siphon.RuleTest
@@ -69,16 +83,22 @@ test-suite test
     aeson,
     async,
     bytestring,
+    case-insensitive,
     containers,
     directory,
     effectful,
     filepath,
     generic-lens,
     hedgehog,
+    http-types,
     lens,
     lens-aeson,
+    network,
     network-uri,
     pretty-simple,
+    servant,
+    servant-client,
+    servant-server,
     siphon,
     sqlite-simple,
     tasty,
@@ -88,4 +108,6 @@ test-suite test
     temporary,
     text,
     time,
+    wai,
+    warp,
     xml-conduit

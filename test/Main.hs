@@ -1,6 +1,8 @@
 module Main (main) where
 
+import Siphon.ClockTest qualified
 import Siphon.HealthTest qualified
+import Siphon.Reddit.ClientTest qualified
 import Siphon.Reddit.HttpTest qualified
 import Siphon.RenderTest qualified
 import Siphon.RuleTest qualified
@@ -19,7 +21,9 @@ main = do
     localOption (NoCreateFile (not accept)) $
       testGroup
         "siphon"
-        [ Siphon.HealthTest.tests,
+        [ Siphon.ClockTest.tests,
+          Siphon.HealthTest.tests,
+          Siphon.Reddit.ClientTest.tests,
           httpTests,
           Siphon.RenderTest.tests,
           Siphon.RuleTest.tests,

@@ -13,5 +13,10 @@ Hand-written, the first two from `posts/text.json`, the third from
 - `posts/odd-characters.json`: characters that XML, HTML or URIs treat specially
   in the permalink, title, URL and text.
 
-Missing: a 429 and an expired token (`error-unauthorized` was a made-up token).
-Write those by hand.
+Hand-written without a sample, so status, headers and body are unverified:
+
+- `token.json`: the login succeeded.
+- `error-login-rejected.json`: the login failed.
+- `error-expired-token.json`: a listing requested with an expired token.
+  `error-unauthorized.json` is what Reddit answered to a made-up one.
+- `error-rate-limited.json`: a 429.
