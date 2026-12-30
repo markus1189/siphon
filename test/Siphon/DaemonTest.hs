@@ -107,6 +107,19 @@ feedTests =
           forConcurrently [(name, threshold) | name <- names, threshold <- ["60", "90"]] $ \(name, threshold) ->
             (threshold,) . length . guids <$> get daemon ("/?subreddit=" <> name <> "&threshold=" <> threshold)
         sort counts @?= replicate 6 ("60" :: String, 7) <> replicate 6 ("90", 6),
+    testCase "with many stored posts, new feeds do not wait longer than they should" $
+      withWorld allGood $ \world -> do
+        -- Of a source without a feed, which is enough to make reading them slow.
+        withConnection (path world) $ \conn ->
+          execute_ conn "WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 50000) INSERT INTO qualified SELECT 'r/other', 'threshold=60', 'post' || i, '2026-12-29T00:00:00.000000000000Z' FROM n"
+        withDaemon world defaultPatience $ \daemon -> do
+          began' <- getCurrentTime
+          answers <- forConcurrently [1 .. 16 :: Int] $ \n -> get daemon ("/?subreddit=new" <> show n <> "&threshold=60")
+          duration <- (`diffUTCTime` began') <$> getCurrentTime
+          -- There is a second between requests, so some have to give up.
+          assertBool "nobody had to wait to the end" (any (null . guids) answers)
+          -- 10 seconds are half a second here.
+          assertBool (show duration) (duration < 2),
     testCase "without an answer from Reddit the feed is empty, and a client that has gone does no harm" $
       withWorld (\_ -> pure (slow (sample "hot"))) $ \world -> withDaemon world defaultPatience $ \daemon -> do
         withConnectionTo daemon (127, 0, 0, 1) $ \client -> do

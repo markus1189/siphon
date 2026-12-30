@@ -6,6 +6,7 @@ module Siphon.Schedule
   ( -- * State
     SourceState (..),
     FeedState (..),
+    Known,
     Poll (..),
     Failure (..),
     Problem (..),
@@ -74,14 +75,16 @@ listingName Hot = "hot"
 listingName TopMonth = "top of the month"
 listingName TopWeek = "top of the week"
 
--- | What is stored about a source that has at least one feed.
-data SourceState = SourceState
+-- | What is stored about a source that has at least one feed. Its @known@ is
+-- 'Known' or, where nobody needs that, @()@: loading it for all sources takes
+-- seconds if there are many posts.
+data SourceState known = SourceState
   { source :: Source,
     -- | From the last successful 'TopMonth'. Missing if that had no scores.
     average :: Maybe Average,
     -- | Listings that were never requested are missing.
     polls :: Map Listing Poll,
-    feeds :: Map Rule FeedState
+    feeds :: Map Rule (FeedState known)
   }
   deriving (Show, Eq, Generic)
 
@@ -120,24 +123,26 @@ describeProblem problem = case problem of
   where
     showText = Text.pack . show
 
-data FeedState = FeedState
+data FeedState known = FeedState
   { lastRequested :: UTCTime,
     -- | True from registration until 'absorb' clears it. Comparing times instead
     -- would miss a feed that is registered while its source is being fetched.
     waiting :: Bool,
-    -- | When each post passed first. Outlives 'retention' while the post is in
-    -- 'Hot', so that it does not pass again.
-    qualified :: Map PostId UTCTime
+    qualified :: known
   }
   deriving (Show, Eq, Generic)
 
+-- | When each post passed first. Outlives 'retention' while the post is in
+-- 'Hot', so that it does not pass again.
+type Known = Map PostId UTCTime
+
 -- | Whether one of its feeds was requested less than this long ago.
-requestedWithin :: NominalDiffTime -> UTCTime -> SourceState -> Bool
+requestedWithin :: NominalDiffTime -> UTCTime -> SourceState known -> Bool
 requestedWithin limit now = any (isRecent . view #lastRequested) . view #feeds
   where
     isRecent time = diffUTCTime now time < limit
 
-isPolled :: UTCTime -> SourceState -> Bool
+isPolled :: UTCTime -> SourceState known -> Bool
 isPolled = requestedWithin (30 * nominalDay)
 
 -- | A feed shows a post while less than this has passed since it qualified.
@@ -146,7 +151,7 @@ retention = 7 * nominalDay
 
 -- | In the order they should run. A job stays due until its result is saved, and
 -- needs the results of those before it: ask again after each one.
-due :: UTCTime -> [SourceState] -> [Job]
+due :: UTCTime -> [SourceState known] -> [Job]
 due now = sortOn priority . concatMap (sourceJobs now) . filter (isPolled now)
   where
     priority (Job p _ _) = p
@@ -154,7 +159,7 @@ due now = sortOn priority . concatMap (sourceJobs now) . filter (isPolled now)
 -- | Whether the feed's first round is still to come, and nothing holds it up for
 -- long: neither the source, which is retried only once a day if it is missing or
 -- private, nor the budget.
-isComing :: UTCTime -> Maybe Budget -> [SourceState] -> FeedKey -> Bool
+isComing :: UTCTime -> Maybe Budget -> [SourceState known] -> FeedKey -> Bool
 isComing now budget states (FeedKey source rule) =
   any isWaiting states && any isOfSource (due now states) && maybe True isAdmitted budget
   where
@@ -162,7 +167,7 @@ isComing now budget states (FeedKey source rule) =
     isOfSource (Job _ jobSource _) = jobSource == source
     isAdmitted known = admit now known Waiting == Go
 
-sourceJobs :: UTCTime -> SourceState -> [Job]
+sourceJobs :: UTCTime -> SourceState known -> [Job]
 sourceJobs now state
   | any isBlocking (state ^. #polls) = []
   | otherwise = [Job priority source listing | listing <- order, isWanted listing, isFree listing]
@@ -244,7 +249,7 @@ data FeedChange = FeedChange
 newPosts :: RoundResult -> Set PostId
 newPosts = foldMap (Set.fromList . map (view #postId . qualifiedPost) . view #passed) . view #feeds
 
-absorb :: UTCTime -> SourceState -> Job -> Either RedditError Page -> RoundResult
+absorb :: UTCTime -> SourceState Known -> Job -> Either RedditError Page -> RoundResult
 absorb now state job@(Job _ _ listing) response =
   RoundResult
     { job = job,

@@ -58,6 +58,9 @@ pollDue troubles = do
   case listToMaybe [(job, state) | job@(Job _ source _) <- due now states, state <- states, state ^. #source == source] of
     Nothing -> pure (troubles, nextMinute now)
     Just (job, state) -> do
+      -- Before the request: if a row cannot be read, every restart would send
+      -- another one for nothing.
+      known <- Store.loadKnown state
       begin <- Clock.timeAwake
       answer <- requestPatiently (if isOutage troubles then [] else [1, 2, 4]) job
       case answer of
@@ -67,7 +70,7 @@ pollDue troubles = do
           duration <- subtract begin <$> Clock.timeAwake
           -- The time before the request: if the laptop sleeps during it, the gap
           -- in the results must still show.
-          let result = absorb now state job (response ^. #result)
+          let result = absorb now known job (response ^. #result)
           Store.save result duration
           announceRound
           logRound troubles result duration (view #remaining <$> response ^. #budget)

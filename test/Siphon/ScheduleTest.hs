@@ -47,7 +47,7 @@ dueTests =
       due start [newSource start [percent 60]]
         @?= [Job Waiting (sub "emacs") TopMonth, Job Waiting (sub "emacs") Hot],
     testCase "a new feed goes first, even if its source was just polled" $ do
-      let other = polled & #source .~ sub "haskell" & #polls .~ mempty
+      let other = (polled & #source .~ sub "haskell") {polls = mempty}
           jobs = due (after (minutes 1)) [other, addFeed (percent 80) polled]
       take 1 jobs @?= [Job Waiting (sub "emacs") Hot]
       drop 1 jobs @?= [Job Routine (sub "haskell") listing | listing <- [TopMonth, Hot]],
@@ -171,7 +171,7 @@ genRound =
     <*> Gen.frequency [(4, Right <$> genPage), (1, Left <$> genRedditError)]
 
 -- | All rounds with their time, and the state before and after each.
-genHistory :: Gen [(UTCTime, Round, SourceState, RoundResult, SourceState)]
+genHistory :: Gen [(UTCTime, Round, SourceState Known, RoundResult, SourceState Known)]
 genHistory = snd . mapAccumL run (start, polled) <$> Gen.list (Range.constant 1 30) genRound
   where
     run (now, state) r@(Round pause listing response) = ((later, new), (later, r, state, result, new))
@@ -278,24 +278,24 @@ after :: NominalDiffTime -> UTCTime
 after = (`addUTCTime` start)
 
 -- | A source that has been running for a while.
-polled :: SourceState
+polled :: SourceState Known
 polled = polledAt start
 
-polledAt :: UTCTime -> SourceState
+polledAt :: UTCTime -> SourceState Known
 polledAt now =
   newSource start [percent 60]
     & #average ?~ Average 100
     & #polls .~ Map.fromList [(listing, Poll now (Just now) Nothing) | listing <- [Hot, TopMonth]]
     & #feeds . ix (percent 60) . #waiting .~ False
 
-addFeed :: Rule -> SourceState -> SourceState
+addFeed :: Rule -> SourceState Known -> SourceState Known
 addFeed rule state = state & #feeds . at rule ?~ newFeed start
 
-simulate :: NominalDiffTime -> (Listing -> Either RedditError Page) -> SourceState -> [(UTCTime, Listing)]
+simulate :: NominalDiffTime -> (Listing -> Either RedditError Page) -> SourceState Known -> [(UTCTime, Listing)]
 simulate = simulateFrom start
 
 -- | What runs if the poller wakes up every minute, starting one minute later.
-simulateFrom :: UTCTime -> NominalDiffTime -> (Listing -> Either RedditError Page) -> SourceState -> [(UTCTime, Listing)]
+simulateFrom :: UTCTime -> NominalDiffTime -> (Listing -> Either RedditError Page) -> SourceState Known -> [(UTCTime, Listing)]
 simulateFrom from duration respond state = concat (snd (mapAccumL wake state times))
   where
     times = takeWhile (<= addUTCTime duration from) (iterate (addUTCTime (minutes 1)) (addUTCTime (minutes 1) from))

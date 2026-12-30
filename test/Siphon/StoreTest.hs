@@ -83,7 +83,7 @@ roundTripTests =
       let distinct = Map.elems (Map.fromList [(state ^. #source, state) | state <- states])
       loaded <- evalIO $ withStore $ \run -> do
         for_ distinct $ \state -> seed run state []
-        run loadStates
+        loadAll run
       map show loaded === map show (sortOn (sourceKey . view #source) distinct),
     testProperty "any budget" . property $ do
       budgets <- forAll (Gen.list (Range.linear 1 3) (Budget <$> genInt <*> (genTime >>= genNear)))
@@ -155,7 +155,7 @@ saveTests =
       pollWith run start emacs Hot page
       pollWith run (after (days 7)) emacs Hot page
       traverse (shown . after) [0, days 7 - 0.5, days 7 - 1e-12, days 7, days 8] `gives` [[PostId "a"], [PostId "a"], [PostId "a"], [], []]
-      knownPosts <$> run loadStates `gives` [PostId "a"],
+      knownPosts <$> loadAll run `gives` [PostId "a"],
     -- Times with a varying number of digits would be sorted wrongly.
     testCase "newest first" $ withStore $ \run -> do
       let post name age = samplePost name & #created .~ after (negate age)
@@ -237,7 +237,7 @@ concurrencyTests =
         _ <- server (register emacs60 (after 2))
         _ <- server (register emacs80 (after 3))
         poller (save result 1)
-        states <- poller loadStates
+        states <- loadAll poller
         map (view #feeds) states
           @?= [ Map.fromList
                   [ (percent 60, FeedState (after 2) False (Map.singleton (PostId "a") (after 1))),
@@ -281,8 +281,8 @@ concurrencyTests =
 fileTests :: [TestTree]
 fileTests =
   [ testCase "reopening keeps everything" $ withDatabase $ \path database -> do
-      let content :: Run -> IO ([SourceState], [Qualified], Maybe Budget)
-          content run = (,,) <$> run loadStates <*> run (readFeed emacs60 start) <*> run loadBudget
+      let content :: Run -> IO ([SourceState Known], [Qualified], Maybe Budget)
+          content run = (,,) <$> loadAll run <*> run (readFeed emacs60 start) <*> run loadBudget
       before <- withStoreOn database $ \run -> do
         _ <- roundThatChangesEverything run
         run (saveBudget (Budget 42 (after 5)))
@@ -304,7 +304,7 @@ fileTests =
           _ <- roundThatChangesEverything run
           run (saveBudget (Budget 42 start))
           withConnection path $ \conn -> execute_ conn ("UPDATE " <> fromText table <> " SET " <> fromText change)
-          outcome <- try (run loadStates >> run (readFeed emacs60 start) >> run loadBudget)
+          outcome <- try (loadAll run >> run (readFeed emacs60 start) >> run loadBudget)
           case outcome of
             Left (UnreadableRow table' key' _) -> (table', key') @?= (table, key)
             other -> assertFailure (show other)
@@ -358,7 +358,7 @@ saveGoldenRounds run = do
       ]
 
 data Model = Model
-  { states :: Map Source SourceState,
+  { states :: Map Source (SourceState Known),
     -- | With when each was last seen.
     posts :: Map PostId (Post, UTCTime),
     rounds :: [UTCTime],
@@ -391,7 +391,7 @@ genStep =
     genKey = FeedKey <$> genFewSources <*> Gen.element (map percent [0, 60, 150])
 
 -- | What can be read from the store: states, feeds, seen posts and rounds.
-type Content = ([SourceState], [(FeedKey, [Post])], [(Text, Text)], [Text])
+type Content = ([SourceState Known], [(FeedKey, [Post])], [(Text, Text)], [Text])
 
 data Check = Check
   { result :: RoundResult,
@@ -417,7 +417,7 @@ runStep run conn (model, checks) (Step pause before source listing response mean
           keys = [FeedKey (s ^. #source) rule | s <- Map.elems (new ^. #states), rule <- Map.keys (s ^. #feeds)]
       actual <-
         (,,,)
-          <$> run loadStates
+          <$> loadAll run
           <*> traverse (\key -> (key,) . map qualifiedPost <$> run (readFeed key time)) keys
           <*> query_ conn "SELECT id, last_seen FROM posts ORDER BY id"
           <*> column conn "SELECT time FROM rounds ORDER BY id"
@@ -485,12 +485,15 @@ withStoreOn database action =
 withStore :: (Run -> IO a) -> IO a
 withStore action = withDatabase $ \_ database -> withStoreOn database action
 
+loadAll :: Run -> IO [SourceState Known]
+loadAll run = run loadStates >>= traverse (run . loadKnown)
+
 -- | A round as the poller runs it, but not saved yet.
 resultOf :: Run -> UTCTime -> Source -> Listing -> Either RedditError Page -> IO RoundResult
 resultOf run time source listing response = do
   states <- run loadStates
   case filter ((== source) . view #source) states of
-    [state] -> pure (absorb time state (Job Routine source listing) response)
+    [state] -> (\known -> absorb time known (Job Routine source listing) response) <$> run (loadKnown state)
     _ -> assertFailure ("no such source: " <> show source)
 
 pollWith :: Run -> UTCTime -> Source -> Listing -> Either RedditError Page -> IO ()
@@ -500,7 +503,7 @@ pollWith run time source listing response = do
 
 -- | Writes a state that has a hot round. Posts that it needs but are not given
 -- are made up.
-seed :: Run -> SourceState -> [Post] -> IO ()
+seed :: Run -> SourceState Known -> [Post] -> IO ()
 seed run state posts = do
   for_ (Map.toList (state ^. #feeds)) $ \(rule, feed) ->
     run (register (FeedKey (state ^. #source) rule) (feed ^. #lastRequested))
@@ -517,7 +520,7 @@ seed run state posts = do
   where
     source = state ^. #source
 
-seededFeed :: [Post] -> SourceState
+seededFeed :: [Post] -> SourceState Known
 seededFeed posts =
   newSource start [percent 60]
     & #polls .~ Map.singleton Hot (Poll start (Just start) Nothing)
@@ -525,7 +528,7 @@ seededFeed posts =
 
 -- | Any state that rounds can lead to: posts qualify only in a hot or a weekly
 -- one, and only a monthly one sets the average.
-genStored :: Gen SourceState
+genStored :: Gen (SourceState Known)
 genStored = do
   state <- genState start
   hot <- Poll start <$> Gen.maybe (pure start) <*> pure Nothing

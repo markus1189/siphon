@@ -6,6 +6,7 @@ module Siphon.Store
     Registration (..),
     register,
     loadStates,
+    loadKnown,
     save,
     readFeed,
     loadBudget,
@@ -21,7 +22,8 @@ import Siphon.Schedule
 
 data Store :: Effect where
   Register :: FeedKey -> UTCTime -> Store m Registration
-  LoadStates :: Store m [SourceState]
+  LoadStates :: Store m [SourceState ()]
+  LoadKnown :: SourceState () -> Store m (SourceState Known)
   Save :: RoundResult -> NominalDiffTime -> Store m ()
   ReadFeed :: FeedKey -> UTCTime -> Store m [Qualified]
   LoadBudget :: Store m (Maybe Budget)
@@ -40,8 +42,12 @@ register :: (Store :> es) => FeedKey -> UTCTime -> Eff es Registration
 register key now = send (Register key now)
 
 -- | Every source with a feed, also those that nobody requests any more.
-loadStates :: (Store :> es) => Eff es [SourceState]
+loadStates :: (Store :> es) => Eff es [SourceState ()]
 loadStates = send LoadStates
+
+-- | Adds the posts that have passed. Only 'save' changes them.
+loadKnown :: (Store :> es) => SourceState () -> Eff es (SourceState Known)
+loadKnown = send . LoadKnown
 
 -- | With how long the round took. Also deletes what is no longer needed.
 save :: (Store :> es) => RoundResult -> NominalDiffTime -> Eff es ()

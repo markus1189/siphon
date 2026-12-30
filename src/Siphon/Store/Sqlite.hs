@@ -13,7 +13,7 @@ where
 
 import Control.Concurrent.MVar (newMVar, takeMVar, withMVar)
 import Control.Exception (Exception (displayException), bracketOnError, throwIO)
-import Control.Lens (view, (^.))
+import Control.Lens (view, (%~), (&), (^.))
 import Control.Monad (when, (>=>))
 import Data.Foldable (for_, traverse_)
 import Data.Generics.Labels ()
@@ -88,6 +88,7 @@ runOperation :: Connection -> Store m a -> IO a
 runOperation conn operation = case operation of
   Register key now -> registerFeed conn key now
   LoadStates -> readStates conn
+  LoadKnown state -> readKnown conn state
   Save result duration -> saveRound conn result duration
   ReadFeed key now -> readPosts conn key now
   LoadBudget -> readBudget conn
@@ -166,11 +167,10 @@ registerFeed conn (FeedKey source rule) now = withImmediateTransaction conn $ do
   pure (if waiting == [Only True] then Pending else Ready)
 
 -- | In a transaction, as all queries must see the same state.
-readStates :: Connection -> IO [SourceState]
+readStates :: Connection -> IO [SourceState ()]
 readStates conn = withTransaction conn $ do
   polls <- groupRows <$> (query_ conn "SELECT source, listing, attempted, succeeded, failed_rounds, problem, average FROM sources" >>= traverse pollRow)
-  passed <- groupRows <$> (query_ conn "SELECT source, rule, post, qualified FROM qualified" >>= traverse qualifiedRow)
-  feeds <- query_ conn "SELECT source, rule, source_name, last_requested, waiting FROM feeds ORDER BY source, last_requested DESC, rule" >>= traverse (feedRow passed)
+  feeds <- query_ conn "SELECT source, rule, source_name, last_requested, waiting FROM feeds ORDER BY source, last_requested DESC, rule" >>= traverse feedRow
   pure
     [ SourceState
         { source = source,
@@ -187,15 +187,21 @@ readStates conn = withTransaction conn $ do
       parsed <- parseListing listing
       pure (source, (parsed, (poll, Average <$> average)))
 
-    qualifiedRow (source, rule, post, time) = parseRow "qualified" [source, rule, post] $ do
-      parsed <- parseTime time
-      pure ((source, rule) :: (Text, Text), (PostId post, parsed))
-
-    feedRow passed (source, rule, name, requested, waiting) = parseRow "feeds" [source, rule] $ do
+    feedRow (source, rule, name, requested, waiting) = parseRow "feeds" [source, rule] $ do
       parsedName <- parseSource name
       parsedRule <- parseRule rule
       lastRequested <- parseTime requested
-      pure (source, parsedName, (parsedRule, FeedState lastRequested waiting (Map.findWithDefault mempty (source, rule) passed)))
+      pure (source, parsedName, (parsedRule, FeedState lastRequested waiting ()))
+
+readKnown :: Connection -> SourceState () -> IO (SourceState Known)
+readKnown conn state = do
+  known <- groupRows <$> (query conn "SELECT rule, post, qualified FROM qualified WHERE source = ?" (Only key) >>= traverse knownRow)
+  pure (state & #feeds %~ Map.mapWithKey (\rule feed -> feed {qualified = Map.findWithDefault mempty (formatRule rule) known}))
+  where
+    key = sourceKey (state ^. #source)
+    knownRow (rule, post, time) = parseRow "qualified" [key, rule, post] $ do
+      parsed <- parseTime time
+      pure (rule, (PostId post, parsed))
 
 groupRows :: (Ord k, Ord a) => [(k, (a, b))] -> Map k (Map a b)
 groupRows rows = Map.fromListWith (<>) [(key, uncurry Map.singleton entry) | (key, entry) <- rows]

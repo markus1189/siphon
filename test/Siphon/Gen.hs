@@ -58,11 +58,11 @@ sub name = Sub (fromMaybe (error ("invalid subreddit " <> show name)) (parseSubr
 percent :: Natural -> Rule
 percent = Threshold . Percent
 
-newFeed :: UTCTime -> FeedState
+newFeed :: UTCTime -> FeedState Known
 newFeed now = FeedState {lastRequested = now, waiting = True, qualified = mempty}
 
 -- | As after the first requests for feeds with these rules.
-newSource :: UTCTime -> [Rule] -> SourceState
+newSource :: UTCTime -> [Rule] -> SourceState Known
 newSource now rules =
   SourceState
     { source = sub "emacs",
@@ -135,7 +135,7 @@ genRedditError :: Gen RedditError
 genRedditError = Gen.element [Missing, Private, Unauthorized, RateLimited, Unavailable "timeout"]
 
 -- | Any state that could be in the database around this time.
-genState :: UTCTime -> Gen SourceState
+genState :: UTCTime -> Gen (SourceState Known)
 genState now =
   SourceState
     <$> genSource
@@ -150,7 +150,7 @@ genState now =
     genFeed = FeedState <$> ago 40 <*> Gen.bool <*> Gen.map (Range.linear 0 6) ((,) . view #postId <$> genPost <*> ago 10)
 
 -- | What the store does with a result, apart from the posts.
-save :: RoundResult -> SourceState -> SourceState
+save :: RoundResult -> SourceState Known -> SourceState Known
 save result state =
   state
     & #average .~ (result ^. #average)
@@ -165,14 +165,14 @@ save result state =
         & #qualified %~ (Map.fromList [(qualifiedPost q ^. #postId, result ^. #time) | q <- changes ^. #passed] <>)
         & #qualified %~ (`Map.withoutKeys` foldMap (Map.keysSet . (`Map.singleton` ())) (changes ^. #forgotten))
 
-runRound :: UTCTime -> Listing -> Either RedditError Page -> SourceState -> (RoundResult, SourceState)
+runRound :: UTCTime -> Listing -> Either RedditError Page -> SourceState Known -> (RoundResult, SourceState Known)
 runRound now listing response state = (result, save result state)
   where
     result = absorb now state (Job Routine (state ^. #source) listing) response
 
 -- | Runs what is due, one job after the other. Stops after 10 jobs: then
 -- something stays due forever.
-runDue :: UTCTime -> (Listing -> Either RedditError Page) -> SourceState -> ([Listing], SourceState)
+runDue :: UTCTime -> (Listing -> Either RedditError Page) -> SourceState Known -> ([Listing], SourceState Known)
 runDue now respond = go (10 :: Int)
   where
     go left state = case due now [state] of

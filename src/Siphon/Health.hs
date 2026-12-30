@@ -36,7 +36,7 @@ data Health
     Unhealthy (NonEmpty Text)
   deriving (Show, Eq)
 
-assess :: UTCTime -> [SourceState] -> SinceLastTick -> Health
+assess :: UTCTime -> [SourceState known] -> SinceLastTick -> Health
 assess now states (SinceLastTick silence) =
   maybe Healthy Unhealthy (nonEmpty (stuck <> rejectedLogin watched <> concatMap sourceReasons watched))
   where
@@ -46,17 +46,17 @@ assess now states (SinceLastTick silence) =
 
 -- | Polling goes on for much longer, but removing a bad feed should soon clear
 -- its alarm.
-isWatched :: UTCTime -> SourceState -> Bool
+isWatched :: UTCTime -> SourceState known -> Bool
 isWatched = requestedWithin (3 * nominalDay)
 
-rejectedLogin :: [SourceState] -> [Text]
+rejectedLogin :: [SourceState known] -> [Text]
 rejectedLogin states =
   take 1 . map describe . sortOn Down $
     [n | state <- states, (_, n, Refused Unauthorized) <- failures state, n >= tooManyRounds]
   where
     describe n = describeProblem (Refused Unauthorized) <> ": " <> failedRounds n
 
-sourceReasons :: SourceState -> [Text]
+sourceReasons :: SourceState known -> [Text]
 sourceReasons state = map ((name <> ": ") <>) (take 1 inaccessible <> undecodable <> take 1 repeated)
   where
     name = sourceName (state ^. #source)
@@ -76,7 +76,7 @@ sourceReasons state = map ((name <> ": ") <>) (take 1 inaccessible <> undecodabl
     isTemporary (Refused (Unavailable _)) = True
     isTemporary _ = False
 
-failures :: SourceState -> [(Listing, Int, Problem)]
+failures :: SourceState known -> [(Listing, Int, Problem)]
 failures state =
   [ (listing, failure ^. #rounds, failure ^. #problem)
   | (listing, poll) <- Map.toList (state ^. #polls),

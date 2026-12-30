@@ -108,7 +108,7 @@ failureTests =
 awake :: SinceLastTick
 awake = SinceLastTick 0
 
-failing :: Text -> Listing -> Int -> Problem -> SourceState
+failing :: Text -> Listing -> Int -> Problem -> SourceState Known
 failing name listing n problem =
   newSource start [percent 60]
     & #source .~ sub name
