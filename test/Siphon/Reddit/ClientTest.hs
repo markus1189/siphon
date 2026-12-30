@@ -280,9 +280,7 @@ outageTests =
 
 secretTests :: [TestTree]
 secretTests =
-  [ testCase "are not in the settings" $
-      let base = BaseUrl Http "localhost" 80 "" in hasNoSecret (show (settingsFor base base)),
-    testGroup
+  [ testGroup
       "are not in the response"
       [ testCase name . withMockReddit scenario $ \mock -> do
           response <- impatient mock
@@ -360,20 +358,6 @@ without name (Reply code headers body) = Reply code (filter ((/= name) . fst) he
 
 -- The client
 
-settingsOf :: Mock -> Settings
-settingsOf mock = settingsFor (tokenAddress mock) (listingAddress mock)
-
-settingsFor :: BaseUrl -> BaseUrl -> Settings
-settingsFor tokenUrl listingUrl =
-  Settings
-    { tokenUrl = tokenUrl,
-      listingUrl = listingUrl,
-      clientId = "the-client-id",
-      clientSecret = ClientSecret "the-client-secret",
-      userName = "the-user",
-      requestTimeout = defaultTimeout
-    }
-
 fetchOnce :: Mock -> IO Response
 fetchOnce mock = client mock (get Hot)
 
@@ -408,8 +392,7 @@ unavailableWith prefix response = case response ^. #result of
 
 hasNoSecret :: String -> Assertion
 hasNoSecret text =
-  -- The last one is the Basic login, without its padding.
-  for_ ["handwritten-token", "the-client-secret", "dGhlLWNsaWVudC1pZDp0aGUtY2xpZW50LXNlY3JldA"] $ \secret ->
+  for_ secrets $ \secret ->
     assertBool text (not (secret `Text.isInfixOf` Text.pack text))
 
 loginPath, hotPath :: ByteString

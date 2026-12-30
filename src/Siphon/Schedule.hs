@@ -19,6 +19,7 @@ module Siphon.Schedule
     Listing (..),
     listingName,
     due,
+    isComing,
     absorb,
     RoundResult (..),
     newPosts,
@@ -149,6 +150,17 @@ due :: UTCTime -> [SourceState] -> [Job]
 due now = sortOn priority . concatMap (sourceJobs now) . filter (isPolled now)
   where
     priority (Job p _ _) = p
+
+-- | Whether the feed's first round is still to come, and nothing holds it up for
+-- long: neither the source, which is retried only once a day if it is missing or
+-- private, nor the budget.
+isComing :: UTCTime -> Maybe Budget -> [SourceState] -> FeedKey -> Bool
+isComing now budget states (FeedKey source rule) =
+  any isWaiting states && any isOfSource (due now states) && maybe True isAdmitted budget
+  where
+    isWaiting state = state ^. #source == source && maybe False (view #waiting) (Map.lookup rule (state ^. #feeds))
+    isOfSource (Job _ jobSource _) = jobSource == source
+    isAdmitted known = admit now known Waiting == Go
 
 sourceJobs :: UTCTime -> SourceState -> [Job]
 sourceJobs now state

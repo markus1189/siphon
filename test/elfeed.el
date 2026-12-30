@@ -2,6 +2,7 @@
 
 ;; Run by `nix flake check'. The cabal tests compare the same golden feeds with
 ;; what `Siphon.Render' writes. What to expect comes from the Reddit fixtures.
+;; Only `siphon-test-over-http' needs a running siphon.
 
 (require 'cl-lib)
 (require 'elfeed)
@@ -149,5 +150,27 @@
       (dolist (entry (siphon-test-entries))
         (should-not (elfeed-tagged-p 'unread entry))
         (should-not (equal (elfeed-entry-title entry) "Old title"))))))
+
+(ert-deftest siphon-test-over-http ()
+  "Fetch a feed from a running siphon, see daemon.sh."
+  (skip-unless (getenv "SIPHON_TEST_URL"))
+  (let* ((elfeed-db-directory (make-temp-file "elfeed" t))
+         (elfeed-use-curl t)
+         (url (getenv "SIPHON_TEST_URL"))
+         (elfeed-feeds (list url))
+         (failure nil)
+         (elfeed-http-error-hook (list (lambda (_url status) (setq failure status))))
+         (elfeed-parse-error-hook (list (lambda (_url err) (setq failure err)))))
+    (elfeed-db-load)
+    (elfeed-update-feed url)
+    (with-timeout (20 (ert-fail "no answer"))
+      (while (> (elfeed-queue-count-total) 0)
+        (accept-process-output nil 0.05)))
+    (should-not failure)
+    (should (equal (elfeed-feed-title (elfeed-db-get-feed url)) "/r/emacs"))
+    ;; The posts in hot.json with at least 60% of the average score.
+    (should (equal (length (siphon-test-entries)) 7))
+    (dolist (entry (siphon-test-entries))
+      (should (string-prefix-p "https://www.reddit.com/r/haskell/comments/" (cdr (elfeed-entry-id entry)))))))
 
 ;;; elfeed.el ends here

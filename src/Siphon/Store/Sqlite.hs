@@ -11,10 +11,10 @@ module Siphon.Store.Sqlite
   )
 where
 
-import Control.Concurrent.MVar (newMVar, withMVar)
+import Control.Concurrent.MVar (newMVar, takeMVar, withMVar)
 import Control.Exception (Exception (displayException), bracketOnError, throwIO)
 import Control.Lens (view, (^.))
-import Control.Monad (when)
+import Control.Monad (when, (>=>))
 import Data.Foldable (for_, traverse_)
 import Data.Generics.Labels ()
 import Data.List.NonEmpty qualified as NonEmpty
@@ -68,10 +68,12 @@ prepareDatabase path = bracket (liftIO (connect path)) (liftIO . close) $ \conn 
 -- | Opens its own connection. Threads that share this interpreter take turns,
 -- as transactions on one connection would get mixed up. So a thread that must
 -- not wait for another needs its own.
+--
+-- A thread may outlive this, as Warp's do. SQLite could crash if it still used
+-- the closed connection, so it gets none and waits forever.
 runStore :: (IOE :> es) => Database -> Eff (Store : es) a -> Eff es a
 runStore (Database path) action =
-  bracket (liftIO (connect path)) (liftIO . close) $ \conn -> do
-    lock <- liftIO (newMVar conn)
+  bracket (liftIO (connect path >>= newMVar)) (liftIO . (takeMVar >=> close)) $ \lock ->
     interpretWith_ action (liftIO . withMVar lock . flip runOperation)
 
 -- | SQLite sleeps while it waits for a lock. Without @-threaded@ that would also

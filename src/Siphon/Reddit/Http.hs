@@ -62,6 +62,7 @@ import Siphon.Schedule (Budget (..), Job (..), Listing (..))
 import Siphon.Types
 import System.Timeout (timeout)
 
+-- | Without 'Show', because of the login.
 data Settings = Settings
   { -- | @https://www.reddit.com@
     tokenUrl :: BaseUrl,
@@ -74,12 +75,9 @@ data Settings = Settings
     -- | For one request, from connecting to the end of the response.
     requestTimeout :: NominalDiffTime
   }
-  deriving (Show, Generic)
+  deriving (Generic)
 
 newtype ClientSecret = ClientSecret Text
-
-instance Show ClientSecret where
-  show _ = "<secret>"
 
 defaultTimeout :: NominalDiffTime
 defaultTimeout = 30

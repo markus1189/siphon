@@ -30,7 +30,8 @@ tests =
     [ testGroup "due" dueTests,
       testGroup "absorb" absorbTests,
       testGroup "sequences of rounds" sequenceTests,
-      testGroup "admit" admitTests
+      testGroup "admit" admitTests,
+      testGroup "isComing" isComingTests
     ]
 
 dueTests :: [TestTree]
@@ -250,6 +251,28 @@ admitTests =
   ]
   where
     soon = after (minutes 5)
+
+isComingTests :: [TestTree]
+isComingTests =
+  [ testCase "a new feed, also of a source that is polled already" $
+      map (coming start Nothing) [newSource start [percent 60], addFeed (percent 60) (polled & #feeds .~ mempty)] @?= [True, True],
+    testCase "not a feed that had its first round, even if another one waits" $
+      coming start Nothing (addFeed (percent 80) polled) @?= False,
+    testCase "not a feed or source that is unknown" $
+      [isComing start Nothing states key | (states, key) <- [([addFeed (percent 80) polled], emacs60), ([], emacs60), ([newSource start [percent 60]], FeedKey (sub "vim") (percent 60))]]
+        @?= [False, False, False],
+    testCase "not while the source is missing or private, until the next daily attempt" $
+      [ coming (after (hours time)) Nothing (addFeed (percent 60) (snd (runRound start TopMonth (Left problem) (newSource start []))))
+      | problem <- [Missing, Private],
+        time <- [0, 23, 25]
+      ]
+        @?= [False, False, True, False, False, True],
+    testCase "not while the budget is used up, even for first requests" $
+      [coming start (Just (Budget left (after (minutes 5)))) (newSource start [percent 60]) | left <- [5, 6]] @?= [False, True]
+  ]
+  where
+    emacs60 = FeedKey (sub "emacs") (percent 60)
+    coming now budget state = isComing now budget [state] emacs60
 
 after :: NominalDiffTime -> UTCTime
 after = (`addUTCTime` start)

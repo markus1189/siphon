@@ -16,6 +16,7 @@ library
   hs-source-dirs:   src
   exposed-modules:
     Siphon.Clock
+    Siphon.Daemon
     Siphon.Health
     Siphon.Journal
     Siphon.Poller
@@ -26,6 +27,9 @@ library
     Siphon.Render
     Siphon.Rule
     Siphon.Schedule
+    Siphon.Server
+    Siphon.Server.Api
+    Siphon.Settings
     Siphon.Signal
     Siphon.Store
     Siphon.Store.Sqlite
@@ -42,22 +46,30 @@ library
     case-insensitive,
     conduit,
     containers,
+    dhall,
     effectful,
     generic-lens,
     http-client,
     http-client-tls,
+    http-media,
     http-types,
     lens,
     log-base,
     log-effectful,
+    megaparsec,
+    network,
     network-uri,
     rss-conduit,
     servant,
     servant-client,
+    servant-server,
     sqlite-simple,
+    streaming-commons,
     text,
     time,
+    transformers,
     uri-bytestring,
+    warp,
     xml-conduit,
     xml-types
 
@@ -66,7 +78,12 @@ executable siphon
   hs-source-dirs:   app
   main-is:          Main.hs
   ghc-options:      -threaded
-  build-depends:    siphon
+  build-depends:
+    async,
+    effectful,
+    log-base,
+    siphon,
+    unix
 
 test-suite test
   import:           shared
@@ -76,6 +93,7 @@ test-suite test
   ghc-options:      -threaded
   other-modules:
     Siphon.ClockTest
+    Siphon.DaemonTest
     Siphon.FakeWorld
     Siphon.Gen
     Siphon.HealthTest
@@ -88,12 +106,14 @@ test-suite test
     Siphon.RuleTest
     Siphon.ScheduleTest
     Siphon.SequenceTest
+    Siphon.SettingsTest
     Siphon.SignalTest
     Siphon.StoreTest
     Siphon.TempDatabase
   build-depends:
     aeson,
     async,
+    base64-bytestring,
     bytestring,
     case-insensitive,
     containers,
@@ -102,6 +122,7 @@ test-suite test
     filepath,
     generic-lens,
     hedgehog,
+    http-client,
     http-types,
     lens,
     lens-aeson,

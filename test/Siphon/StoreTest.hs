@@ -5,10 +5,11 @@
 
 module Siphon.StoreTest (tests) where
 
-import Control.Concurrent.Async (concurrently_, forConcurrently)
-import Control.Exception (bracket_, try)
+import Control.Concurrent.Async (async, concurrently_, forConcurrently, waitCatch)
+import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)
+import Control.Exception (BlockedIndefinitelyOnMVar (BlockedIndefinitelyOnMVar), bracket_, fromException, try)
 import Control.Lens (at, ix, view, (%%~), (%~), (&), (.~), (^.), (^?), (^?!))
-import Control.Monad (foldM)
+import Control.Monad (foldM, forever)
 import Data.ByteString.Lazy qualified as LBS
 import Data.Foldable (for_, traverse_)
 import Data.Generics.Labels ()
@@ -25,6 +26,7 @@ import Data.Text qualified as Text
 import Data.Text.Lazy qualified as LText
 import Data.Text.Lazy.Encoding qualified as LText
 import Data.Time (NominalDiffTime, UTCTime, addUTCTime, defaultTimeLocale, diffUTCTime, formatTime)
+import Data.Void (absurd)
 import Database.SQLite.Simple (Connection, Error (ErrorConstraint), Only (Only), Query, SQLData (..), SQLError (sqlError), execute_, query_, withConnection)
 import Effectful (Eff, IOE, Limit (Unlimited), Persistence (Persistent), UnliftStrategy (ConcUnlift), runEff, withEffToIO)
 import GHC.Generics (Generic)
@@ -41,6 +43,7 @@ import Siphon.Store.Sqlite
 import Siphon.TempDatabase
 import Siphon.Types
 import System.FilePath ((<.>), (</>))
+import System.Timeout (timeout)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.Golden (goldenVsStringDiff)
 import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
@@ -264,7 +267,15 @@ concurrencyTests =
         registration <- run (register (FeedKey emacs (percent n)) start)
         states <- run loadStates
         pure (registration, sum (map (length . view #feeds) states) > 0)
-      registrations @?= replicate 60 (Pending, True)
+      registrations @?= replicate 60 (Pending, True),
+    testCase "a thread that outlives the interpreter does not use the closed connection" $ do
+      begun <- newEmptyMVar
+      thread <- withStore $ \run -> async (run loadStates >> putMVar begun () >> forever (run loadStates)) <* takeMVar begun
+      outcome <- timeout 50_000 (waitCatch thread)
+      case outcome of
+        Nothing -> pure ()
+        Just (Left exception) | Just BlockedIndefinitelyOnMVar <- fromException exception -> pure ()
+        Just result -> assertFailure (either show absurd result)
   ]
 
 fileTests :: [TestTree]

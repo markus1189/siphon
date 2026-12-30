@@ -1,6 +1,7 @@
 module Main (main) where
 
 import Siphon.ClockTest qualified
+import Siphon.DaemonTest qualified
 import Siphon.HealthTest qualified
 import Siphon.JournalTest qualified
 import Siphon.PollerTest qualified
@@ -10,6 +11,7 @@ import Siphon.RenderTest qualified
 import Siphon.RuleTest qualified
 import Siphon.ScheduleTest qualified
 import Siphon.SequenceTest qualified
+import Siphon.SettingsTest qualified
 import Siphon.SignalTest qualified
 import Siphon.StoreTest qualified
 import Test.Tasty (askOption, defaultMain, localOption, testGroup)
@@ -26,6 +28,7 @@ main = do
       testGroup
         "siphon"
         [ Siphon.ClockTest.tests,
+          Siphon.DaemonTest.tests,
           Siphon.HealthTest.tests,
           Siphon.JournalTest.tests,
           Siphon.PollerTest.tests,
@@ -35,6 +38,7 @@ main = do
           Siphon.RuleTest.tests,
           Siphon.ScheduleTest.tests,
           Siphon.SequenceTest.tests,
+          Siphon.SettingsTest.tests,
           Siphon.SignalTest.tests,
           Siphon.StoreTest.tests
         ]

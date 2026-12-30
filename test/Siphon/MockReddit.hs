@@ -8,6 +8,9 @@ module Siphon.MockReddit
     Mock (..),
     withMockReddit,
     Received (..),
+    settingsOf,
+    settingsFor,
+    secrets,
 
     -- * Scenarios
     Scenario,
@@ -30,6 +33,7 @@ import Data.Aeson (FromJSON (parseJSON), eitherDecodeFileStrict, withObject, (.:
 import Data.Bifunctor (bimap)
 import Data.ByteString (ByteString)
 import Data.ByteString qualified as ByteString
+import Data.ByteString.Base64 qualified as Base64
 import Data.ByteString.Lazy (LazyByteString)
 import Data.ByteString.Lazy qualified as LBS
 import Data.CaseInsensitive qualified as CI
@@ -41,6 +45,7 @@ import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe)
 import Data.Proxy (Proxy (Proxy))
 import Data.Text (Text)
+import Data.Text qualified as Text
 import Data.Text.Encoding qualified as Text
 import Network.HTTP.Types (Method, Query, RequestHeaders, ResponseHeaders, mkStatus, status400)
 import Network.Wai qualified as Wai
@@ -49,6 +54,7 @@ import Servant.API ((:<|>) ((:<|>)))
 import Servant.Client (BaseUrl (BaseUrl), Scheme (Http))
 import Servant.Server hiding (respond)
 import Siphon.Reddit.Api (ListingApi, TokenApi)
+import Siphon.Reddit.Http (ClientSecret (ClientSecret), Settings (..), defaultTimeout)
 import Siphon.Schedule (Listing (..))
 import System.FilePath ((<.>), (</>))
 
@@ -69,6 +75,27 @@ data Received = Received
     body :: ByteString
   }
   deriving (Show, Eq)
+
+settingsOf :: Mock -> Settings
+settingsOf mock = settingsFor (tokenAddress mock) (listingAddress mock)
+
+settingsFor :: BaseUrl -> BaseUrl -> Settings
+settingsFor tokenUrl listingUrl =
+  Settings
+    { tokenUrl = tokenUrl,
+      listingUrl = listingUrl,
+      clientId = "the-client-id",
+      clientSecret = ClientSecret "the-client-secret",
+      userName = "the-user",
+      requestTimeout = defaultTimeout
+    }
+
+-- | What must not appear anywhere: these settings' login, also as it is sent, and
+-- the token in the fixtures. All made up.
+secrets :: [Text]
+secrets = ["handwritten-token", "the-client-id", "the-client-secret", sentLogin]
+  where
+    sentLogin = Text.dropWhileEnd (== '=') (Text.decodeUtf8 (Base64.encode "the-client-id:the-client-secret"))
 
 -- | The replies to the first, second, ... call since the scenario started. The
 -- last one repeats.
