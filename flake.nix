@@ -12,7 +12,15 @@
       nixpkgs,
       flake-utils,
     }:
-    flake-utils.lib.eachDefaultSystem (
+    {
+      nixosModules.default =
+        { lib, pkgs, ... }:
+        {
+          imports = [ ./nix/module.nix ];
+          services.siphon.package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        };
+    }
+    // flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
@@ -49,6 +57,18 @@
                 bash ${./test}/daemon.sh ${pkgs.lib.getExe' self.packages.${system}.default "siphon"}
                 touch $out
               '';
+
+          compare-feeds =
+            pkgs.runCommand "siphon-compare-feeds-test" { nativeBuildInputs = [ pkgs.python3 ]; }
+              ''
+                cp -r ${./scripts} scripts
+                cp -r ${./test} test
+                SIPHON=${pkgs.lib.getExe' self.packages.${system}.default "siphon"} python3 test/compare-feeds.py
+                touch $out
+              '';
+        }
+        // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+          vm = pkgs.testers.runNixOSTest (import ./nix/vm-test.nix self.nixosModules.default);
         };
 
         devShells.default = hsPkgs.shellFor {

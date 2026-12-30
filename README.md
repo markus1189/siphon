@@ -23,9 +23,27 @@ There are two pages:
 To try it without a login, run `python3 test/mock-reddit.py 8081`, set `tokenUrl` and `listingUrl` to
 `http://127.0.0.1:8081`, and the three variables to anything.
 
+## NixOS
+
+    imports = [ inputs.siphon.nixosModules.default ];
+
+    services.siphon = {
+      enable = true;
+      environmentFile = "/run/agenix/siphon.env";
+    };
+
+- The file holds the three variables, and only root has to be able to read it. systemd treats quotes and backslashes in
+  it differently from docker and podman.
+- `port` is 9999 unless set. The database is `/var/lib/siphon/siphon.db`.
+- `siphon-check.service` asks `/health` 10 minutes after boot and then hourly. While something is wrong it is `failed`,
+  with the reasons in `journalctl -u siphon-check`.
+
+[`scripts/compare-feeds.py`](scripts/compare-feeds.py) compares the feeds with those of a running Upvote RSS.
+
 ## Develop
 
 - `nix develop`, then `cabal build` / `cabal test`
 - `nix build` builds the executable and runs the tests
 - `nix flake check` also lets elfeed read the golden feeds (`test/elfeed.el`) and fetch one from the executable
-  (`test/daemon.sh`)
+  (`test/daemon.sh`), tests the comparison script, and runs the NixOS module in a VM (`nix/vm-test.nix`), which needs
+  KVM and takes about 90 seconds
