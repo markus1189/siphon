@@ -117,20 +117,17 @@ class Week(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.template = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.template.cleanup)
-        with running_siphon(pathlib.Path(cls.template.name), "http://127.0.0.1:1"):
+        cls.template = cls.enterClassContext(tempfile.TemporaryDirectory())
+        with running_siphon(pathlib.Path(cls.template), "http://127.0.0.1:1"):
             pass
 
     def setUp(self):
-        directory = tempfile.TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        self.directory = pathlib.Path(directory.name)
+        self.directory = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.now = START
         self.siphon, self.upvote, self.asked = [], [], []
         self.built = 0
         self.database = self.directory / "siphon.db"
-        source = pathlib.Path(self.template.name) / "siphon.db"
+        source = pathlib.Path(self.template) / "siphon.db"
         with (
             contextlib.closing(sqlite3.connect(source)) as old,
             contextlib.closing(sqlite3.connect(self.database)) as new,

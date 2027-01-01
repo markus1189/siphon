@@ -119,9 +119,7 @@ describeProblem problem = case problem of
   Refused Unauthorized -> "Reddit rejects the login"
   Refused RateLimited -> "rate limit exceeded"
   Refused (Unavailable message) -> message
-  Undecodable broken total -> showText broken <> " of " <> showText total <> " posts could not be decoded"
-  where
-    showText = Text.pack . show
+  Undecodable broken total -> Text.show broken <> " of " <> Text.show total <> " posts could not be decoded"
 
 data FeedState known = FeedState
   { lastRequested :: UTCTime,

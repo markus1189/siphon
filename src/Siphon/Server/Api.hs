@@ -12,7 +12,6 @@ module Siphon.Server.Api
 where
 
 import Data.ByteString.Lazy qualified as LBS
-import Data.Char (isDigit)
 import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.Text (Text)
 import Data.Text qualified as Text
@@ -74,8 +73,7 @@ newtype ThresholdParam = ThresholdParam Percent
 
 instance FromHttpApiData ThresholdParam where
   parseUrlPiece text = case Text.decimal text of
-    -- 'Text.decimal' also accepts a sign.
-    Right (percent, "") | Text.all isDigit text -> Right (ThresholdParam (Percent percent))
+    Right (percent, "") -> Right (ThresholdParam (Percent percent))
     _ -> Left ("must be a whole number of percent such as 60, not " <> quoted text)
 
 quoted :: Text -> Text

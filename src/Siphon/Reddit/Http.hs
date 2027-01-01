@@ -160,7 +160,7 @@ toToken :: UTCTime -> Servant.Response -> Either Response Token
 toToken now answer = case status answer of
   200
     | Just (WireToken secret seconds) <- decode body -> Right Token {secret = secret, expires = addUTCTime (fromIntegral seconds) now}
-    | Just (WireTokenError _) <- decode body -> refuse Unauthorized
+    | Just _ <- (decode body >>= parseMaybe (.: "error") :: Maybe Value) -> refuse Unauthorized
     | otherwise -> refuse (Unavailable (noToken "not a token response"))
   429 -> refuse RateLimited
   code
@@ -173,13 +173,8 @@ toToken now answer = case status answer of
 
 data WireToken = WireToken Text Int
 
-newtype WireTokenError = WireTokenError Value
-
 instance FromJSON WireToken where
   parseJSON = withObject "token" $ \o -> WireToken <$> o .: "access_token" <*> o .: "expires_in"
-
-instance FromJSON WireTokenError where
-  parseJSON = withObject "token error" $ \o -> WireTokenError <$> o .: "error"
 
 noToken :: Text -> Text
 noToken = ("no token: " <>)

@@ -24,6 +24,7 @@ module Siphon.Signal
 where
 
 import Control.Monad (unless)
+import Data.Either (isRight)
 import Data.Time (NominalDiffTime, UTCTime)
 import Effectful
 import Effectful.Concurrent.Async (race, race_)
@@ -99,7 +100,7 @@ runSignal signals = reinterpret_ runConcurrent $ \case
   AnnounceRound -> atomically (modifyTVar' (roundCount signals) (+ 1))
   CountRounds -> readTVarIO (roundCount signals)
   AwaitRoundAfter seen time ->
-    either (const False) (const True) <$> race (Clock.sleepUntil time) (atomically (readTVar (roundCount signals) >>= check . (> seen)))
+    isRight <$> race (Clock.sleepUntil time) (atomically (readTVar (roundCount signals) >>= check . (> seen)))
   Tick -> Clock.timeAwake >>= atomically . writeTVar (lastTick signals)
   SinceTick -> do
     -- Read before the clock, or a tick in between would lie in the future.

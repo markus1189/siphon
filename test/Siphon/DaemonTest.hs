@@ -16,7 +16,7 @@ import Data.ByteString (ByteString)
 import Data.ByteString.Lazy (LazyByteString)
 import Data.ByteString.Lazy qualified as LBS
 import Data.Foldable (for_)
-import Data.List (isInfixOf, isPrefixOf, sort, tails)
+import Data.List (isInfixOf, sort)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Time (NominalDiffTime, UTCTime, addUTCTime, diffUTCTime, getCurrentTime)
@@ -150,7 +150,7 @@ previewTests =
         before <- (,) <$> states world <*> received (mock world)
         answers <- traverse (get daemon) ["/preview?subreddit=haskell", "/preview?subreddit=Haskell&threshold=90"]
         map code answers @?= [200, 200]
-        for_ answers $ \answer -> assertBool (show answer) (length (filter ("class=\\\"post\\\"><a" `isPrefixOf`) (tails (show (body answer)))) == 10)
+        for_ answers $ \answer -> assertBool (show answer) (Text.count "class=\\\"post\\\"><a" (Text.pack (show (body answer))) == 10)
         (,) <$> states world <*> received (mock world) >>= (@?= before)
   ]
 

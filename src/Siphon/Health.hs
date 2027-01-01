@@ -41,7 +41,7 @@ assess now states (SinceLastTick silence) =
   maybe Healthy Unhealthy (nonEmpty (stuck <> rejectedLogin watched <> concatMap sourceReasons watched))
   where
     watched = filter (isWatched now) states
-    stuck = ["The poller has not woken up for " <> showText (minutes silence) <> " minutes" | silence > 10 * 60]
+    stuck = ["The poller has not woken up for " <> Text.show (minutes silence) <> " minutes" | silence > 10 * 60]
     minutes time = floor (time / 60) :: Integer
 
 -- | Polling goes on for much longer, but removing a bad feed should soon clear
@@ -63,7 +63,7 @@ sourceReasons state = map ((name <> ": ") <>) (take 1 inaccessible <> undecodabl
     inaccessible =
       [describeProblem problem | wanted <- [Refused Missing, Refused Private], (_, _, problem) <- failures state, problem == wanted]
     undecodable =
-      [ showText broken <> " of " <> showText total <> " posts in " <> listingName listing <> " could not be decoded"
+      [ Text.show broken <> " of " <> Text.show total <> " posts in " <> listingName listing <> " could not be decoded"
       | (listing, _, Undecodable broken total) <- failures state
       ]
     repeated =
@@ -87,7 +87,4 @@ tooManyRounds :: Int
 tooManyRounds = 24
 
 failedRounds :: Int -> Text
-failedRounds n = showText n <> " failed rounds in a row"
-
-showText :: (Show a) => a -> Text
-showText = Text.pack . show
+failedRounds n = Text.show n <> " failed rounds in a row"

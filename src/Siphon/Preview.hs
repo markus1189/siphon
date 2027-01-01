@@ -18,6 +18,7 @@ import Data.Generics.Labels ()
 import Data.List (sortOn)
 import Data.Maybe (mapMaybe, maybeToList)
 import Data.Ord (Down (Down))
+import Data.Ratio ((%))
 import Data.Set qualified as Set
 import Data.Time (NominalDiffTime, UTCTime, diffUTCTime, nominalDay)
 import Effectful
@@ -97,4 +98,4 @@ assessPosts now chosen history = case history ^. #average of
 -- | The lowest score that reaches the cutoff.
 neededScore :: Percent -> Average -> Score
 neededScore (Percent percent) (Average average) =
-  Score (fromInteger (negate (negate (toInteger percent * toInteger average) `div` 100)))
+  Score (ceiling (toInteger percent * toInteger average % 100))

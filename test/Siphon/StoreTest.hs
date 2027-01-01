@@ -20,14 +20,13 @@ import Data.Map.Strict qualified as Map
 import Data.Ord (Down (Down))
 import Data.Set (Set)
 import Data.Set qualified as Set
-import Data.String (fromString)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Text.Lazy qualified as LText
 import Data.Text.Lazy.Encoding qualified as LText
 import Data.Time (NominalDiffTime, UTCTime, addUTCTime, defaultTimeLocale, diffUTCTime, formatTime)
 import Data.Void (absurd)
-import Database.SQLite.Simple (Connection, Error (ErrorConstraint), Only (Only), Query, SQLData (..), SQLError (sqlError), execute_, query_, withConnection)
+import Database.SQLite.Simple (Connection, Error (ErrorConstraint), Only (Only), Query (..), SQLData (..), SQLError (sqlError), execute_, query_, withConnection)
 import Effectful (Eff, IOE, Limit (Unlimited), Persistence (Persistent), UnliftStrategy (ConcUnlift), runEff, withEffToIO)
 import GHC.Generics (Generic)
 import Hedgehog (Gen, cover, evalIO, forAll, property, (===))
@@ -243,7 +242,7 @@ saveTests =
       [ testCase (Text.unpack event) $ withDatabase $ \path database -> withStoreOn database $ \run -> withConnection path $ \conn -> do
           result <- roundThatChangesEverything run
           before <- dump conn
-          bracket_ (execute_ conn ("CREATE TRIGGER failure BEFORE " <> fromText event <> " BEGIN SELECT RAISE(ABORT, 'failure'); END")) (execute_ conn "DROP TRIGGER failure") $ do
+          bracket_ (execute_ conn ("CREATE TRIGGER failure BEFORE " <> Query event <> " BEGIN SELECT RAISE(ABORT, 'failure'); END")) (execute_ conn "DROP TRIGGER failure") $ do
             outcome <- try (run (save result 1))
             either (\err -> assertBool (show err) ("failure" `isInfixOf` show (err :: SQLError))) (const (assertFailure "nothing failed")) outcome
           dump conn `gives` before
@@ -346,7 +345,7 @@ fileTests =
       [ testCase (Text.unpack table) $ withDatabase $ \path database -> withStoreOn database $ \run -> do
           _ <- roundThatChangesEverything run
           run (saveBudget (Budget 42 start))
-          withConnection path $ \conn -> execute_ conn ("UPDATE " <> fromText table <> " SET " <> fromText change)
+          withConnection path $ \conn -> execute_ conn ("UPDATE " <> Query table <> " SET " <> Query change)
           outcome <- try (loadAll run >> run (readFeed emacs60 start) >> run loadBudget)
           case outcome of
             Left (UnreadableRow table' key' _) -> (table', key') @?= (table, key)
@@ -631,7 +630,7 @@ genInt = Gen.integral (Range.linearFrom 0 minBound maxBound)
 dump :: Connection -> IO [(Text, [Text])]
 dump conn = traverse rowsOf ["feeds", "sources", "posts", "qualified", "rounds", "budget"]
   where
-    rowsOf table = (table,) . map (Text.intercalate " | " . map cell) <$> query_ conn ("SELECT * FROM " <> fromText table <> " ORDER BY rowid")
+    rowsOf table = (table,) . map (Text.intercalate " | " . map cell) <$> query_ conn ("SELECT * FROM " <> Query table <> " ORDER BY rowid")
     cell (SQLText text) = text
     cell (SQLInteger n) = Text.pack (show n)
     cell (SQLFloat x) = Text.pack (show x)
@@ -640,9 +639,6 @@ dump conn = traverse rowsOf ["feeds", "sources", "posts", "qualified", "rounds",
 
 column :: Connection -> Query -> IO [Text]
 column conn sql = map (\(Only value) -> value) <$> query_ conn sql
-
-fromText :: Text -> Query
-fromText = fromString . Text.unpack
 
 -- | For whole seconds.
 isoTime :: UTCTime -> Text

@@ -79,8 +79,7 @@ tests =
     never = addUTCTime (days 1) start
     feed :: Int -> Int -> FeedKey
     -- Two feeds for each source.
-    feed n number = FeedKey (sub ("s" <> showText n <> "_" <> showText (number `div` 2))) (percent (fromIntegral number))
-    showText = Text.pack . show
+    feed n number = FeedKey (sub ("s" <> Text.show n <> "_" <> Text.show (number `div` 2))) (percent (fromIntegral number))
 
 -- | As the server does it.
 firstRequest :: (Store :> es, Signal :> es, Clock :> es) => FeedKey -> Eff es (Maybe ())

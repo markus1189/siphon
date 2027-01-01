@@ -129,16 +129,16 @@ logRound (Troubles known) result duration left = case problemOf result of
     logLine level = logText level (result ^. #job)
     counted = case Set.size (newPosts result) of
       1 -> "1 new post"
-      n -> showText n <> " new posts"
+      n -> Text.show n <> " new posts"
     failed problem = "failed after " <> seconds <> budget <> ": " <> describeProblem problem
     seconds = Text.pack (showFFloat (Just 1) (realToFrac duration :: Double) " s")
-    budget = maybe "" (\n -> ", " <> showText n <> " requests left") left
+    budget = maybe "" (\n -> ", " <> Text.show n <> " requests left") left
 
 logSkipped :: (Log :> es) => Job -> Page -> Eff es ()
 logSkipped job page = do
   for_ (take most (page ^. #skipped)) $ \err ->
     logText LogInfo job ("skipped post " <> maybe "without an ID" (\(PostId post) -> post) (err ^. #postId) <> ": " <> err ^. #reason)
-  when (count > most) $ logText LogInfo job ("skipped " <> showText (count - most) <> " more posts")
+  when (count > most) $ logText LogInfo job ("skipped " <> Text.show (count - most) <> " more posts")
   where
     most = 5
     count = length (page ^. #skipped)
@@ -146,6 +146,3 @@ logSkipped job page = do
 logText :: (Log :> es) => LogLevel -> Job -> Text -> Eff es ()
 logText level (Job _ source listing) text =
   logMessage level (sourceName source <> ", " <> listingName listing <> ": " <> text) (object [])
-
-showText :: (Show a) => a -> Text
-showText = Text.pack . show

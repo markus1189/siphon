@@ -33,6 +33,7 @@ import Control.Lens (view, (%~), (&), (.~), (^.))
 import Data.Generics.Labels ()
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe)
+import Data.Set qualified as Set
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Time (NominalDiffTime, UTCTime (UTCTime), addUTCTime, fromGregorian, nominalDay)
@@ -163,7 +164,7 @@ save result state =
       feed
         & #waiting .~ (changes ^. #waiting)
         & #qualified %~ (Map.fromList [(qualifiedPost q ^. #postId, result ^. #time) | q <- changes ^. #passed] <>)
-        & #qualified %~ (`Map.withoutKeys` foldMap (Map.keysSet . (`Map.singleton` ())) (changes ^. #forgotten))
+        & #qualified %~ (`Map.withoutKeys` Set.fromList (changes ^. #forgotten))
 
 runRound :: UTCTime -> Listing -> Either RedditError Page -> SourceState Known -> (RoundResult, SourceState Known)
 runRound now listing response state = (result, save result state)
