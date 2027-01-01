@@ -33,6 +33,19 @@ tests =
         cover 10 "the higher one removes some" (length few < length many)
         cover 10 "the higher one keeps some" (not (null few))
         assert (all (`elem` many) few),
+      testProperty "a post passes up to its highest threshold and not above" . property $ do
+        post <- forAll genPost
+        average <- forAll (Average <$> Gen.int (Range.constant 1 150))
+        threshold <- forAll (Gen.integral (Range.constant 0 300))
+        let passes n = not (null (select (cutoff (Percent n) average) [post]))
+        case passesUpTo average post of
+          Nothing -> passes threshold === False
+          Just (Percent highest) -> do
+            cover 10 "the threshold is above" (threshold > highest)
+            passes threshold === (threshold <= highest)
+            (passes highest, passes (highest + 1)) === (True, False),
+      testCase "a negative score or average has no highest threshold" $
+        [passesUpTo (Average average) (withScore score (samplePost "a")) | (average, score) <- [(10, -1), (0, 5), (-3, 5)]] @?= [Nothing, Nothing, Nothing],
       testProperty "scores of 0 do not change the average" . property $ do
         scores <- forAll (Gen.list (Range.linear 0 20) (Score <$> Gen.int (Range.linear 1 500)))
         zeros <- forAll (Gen.int (Range.linear 1 20))

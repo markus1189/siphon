@@ -5,6 +5,7 @@ import Siphon.DaemonTest qualified
 import Siphon.HealthTest qualified
 import Siphon.JournalTest qualified
 import Siphon.PollerTest qualified
+import Siphon.PreviewTest qualified
 import Siphon.Reddit.ClientTest qualified
 import Siphon.Reddit.HttpTest qualified
 import Siphon.RenderTest qualified
@@ -32,6 +33,7 @@ main = do
           Siphon.HealthTest.tests,
           Siphon.JournalTest.tests,
           Siphon.PollerTest.tests,
+          Siphon.PreviewTest.tests,
           Siphon.Reddit.ClientTest.tests,
           httpTests,
           Siphon.RenderTest.tests,

@@ -16,7 +16,7 @@ import Data.ByteString (ByteString)
 import Data.ByteString.Lazy (LazyByteString)
 import Data.ByteString.Lazy qualified as LBS
 import Data.Foldable (for_)
-import Data.List (isInfixOf, sort)
+import Data.List (isInfixOf, isPrefixOf, sort, tails)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Time (NominalDiffTime, UTCTime, addUTCTime, diffUTCTime, getCurrentTime)
@@ -49,6 +49,7 @@ tests =
   testGroup
     "Daemon"
     [ testGroup "feeds" feedTests,
+      testGroup "preview" previewTests,
       testGroup "health" healthTests,
       testGroup "bad requests register nothing" badRequestTests,
       testGroup "ends" endTests,
@@ -133,6 +134,26 @@ feedTests =
         get daemon "/health" >>= (@?= 200) . code
   ]
 
+previewTests :: [TestTree]
+previewTests =
+  [ testCase "of an unknown subreddit registers nothing and asks Reddit nothing" $
+      withWorld allGood $ \world -> withDaemon world patient $ \daemon -> do
+        answer <- get daemon "/preview?subreddit=emacs"
+        (code answer, contentType answer) @?= (200, Just "text/html;charset=utf-8")
+        assertBool (show answer) ("does not know r/emacs yet" `isInfixOf` show (body answer))
+        states world >>= (@?= [])
+        received (mock world) >>= (@?= []),
+    testCase "of a known one shows its posts and changes nothing" $
+      withWorld allGood $ \world -> withDaemon world patient $ \daemon -> do
+        -- The sampled posts are from there.
+        _ <- get daemon "/?subreddit=haskell&threshold=60"
+        before <- (,) <$> states world <*> received (mock world)
+        answers <- traverse (get daemon) ["/preview?subreddit=haskell", "/preview?subreddit=Haskell&threshold=90"]
+        map code answers @?= [200, 200]
+        for_ answers $ \answer -> assertBool (show answer) (length (filter ("class=\\\"post\\\"><a" `isPrefixOf`) (tails (show (body answer)))) == 10)
+        (,) <$> states world <*> received (mock world) >>= (@?= before)
+  ]
+
 healthTests :: [TestTree]
 healthTests =
   [ testCase "is green at the start and registers nothing" $
@@ -160,7 +181,10 @@ badRequestTests =
         ("/?subreddit=emacs&threshold=-1", badThreshold "-1"),
         ("/?subreddit=emacs&threshold=%2B1", badThreshold "+1"),
         ("/?subreddit=emacs&threshold=60x", badThreshold "60x"),
-        ("/?subreddit=emacs&threshold=0.5", badThreshold "0.5")
+        ("/?subreddit=emacs&threshold=0.5", badThreshold "0.5"),
+        ("/preview", "Query parameter subreddit is required"),
+        ("/preview?subreddit=r/emacs", badSubreddit "r/emacs"),
+        ("/preview?subreddit=emacs&threshold=x", badThreshold "x")
       ]
   ]
   where

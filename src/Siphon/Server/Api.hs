@@ -4,6 +4,7 @@
 module Siphon.Server.Api
   ( Api,
     Feed (..),
+    PreviewPage (..),
     SubredditParam (..),
     ThresholdParam (..),
     errorFormatters,
@@ -21,15 +22,22 @@ import Network.HTTP.Media ((//), (/:))
 import Network.HTTP.Types (hContentType)
 import Servant.API
 import Servant.Server (ErrorFormatters (urlParseErrorFormatter), ServerError (errBody, errHeaders), defaultErrorFormatters, err400)
+import Siphon.Preview (Preview)
 import Siphon.Render (encodeFeed, render)
+import Siphon.Render.Preview (previewPage)
 import Siphon.Rule
 import Siphon.Types
+import Text.Blaze.Html.Renderer.Utf8 (renderHtml)
 
 -- | Other parameters are ignored, such as the @view=rss@ of Upvote RSS.
 type Api =
   QueryParam' '[Required, Strict] "subreddit" SubredditParam
     :> QueryParam' '[Required, Strict] "threshold" ThresholdParam
     :> Get '[Rss] Feed
+    :<|> "preview"
+      :> QueryParam' '[Required, Strict] "subreddit" SubredditParam
+      :> QueryParam' '[Optional, Strict] "threshold" ThresholdParam
+      :> Get '[HtmlPage] PreviewPage
     :<|> "health" :> UVerb 'GET '[PlainText] '[WithStatus 200 Text, WithStatus 503 Text]
 
 data Feed = Feed Source [Qualified]
@@ -44,6 +52,16 @@ instance Accept Rss where
 
 instance MimeRender Rss Feed where
   mimeRender _ (Feed source posts) = encodeFeed (render source posts)
+
+data PreviewPage = PreviewPage Source (Maybe Percent) Preview
+
+data HtmlPage
+
+instance Accept HtmlPage where
+  contentType _ = "text" // "html" /: ("charset", "utf-8")
+
+instance MimeRender HtmlPage PreviewPage where
+  mimeRender _ (PreviewPage source chosen preview) = renderHtml (previewPage source chosen preview)
 
 newtype SubredditParam = SubredditParam Subreddit
 

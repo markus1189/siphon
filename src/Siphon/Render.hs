@@ -4,6 +4,12 @@
 module Siphon.Render
   ( render,
     encodeFeed,
+
+    -- * For other pages
+    feedTitle,
+    WebUrl,
+    redditUrl,
+    linkTo,
   )
 where
 

@@ -55,6 +55,7 @@ tests =
     "Store"
     [ testGroup "round trip" roundTripTests,
       testGroup "register" registerTests,
+      testGroup "history" historyTests,
       testGroup "save" saveTests,
       testGroup "two connections" concurrencyTests,
       testGroup "file" fileTests
@@ -127,6 +128,48 @@ registerTests =
       let huge = percent (10 ^ (30 :: Int))
       _ <- run (register (FeedKey emacs huge) start)
       map (Map.keys . view #feeds) <$> run loadStates `gives` [[huge]]
+  ]
+
+historyTests :: [TestTree]
+historyTests =
+  [ testCase "a source without a feed has none" $ withStore $ \run -> do
+      _ <- run (register (FeedKey (sub "elisp") (percent 60)) start)
+      run (readHistory emacs start) `gives` Nothing,
+    testCase "before the first round there is only the registration" $ withStore $ \run -> do
+      _ <- run (register emacs60 start)
+      _ <- run (register (FeedKey emacs (percent 80)) (after 5))
+      run (readHistory emacs (after 9)) `gives` Just (History Nothing start Nothing [] []),
+    testCase "has the posts of the last hot and those of 7 days, passed or not" $ withStore $ \run -> do
+      let named name score age = withScore score (samplePost name) & #created .~ after (days 10 - age)
+          lingering = named "lingering" 90 (days 9)
+          low = named "low" 1 (days 1)
+          gone = named "gone" 50 (days 2)
+          weekly = named "weekly" 70 (days 3)
+          Sub elisp = sub "elisp"
+          foreign' = named "foreign" 80 (days 1) & #subreddit .~ elisp
+          poll time source listing posts = pollWith run (after time) source listing (Right (pageOf posts))
+      -- Spelled differently than Reddit does.
+      for_ [sub "EMACS", sub "elisp"] $ \source -> run (register (FeedKey source (percent 60)) start)
+      poll 0 emacs TopMonth [withScore 40 low]
+      poll (days 9) emacs Hot [gone, lingering]
+      poll (days 10 - 2) emacs Hot [low, lingering]
+      poll (days 10 - 1) (sub "elisp") Hot [foreign']
+      -- Is not hot, although it was seen last.
+      poll (days 10) emacs TopWeek [weekly]
+      run (readHistory emacs (after (days 10)))
+        `gives` Just (History (Just (Average 40)) start (Just (after (days 10 - 2))) [lingering, low] [weekly, gone, low]),
+    testCase "a failed hot changes nothing" $ withStore $ \run -> do
+      _ <- run (register emacs60 start)
+      pollWith run start emacs Hot (Right (pageOf [samplePost "a"]))
+      before <- run (readHistory emacs (after 2))
+      pollWith run (after 1) emacs Hot (Left (Unavailable "timeout"))
+      run (readHistory emacs (after 2)) `gives` before
+      fmap (view #hot) before @?= Just [samplePost "a"],
+    testCase "reading it is no request" $ withStore $ \run -> do
+      _ <- run (register emacs60 start)
+      before <- loadAll run
+      _ <- run (readHistory emacs (after 9))
+      loadAll run `gives` before
   ]
 
 saveTests :: [TestTree]

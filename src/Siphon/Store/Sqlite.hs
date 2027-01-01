@@ -1,5 +1,6 @@
 {-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE GADTs #-}
+{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedLabels #-}
 {-# LANGUAGE OverloadedStrings #-}
 
@@ -26,13 +27,13 @@ import Data.String (fromString)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Time (NominalDiffTime, UTCTime, addUTCTime, nominalDay)
-import Database.SQLite.Simple (Connection, Only (Only), Query, close, execute, execute_, open, query, query_, withImmediateTransaction, withTransaction, (:.) ((:.)))
+import Database.SQLite.Simple (Connection, Only (Only, fromOnly), Query, close, execute, execute_, open, query, query_, withImmediateTransaction, withTransaction, (:.) ((:.)))
 import Effectful (Eff, IOE, liftIO, (:>))
 import Effectful.Dispatch.Dynamic (interpretWith_)
 import Effectful.Exception (bracket)
-import Siphon.Rule
+import Siphon.Rule hiding (select)
 import Siphon.Schedule
-import Siphon.Store (Registration (Pending, Ready), Store (..))
+import Siphon.Store (History (..), Registration (Pending, Ready), Store (..))
 import Siphon.Store.Format
 import Siphon.Types
 
@@ -91,6 +92,7 @@ runOperation conn operation = case operation of
   LoadKnown state -> readKnown conn state
   Save result duration -> saveRound conn result duration
   ReadFeed key now -> readPosts conn key now
+  ReadHistory source now -> readPast conn source now
   LoadBudget -> readBudget conn
   SaveBudget budget -> writeBudget conn budget
 
@@ -267,11 +269,38 @@ readPosts conn (FeedKey source rule) now =
     "SELECT id, score, comments, created, content FROM qualified JOIN posts ON id = post\
     \ WHERE source = ? AND rule = ? AND qualified > ? ORDER BY qualified DESC, created DESC, id"
     (sourceKey source, formatRule rule, formatTime (addUTCTime (negate retention) now))
-    >>= traverse postRow
+    >>= traverse (fmap restore . postRow)
+
+postRow :: (Text, Int, Int, Text, Text) -> IO Post
+postRow (post, score, comments, created, content) = parseRow "posts" [post] $ do
+  time <- parseTime created
+  parseContent (PostId post) (Score score) comments time content
+
+-- | Posts are not stored with their source, only with their subreddit. That
+-- misses those of r/all and r/popular.
+readPast :: Connection -> Source -> UTCTime -> IO (Maybe History)
+readPast conn source now = withTransaction conn $ do
+  registered <- query conn "SELECT min(registered) FROM feeds WHERE source = ?" (Only key)
+  case registered of
+    [Only (Just text)] -> do
+      since <- parseRow "feeds" [key] (parseTime text)
+      averages <- query conn "SELECT average FROM sources WHERE source = ? AND listing = ?" (key, formatListing TopMonth)
+      hotTimes <- query conn "SELECT succeeded FROM sources WHERE source = ? AND listing = ?" (key, formatListing Hot)
+      let hotText = listToMaybe hotTimes >>= fromOnly
+      hotAt <- traverse (parseRow "sources" [key, formatListing Hot] . parseTime) hotText
+      -- A round gives all its posts its own time.
+      hot <- maybe (pure []) (select "last_seen = ?") hotText
+      recent <- select "created > ?" (formatTime (addUTCTime (negate (7 * nominalDay)) now))
+      pure (Just History {average = Average <$> (listToMaybe averages >>= fromOnly), since, hotAt, hot, recent})
+    _ -> pure Nothing
   where
-    postRow (post, score, comments, created, content) = parseRow "posts" [post] $ do
-      time <- parseTime created
-      restore <$> parseContent (PostId post) (Score score) comments time content
+    key = sourceKey source
+    select condition time =
+      query
+        conn
+        ("SELECT id, score, comments, created, content FROM posts WHERE " <> condition <> " AND 'r/' || lower(json_extract(content, '$.subreddit')) = ? ORDER BY score DESC, created DESC, id")
+        (time :: Text, key)
+        >>= traverse postRow
 
 readBudget :: Connection -> IO (Maybe Budget)
 readBudget conn = query_ conn "SELECT remaining, resets_at FROM budget" >>= fmap listToMaybe . traverse budgetRow

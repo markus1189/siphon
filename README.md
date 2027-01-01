@@ -13,11 +13,15 @@ Design: https://claude.ai/artifact/W14DuKTiJKACK9s6BaAmN9
 - It listens on 127.0.0.1 and logs to stderr, with systemd's severity prefixes.
 - SIGTERM ends it with exit code 0, any failure with 1 after one line that says why.
 
-There are two pages:
+There are three pages:
 
 - `/?subreddit=emacs&threshold=60` is the feed of the posts in r/emacs with at least 60% of the average score of the
   month's top 100. The first request adds the feed and waits up to 10 seconds for its posts. If that is not enough, it
   is empty, and the posts are there the next time.
+- `/preview?subreddit=emacs&threshold=60` helps to choose a threshold: it shows how many posts pass at several of
+  them, and the highest one that each post in hot passes at. `threshold` is optional. It only reads what polling has
+  stored and adds no feed, so the subreddit needs one already, with any threshold. The counts for the last 7 days are
+  complete once it has had one for that long.
 - `/health` answers 200, or 503 with the reasons as plain text.
 
 To try it without a login, run `python3 test/mock-reddit.py 8081`, set `tokenUrl` and `listingUrl` to

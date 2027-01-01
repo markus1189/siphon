@@ -21,11 +21,13 @@ library
     Siphon.Health
     Siphon.Journal
     Siphon.Poller
+    Siphon.Preview
     Siphon.RateLimit
     Siphon.Reddit
     Siphon.Reddit.Api
     Siphon.Reddit.Http
     Siphon.Render
+    Siphon.Render.Preview
     Siphon.Rule
     Siphon.Schedule
     Siphon.Server
@@ -101,6 +103,7 @@ test-suite test
     Siphon.JournalTest
     Siphon.MockReddit
     Siphon.PollerTest
+    Siphon.PreviewTest
     Siphon.Reddit.ClientTest
     Siphon.Reddit.HttpTest
     Siphon.RenderTest
@@ -115,6 +118,7 @@ test-suite test
     aeson,
     async,
     base64-bytestring,
+    blaze-html,
     bytestring,
     case-insensitive,
     containers,

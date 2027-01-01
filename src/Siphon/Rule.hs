@@ -8,6 +8,7 @@ module Siphon.Rule
     averageScore,
     Cutoff (..),
     cutoff,
+    passesUpTo,
     Qualified,
     qualifiedPost,
     select,
@@ -56,6 +57,15 @@ averageScore scores
 cutoff :: Percent -> Average -> Cutoff
 cutoff (Percent percent) (Average average) =
   Cutoff (fromIntegral (toInteger percent * toInteger average) / 100)
+
+-- | The highest threshold that 'select' lets the post pass at. Missing if it
+-- passes at none, or at every one because the average is not positive.
+passesUpTo :: Average -> Post -> Maybe Percent
+passesUpTo (Average average) post
+  | average <= 0 || score < 0 || isRemoved (post ^. #body) = Nothing
+  | otherwise = Just (Percent (fromInteger (100 * toInteger score `div` toInteger average)))
+  where
+    Score score = post ^. #score
 
 -- | Removed posts never pass.
 select :: Cutoff -> [Post] -> [Qualified]

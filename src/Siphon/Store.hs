@@ -1,4 +1,5 @@
 {-# LANGUAGE DataKinds #-}
+{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module Siphon.Store
@@ -9,6 +10,8 @@ module Siphon.Store
     loadKnown,
     save,
     readFeed,
+    History (..),
+    readHistory,
     loadBudget,
     saveBudget,
   )
@@ -17,8 +20,10 @@ where
 import Data.Time (NominalDiffTime, UTCTime)
 import Effectful (Dispatch (Dynamic), DispatchOf, Eff, Effect, (:>))
 import Effectful.Dispatch.Dynamic (send)
+import GHC.Generics (Generic)
 import Siphon.Rule
 import Siphon.Schedule
+import Siphon.Types
 
 data Store :: Effect where
   Register :: FeedKey -> UTCTime -> Store m Registration
@@ -26,6 +31,7 @@ data Store :: Effect where
   LoadKnown :: SourceState () -> Store m (SourceState Known)
   Save :: RoundResult -> NominalDiffTime -> Store m ()
   ReadFeed :: FeedKey -> UTCTime -> Store m [Qualified]
+  ReadHistory :: Source -> UTCTime -> Store m (Maybe History)
   LoadBudget :: Store m (Maybe Budget)
   SaveBudget :: Budget -> Store m ()
 
@@ -56,6 +62,25 @@ save result duration = send (Save result duration)
 -- | What the feed shows at this time, the post that qualified last first.
 readFeed :: (Store :> es) => FeedKey -> UTCTime -> Eff es [Qualified]
 readFeed key now = send (ReadFeed key now)
+
+-- | What polling has left behind about a source, whether or not it passed.
+data History = History
+  { average :: Maybe Average,
+    -- | When its first feed was added.
+    since :: UTCTime,
+    -- | The last successful 'Hot'.
+    hotAt :: Maybe UTCTime,
+    -- | With their scores when last seen. Those of that 'Hot'.
+    hot :: [Post],
+    -- | Created in the last 7 days.
+    recent :: [Post]
+  }
+  deriving (Show, Eq, Generic)
+
+-- | Nothing for a source without a feed. Unlike 'register', this is no request
+-- that keeps the source polled.
+readHistory :: (Store :> es) => Source -> UTCTime -> Eff es (Maybe History)
+readHistory source now = send (ReadHistory source now)
 
 loadBudget :: (Store :> es) => Eff es (Maybe Budget)
 loadBudget = send LoadBudget
