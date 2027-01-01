@@ -31,9 +31,9 @@ import Network.Socket
 import Network.Socket.ByteString (sendAll)
 import Siphon.Clock (Clock (..), waitWith)
 import Siphon.Daemon
+import Siphon.Feeds (defaultPatience)
 import Siphon.Gen hiding (save)
 import Siphon.MockReddit (Call (Login), Mock (received), Scenario, allGood, fixture, sample, secrets, settingsOf, slow, withMockReddit)
-import Siphon.Server (defaultPatience)
 import Siphon.Store
 import Siphon.Store.Sqlite
 import Siphon.TempDatabase

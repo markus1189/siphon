@@ -17,6 +17,7 @@ library
   exposed-modules:
     Siphon.Clock
     Siphon.Daemon
+    Siphon.Feeds
     Siphon.Health
     Siphon.Journal
     Siphon.Poller
