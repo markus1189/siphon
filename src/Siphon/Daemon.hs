@@ -18,6 +18,7 @@ import Data.ByteString qualified as ByteString
 import Data.Generics.Labels ()
 import Data.Proxy (Proxy (Proxy))
 import Data.Streaming.Network (bindPortTCP)
+import Data.String (fromString)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Time (NominalDiffTime)
@@ -55,7 +56,7 @@ siphon arguments environment = do
     content <- orFail "cannot read the settings: " (liftIO (ByteString.readFile path))
     settings <- either throwError pure (readSettings environment path content)
     let port = settings ^. #port
-        address = "127.0.0.1:" <> Text.pack (show port)
+        address = Text.pack (host <> ":" <> show port)
     bracket (orFail ("cannot listen on " <> address <> ": ") (liftIO (listenLocally port))) (liftIO . close) $ \socket -> do
       database <- orFail "cannot use the database: " (prepareDatabase (settings ^. #databasePath))
       logInfo_ ("listening on " <> address)
@@ -71,9 +72,13 @@ orFail context action = trySync action >>= either (throwError . (context <>) . d
 describe :: SomeException -> Text
 describe (SomeException exception) = Text.pack (displayException exception)
 
+-- | There is no authentication, so only this machine may connect.
+host :: String
+host = "127.0.0.1"
+
 -- | Port 0 stands for any free one.
 listenLocally :: Int -> IO Socket
-listenLocally port = bindPortTCP port "127.0.0.1"
+listenLocally port = bindPortTCP port (fromString host)
 
 -- | Polls and serves, until one of the two ends or a request fails.
 runDaemon :: (IOE :> es, Clock :> es, Log :> es) => NominalDiffTime -> Reddit.Settings -> Database -> Socket -> Eff es ()
